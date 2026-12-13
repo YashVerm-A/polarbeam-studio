@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700&family=Public+Sans:wght@400;600&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        margin: 0;
+      }
+      body {
+        width: 1200px;
+        height: 630px;
+        overflow: hidden;
+        background: #f4f1e8;
+        color: #161616;
+        font-family: "Public Sans", system-ui, sans-serif;
+      }
+      .card {
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        width: 100%;
+        height: 100%;
+        padding: 56px 64px 50px;
+        border: 1px solid #161616;
+      }
+      .top,
+      .bottom {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 24px;
+      }
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        font-family: "Bricolage Grotesque", "Arial Black", sans-serif;
+        font-size: 22px;
+        font-weight: 600;
+        letter-spacing: -0.02em;
+      }
+      .brand em {
+        font-style: normal;
+        font-weight: 400;
+        color: #6e6a5e;
+      }
+      .mark {
+        width: 34px;
+        height: 34px;
+        background: #2447f9;
+        display: grid;
+        place-items: center;
+      }
+      .mark svg {
+        display: block;
+      }
+      .meta {
+        font-size: 12px;
+        font-weight: 600;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: #6e6a5e;
+      }
+      h1 {
+        margin: 0;
+        font-family: "Bricolage Grotesque", "Arial Black", sans-serif;
+        font-size: 116px;
+        font-weight: 700;
+        line-height: 0.86;
+        letter-spacing: -0.06em;
+      }
+      h1 span {
+        display: inline-block;
+        background: #2447f9;
+        color: #f4f1e8;
+        padding: 0 0.07em 0.03em;
+      }
+      .bottom {
+        padding-top: 22px;
+        border-top: 1px solid #161616;
+      }
+      .bottom p {
+        margin: 0;
+        font-size: 16px;
+        color: #3d3a31;
+      }
+      .bottom strong {
+        font-weight: 600;
+        color: #161616;
+      }
+      .url {
+        font-family: "Bricolage Grotesque", "Arial Black", sans-serif;
+        font-size: 18px;
+        font-weight: 600;
+        letter-spacing: -0.02em;
+      }
+      .tags {
+        display: flex;
+        gap: 10px;
+      }
+      .tags span {
+        padding: 4px 9px;
+        border: 1px solid #d8d3c3;
+        font-size: 10px;
+        font-weight: 600;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        color: #6e6a5e;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="card">
+      <div class="top">
+        <div class="brand">
+          <span class="mark" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 64 64">
+              <rect width="64" height="64" rx="13" fill="#2447F9" />
+              <path d="M32 8 38 26 56 32 38 38 32 56 26 38 8 32 26 26Z" fill="#F4F1E8" />
+              <circle cx="32" cy="32" r="4.5" fill="#C6F24E" />
+            </svg>
+          </span>
+          <span>{{STUDIO_SHORT}} <em>Studio</em></span>
+        </div>
+        <p class="meta">Freelance software studio · India</p>
+      </div>
+
+      <h1>Intelligent<br />software,<br /><span>built to work.</span></h1>
+
+      <div class="bottom">
+        <div>
+          <p>
+            <strong>Six browser demos. One full-stack SaaS.</strong><br />One builder accountable
+            for the result.
+          </p>
+          <div class="tags">
+            <span>Websites</span>
+            <span>CRM</span>
+            <span>Booking</span>
+            <span>AI</span>
+            <span>Images</span>
+          </div>
+        </div>
+        <p class="url">Built by {{FOUNDER}}</p>
+      </div>
+    </div>
+  </body>
+</html>

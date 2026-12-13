@@ -1,0 +1,578 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>ReplyIQ — Three replies to every review | {{STUDIO_SHORT}} Studio</title>
+    <meta
+      name="description"
+      content="Paste a customer review, pick your tones, and get three on-brand replies in seconds. Works offline. Optional Gemini key stays in your browser."
+    />
+    <meta name="author" content="{{FOUNDER}}" />
+    <link rel="canonical" href="{{SITE_URL}}/projects/replyiq/" />
+    <meta
+      property="og:title"
+      content="ReplyIQ — Three replies to every review | {{STUDIO_SHORT}} Studio"
+    />
+    <meta
+      property="og:description"
+      content="Paste a customer review, pick your tones, and get three on-brand replies in seconds. Works offline. Optional Gemini key stays in your browser."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="{{SITE_URL}}/projects/replyiq/" />
+    <meta property="og:image" content="{{SITE_URL}}/assets/og-polarbeam.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#3B1F3B" />
+    <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css?v=2" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="site-header">
+      <div class="wrap header-inner">
+        <a
+          class="brand"
+          href="../../"
+          aria-label="ReplyIQ by {{STUDIO_SHORT}} Studio — back to all projects"
+        >
+          <span class="brand-mark" aria-hidden="true">R</span>
+          <span class="brand-text">
+            <span class="brand-name">ReplyIQ</span>
+            <span class="brand-sub">{{STUDIO_SHORT}} Studio</span>
+          </span>
+        </a>
+
+        <button
+          class="menu-btn"
+          id="menu-btn"
+          type="button"
+          aria-expanded="false"
+          aria-controls="site-nav"
+          aria-label="Toggle menu"
+        >
+          <span aria-hidden="true"></span>
+          <span aria-hidden="true"></span>
+          <span aria-hidden="true"></span>
+        </button>
+
+        <nav class="site-nav" id="site-nav" aria-label="Main">
+          <a href="#desk">The desk</a>
+          <a href="#how">How it works</a>
+          <a class="btn btn-sm" href="../../services.html#contact">Hire {{STUDIO_SHORT}}</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main" tabindex="-1">
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="wrap hero-grid">
+          <div class="hero-copy">
+            <p class="eyebrow"><span aria-hidden="true"></span> No. 04 — AI reply studio</p>
+            <h1 id="hero-title">Every review<br />deserves a<br /><em>good</em> reply.</h1>
+            <p class="lede">
+              Paste a customer review. Pick your tones. Get three on-brand drafts you can send in
+              under a minute — without sounding like a robot or a press release.
+            </p>
+            <div class="hero-actions">
+              <a class="btn" href="#desk"
+                >Write a reply <span class="btn-arrow" aria-hidden="true">↓</span></a
+              >
+              <a class="news-link" href="#how">See the prompt <span aria-hidden="true">→</span></a>
+            </div>
+            <ul class="hero-notes">
+              <li>Three tones</li>
+              <li>Works offline</li>
+              <li>Your key stays local</li>
+            </ul>
+          </div>
+
+          <aside class="letter" aria-label="Example review and reply draft">
+            <div class="letter-top">
+              <span>Review / 0184</span>
+              <span class="letter-status"><i aria-hidden="true"></i> Unanswered</span>
+            </div>
+            <p class="stars-static" aria-label="Four out of five stars">
+              <span>★</span><span>★</span><span>★</span><span>★</span><span class="off">★</span>
+            </p>
+            <blockquote>
+              “The coffee was lovely and the team made us feel at home — but we waited far too long
+              for food.”
+            </blockquote>
+            <p class="letter-meta">Marigold Café · 4 / 5</p>
+            <div class="letter-rule" aria-hidden="true"></div>
+            <div class="letter-label">
+              <span>ReplyIQ draft</span>
+              <span class="draft-tone">Warm</span>
+            </div>
+            <p class="letter-draft">
+              “Thank you for the kind words — and you're right about the wait. We're reworking our
+              kitchen hand-off so the next visit feels easier. We'd love to have you back.”
+            </p>
+            <div class="letter-stamps" aria-hidden="true">
+              <span class="is-on">Warm</span>
+              <span>Professional</span>
+              <span>Brief</span>
+            </div>
+            <div class="seal" aria-hidden="true">
+              <span>three</span><b>drafts</b><span>one minute</span>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <section class="desk" id="desk" aria-labelledby="desk-title">
+        <div class="wrap">
+          <div class="section-head">
+            <div>
+              <p class="section-label">I · The desk</p>
+              <h2 id="desk-title">Paste it. Pick a voice. Send it.</h2>
+            </div>
+            <p class="section-note">
+              The review is prefilled with a mixed café review. Change it, pick your tones, and
+              write again.
+            </p>
+          </div>
+
+          <div class="desk-grid">
+            <form class="review-card" id="reply-form" novalidate>
+              <div class="card-head">
+                <p class="mono">Inbound / review</p>
+                <div class="mode-tools">
+                  <span class="mode-chip" id="mode-chip"
+                    ><i aria-hidden="true"></i><span id="mode-text">Demo mode</span></span
+                  >
+                  <button class="key-btn" id="open-settings" type="button">Connect Gemini</button>
+                </div>
+              </div>
+
+              <h3>What did they say?</h3>
+              <p class="card-sub">
+                One real review is enough. The engine looks for the detail worth answering.
+              </p>
+
+              <div class="field">
+                <div class="label-row">
+                  <label for="review"
+                    >Review <span class="required" aria-hidden="true">*</span></label
+                  >
+                  <span class="counter" id="review-count">0 / 1200</span>
+                </div>
+                <textarea id="review" name="review" rows="6" maxlength="1200" required>
+The coffee was excellent and the staff were so kind, but we waited nearly 25 minutes for our food.</textarea>
+                <p class="field-error" data-error-for="review"></p>
+                <div class="sample-row">
+                  <span>Try a sample:</span>
+                  <button class="sample-btn" type="button" data-sample="cafe">Café · mixed</button>
+                  <button class="sample-btn" type="button" data-sample="salon">
+                    Salon · positive
+                  </button>
+                  <button class="sample-btn" type="button" data-sample="clinic">
+                    Clinic · tense
+                  </button>
+                </div>
+              </div>
+
+              <div class="field-row">
+                <fieldset class="field rating-field">
+                  <legend>Rating <span id="rating-value">4 / 5</span></legend>
+                  <div class="rating" id="rating" role="radiogroup" aria-label="Rating out of five">
+                    <button
+                      type="button"
+                      role="radio"
+                      aria-checked="false"
+                      aria-label="1 star"
+                      data-rating="1"
+                      tabindex="-1"
+                    >
+                      ★
+                    </button>
+                    <button
+                      type="button"
+                      role="radio"
+                      aria-checked="false"
+                      aria-label="2 stars"
+                      data-rating="2"
+                      tabindex="-1"
+                    >
+                      ★
+                    </button>
+                    <button
+                      type="button"
+                      role="radio"
+                      aria-checked="false"
+                      aria-label="3 stars"
+                      data-rating="3"
+                      tabindex="-1"
+                    >
+                      ★
+                    </button>
+                    <button
+                      type="button"
+                      role="radio"
+                      aria-checked="true"
+                      aria-label="4 stars"
+                      data-rating="4"
+                      tabindex="0"
+                      class="is-filled"
+                    >
+                      ★
+                    </button>
+                    <button
+                      type="button"
+                      role="radio"
+                      aria-checked="false"
+                      aria-label="5 stars"
+                      data-rating="5"
+                      tabindex="-1"
+                    >
+                      ★
+                    </button>
+                  </div>
+                </fieldset>
+
+                <div class="field">
+                  <label for="business-type">Business type</label>
+                  <select id="business-type" name="business-type">
+                    <option>Café or restaurant</option>
+                    <option>Salon or spa</option>
+                    <option>Dental or clinic</option>
+                    <option>Retail shop</option>
+                    <option>Home services</option>
+                    <option>Studio or agency</option>
+                    <option>Other</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="field">
+                <label for="business-name"
+                  >Business name <span class="optional">optional</span></label
+                >
+                <input
+                  id="business-name"
+                  name="business-name"
+                  type="text"
+                  maxlength="60"
+                  autocomplete="organization"
+                  placeholder="Marigold Café"
+                  value="Marigold Café"
+                />
+                <p class="field-error" data-error-for="business-name"></p>
+              </div>
+
+              <div class="field">
+                <div class="label-row">
+                  <span class="field-legend">Tones</span>
+                  <span class="hint">Pick one or more</span>
+                </div>
+                <div class="tone-row" id="tones" role="group" aria-label="Reply tones">
+                  <button
+                    class="tone-chip is-on"
+                    type="button"
+                    data-tone="Warm"
+                    aria-pressed="true"
+                  >
+                    <span class="tone-tick" aria-hidden="true">✓</span>Warm
+                  </button>
+                  <button
+                    class="tone-chip is-on"
+                    type="button"
+                    data-tone="Professional"
+                    aria-pressed="true"
+                  >
+                    <span class="tone-tick" aria-hidden="true">✓</span>Professional
+                  </button>
+                  <button
+                    class="tone-chip is-on"
+                    type="button"
+                    data-tone="Brief"
+                    aria-pressed="true"
+                  >
+                    <span class="tone-tick" aria-hidden="true">✓</span>Brief
+                  </button>
+                </div>
+                <p class="field-error" data-error-for="tones"></p>
+              </div>
+
+              <button class="btn btn-generate" id="generate-btn" type="submit">
+                <span class="btn-label" id="generate-label">Write 3 replies</span>
+                <span class="btn-arrow" aria-hidden="true">→</span>
+              </button>
+              <p class="form-note">
+                <span class="note-dot" aria-hidden="true"></span> Demo mode is offline. No review
+                leaves this browser unless you connect Gemini.
+              </p>
+            </form>
+
+            <section class="drafts" id="drafts" aria-labelledby="drafts-title" aria-busy="false">
+              <div class="drafts-head">
+                <div>
+                  <p class="mono">Outbound / drafts</p>
+                  <h3 id="drafts-title">Three ways to say it</h3>
+                </div>
+                <div class="drafts-tools">
+                  <span class="engine-chip" id="engine-chip">Demo engine</span>
+                  <button class="copy-btn" id="copy-all" type="button" disabled>Copy all</button>
+                </div>
+              </div>
+
+              <p class="detected" id="detected">Detected: mixed sentiment</p>
+
+              <div class="notice" id="gen-notice" role="status" hidden>
+                <span id="notice-text"></span>
+                <button class="notice-link" id="notice-settings" type="button">
+                  Check the key
+                </button>
+                <button class="notice-close" id="notice-close" type="button" aria-label="Dismiss">
+                  ×
+                </button>
+              </div>
+
+              <div class="reply-list" id="reply-list"></div>
+              <noscript>
+                <p class="noscript">
+                  This demo needs JavaScript to run the offline reply engine. The page still works
+                  as a case study without it.
+                </p>
+              </noscript>
+
+              <p class="drafts-note">
+                Drafts, not autopilot. Read once, edit if needed, then send.
+              </p>
+              <p class="sr-only" id="live-status" role="status" aria-live="polite"></p>
+            </section>
+          </div>
+        </div>
+      </section>
+
+      <section class="method" id="how" aria-labelledby="method-title">
+        <div class="wrap method-grid">
+          <div class="method-copy">
+            <p class="section-label label-light">II · Under the hood</p>
+            <h2 id="method-title">The prompt is<br />the product.</h2>
+            <p class="method-lede">
+              A generic “thanks for your feedback” is worse than silence. The drafts here are built
+              to do three things well: name the detail, stay inside the facts, and leave the
+              customer with a clear next step.
+            </p>
+
+            <ol class="principles">
+              <li>
+                <span>01</span>
+                <div>
+                  <h3>Anchor on the detail</h3>
+                  <p>
+                    The draft repeats the actual complaint or compliment — the 25-minute wait, the
+                    kind team, the cold food — instead of a generic apology.
+                  </p>
+                </div>
+              </li>
+              <li>
+                <span>02</span>
+                <div>
+                  <h3>Bound the model</h3>
+                  <p>
+                    No invented refunds, names, timelines, or medical advice. If the model cannot be
+                    specific, it stays quiet rather than guessing.
+                  </p>
+                </div>
+              </li>
+              <li>
+                <span>03</span>
+                <div>
+                  <h3>Fail soft</h3>
+                  <p>
+                    No key, a rejected key, or a timeout? The offline engine still writes three
+                    usable drafts and tells you what happened.
+                  </p>
+                </div>
+              </li>
+            </ol>
+
+            <div class="server-note">
+              <p>
+                <strong>Browser keys are for demos.</strong> For production, keep the key
+                server-side. The FastAPI example uses the same JSON contract and a key that never
+                reaches the page.
+              </p>
+              <a class="server-link" href="../../python/replyiq-service/main.py" download="main.py"
+                >FastAPI example <span aria-hidden="true">↓</span></a
+              >
+            </div>
+          </div>
+
+          <div class="prompt-card" aria-label="Prompt design notes">
+            <div class="prompt-head">
+              <span class="mono">prompt / v1</span>
+              <span class="prompt-tag">Structured output</span>
+            </div>
+            <pre class="prompt-code"><code><span class="tok">SYSTEM</span>
+You write replies for a business owner.
+Be specific, human, and brief.
+Never invent facts, refunds, or timelines.
+Never give medical advice.
+
+<span class="tok">USER</span>
+Business: <span class="ph">{{business_name}}</span> (<span class="ph">{{type}}</span>)
+Rating: <span class="ph">{{rating}}</span> / 5
+Review: "<span class="ph">{{review}}</span>"
+Tones: <span class="ph">{{tones}}</span>
+
+Acknowledge the real detail. If something
+went wrong, say what changes. Invite them
+back or offer a direct way to resolve it.
+
+<span class="tok">RETURN JSON</span>
+{
+  "replies": [
+    { "tone": "Warm", "text": "..." },
+    { "tone": "Professional", "text": "..." },
+    { "tone": "Brief", "text": "..." }
+  ]
+}</code></pre>
+            <div class="prompt-foot">
+              <span>temp 0.8</span>
+              <span>1 pass</span>
+              <span>3 tones</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="cta" aria-labelledby="cta-title">
+        <div class="wrap cta-grid">
+          <div>
+            <p class="section-label">III · Next</p>
+            <h2 id="cta-title">Your reviews are<br />a sales channel.</h2>
+          </div>
+          <div class="cta-copy">
+            <p>
+              Every unanswered review is a customer deciding whether to trust you. I build review
+              assistants, support copilots, and LLM tools that sound like your team — not a
+              template, not a chatbot. Fixed scope, fixed price.
+            </p>
+            <div class="cta-actions">
+              <a class="btn btn-dark" href="../../services.html#contact"
+                >Hire {{STUDIO_SHORT}} <span class="btn-arrow" aria-hidden="true">→</span></a
+              >
+              <a class="news-link link-dark" href="../leadflow/"
+                >See LeadFlow <span aria-hidden="true">→</span></a
+              >
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="wrap footer-grid">
+        <div class="footer-brand">
+          <a class="brand" href="../../">
+            <span class="brand-mark" aria-hidden="true">R</span>
+            <span class="brand-text">
+              <span class="brand-name">ReplyIQ</span>
+              <span class="brand-sub">{{STUDIO_SHORT}} Studio</span>
+            </span>
+          </a>
+          <p>
+            A working AI reply demo by {{STUDIO_SHORT}} Studio. Three drafts, one human voice, zero
+            monthly cost in demo mode.
+          </p>
+        </div>
+        <div>
+          <h3>Projects</h3>
+          <a href="../../">All projects</a>
+          <a href="../nexacrm/">NexaCRM</a>
+          <a href="../aster-dental/">Aster Dental</a>
+        </div>
+        <div>
+          <h3>Explore</h3>
+          <a href="#desk">The desk</a>
+          <a href="#how">How it works</a>
+          <button class="footer-link" id="footer-settings" type="button">Gemini settings</button>
+          <a href="overview.html">Case study</a>
+        </div>
+        <div>
+          <h3>Contact</h3>
+          <a href="mailto:{{EMAIL}}">{{EMAIL}}</a>
+          <a href="../../services.html#contact">Start a project</a>
+          <a href="https://github.com/YashVerm-A" target="_blank" rel="noopener">GitHub ↗</a>
+        </div>
+      </div>
+      <div class="wrap footer-bottom">
+        <p>
+          © <span id="year">2026</span> {{STUDIO_SHORT}} Studio. Demo only — reviews and keys stay
+          in your browser.
+        </p>
+        <p>Three tones. One minute. No subscription.</p>
+      </div>
+    </footer>
+
+    <dialog class="key-dialog" id="key-dialog" aria-labelledby="key-title">
+      <div class="dialog-inner">
+        <div class="dialog-head">
+          <div>
+            <p class="mono">Settings / Gemini</p>
+            <h2 id="key-title">Connect a live model</h2>
+          </div>
+          <button class="dialog-close" id="key-close" type="button" aria-label="Close settings">
+            ×
+          </button>
+        </div>
+
+        <p class="dialog-lede">
+          ReplyIQ works without a key. Add your own Gemini key to replace the offline engine with a
+          live model for this browser.
+        </p>
+
+        <form id="key-form" novalidate>
+          <div class="field">
+            <label for="api-key">Gemini API key</label>
+            <input
+              id="api-key"
+              name="api-key"
+              type="password"
+              autocomplete="off"
+              spellcheck="false"
+              placeholder="AIza…"
+            />
+            <p class="field-hint" id="key-status">No key stored. You are in demo mode.</p>
+            <p class="field-error" id="key-error"></p>
+          </div>
+          <div class="dialog-actions">
+            <button class="btn btn-sm" type="submit">Save key</button>
+            <button class="text-btn" id="remove-key" type="button">Remove key</button>
+            <button class="text-btn" id="key-cancel" type="button">Cancel</button>
+          </div>
+        </form>
+
+        <div class="dialog-note">
+          <p>
+            <strong>Stored only in this browser.</strong> The key is sent to Google's Gemini API,
+            never to {{STUDIO_SHORT}}. Use a key with no billing attached. For production, keep the
+            key server-side — see the
+            <a href="../../python/replyiq-service/main.py" download="main.py">FastAPI example</a>.
+          </p>
+          <p>
+            <a href="https://aistudio.google.com/app/apikey" target="_blank" rel="noopener"
+              >Get a free Gemini key ↗</a
+            >
+          </p>
+        </div>
+      </div>
+    </dialog>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <script src="app.js?v=1"></script>
+  </body>
+</html>

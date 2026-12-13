@@ -1,0 +1,11 @@
+node_modules/
+dist/
+_site/
+slotwise/
+projects/cutout/vendor/
+assets/shots/
+assets/slotwise/
+*.min.js
+*.min.css
+package-lock.json
+pnpm-lock.yaml

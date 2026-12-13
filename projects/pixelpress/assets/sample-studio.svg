@@ -1,0 +1,136 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1200" width="1600" height="1200" role="img" aria-label="Studio still life with a ceramic vase, dried stems, books, and a lemon on a warm table">
+  <defs>
+    <linearGradient id="wall" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f1e8da"/>
+      <stop offset="0.52" stop-color="#d8c7b1"/>
+      <stop offset="1" stop-color="#b7a189"/>
+    </linearGradient>
+    <radialGradient id="light" cx="0.28" cy="0.12" r="0.9">
+      <stop offset="0" stop-color="#fffaf0" stop-opacity="0.95"/>
+      <stop offset="0.55" stop-color="#fff4e0" stop-opacity="0.25"/>
+      <stop offset="1" stop-color="#5b4634" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="table" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#c7b294"/>
+      <stop offset="0.28" stop-color="#b39b7d"/>
+      <stop offset="1" stop-color="#806a53"/>
+    </linearGradient>
+    <linearGradient id="vase" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#c9aa84"/>
+      <stop offset="0.22" stop-color="#f1dcc0"/>
+      <stop offset="0.52" stop-color="#e2c6a3"/>
+      <stop offset="0.78" stop-color="#c19c76"/>
+      <stop offset="1" stop-color="#9b7555"/>
+    </linearGradient>
+    <linearGradient id="vaseShade" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#6f4e37" stop-opacity="0"/>
+      <stop offset="0.7" stop-color="#6f4e37" stop-opacity="0"/>
+      <stop offset="1" stop-color="#6f4e37" stop-opacity="0.45"/>
+    </linearGradient>
+    <linearGradient id="book" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#d9cbb8"/>
+      <stop offset="0.5" stop-color="#f2e7d8"/>
+      <stop offset="1" stop-color="#c4b19b"/>
+    </linearGradient>
+    <linearGradient id="spine" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#8d5b3f"/>
+      <stop offset="1" stop-color="#5f3c2b"/>
+    </linearGradient>
+    <radialGradient id="lemon" cx="0.35" cy="0.3" r="0.75">
+      <stop offset="0" stop-color="#ffe9a3"/>
+      <stop offset="0.62" stop-color="#f0c54d"/>
+      <stop offset="1" stop-color="#c4922d"/>
+    </radialGradient>
+    <filter id="blur14" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="14"/>
+    </filter>
+    <filter id="blur6" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="6"/>
+    </filter>
+    <filter id="grain" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.78" numOctaves="3" stitchTiles="stitch"/>
+      <feColorMatrix type="saturate" values="0"/>
+      <feComponentTransfer>
+        <feFuncA type="linear" slope="0.11"/>
+      </feComponentTransfer>
+    </filter>
+    <filter id="vignette" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="70"/>
+    </filter>
+  </defs>
+
+  <rect width="1600" height="1200" fill="url(#wall)"/>
+  <rect width="1600" height="1200" fill="url(#light)"/>
+
+  <path d="M0 846 C 330 826 520 842 800 846 C 1080 850 1320 834 1600 858 L1600 1200 L0 1200 Z" fill="url(#table)"/>
+  <path d="M0 846 C 330 826 520 842 800 846 C 1080 850 1320 834 1600 858" fill="none" stroke="#efe2cf" stroke-opacity="0.5" stroke-width="3"/>
+
+  <!-- soft background shadow -->
+  <ellipse cx="812" cy="836" rx="330" ry="54" fill="#5a4432" opacity="0.28" filter="url(#blur14)"/>
+
+  <!-- dried stems -->
+  <g fill="none" stroke="#5f4b36" stroke-linecap="round">
+    <path d="M798 486 C 792 420 760 346 690 244" stroke-width="7"/>
+    <path d="M816 490 C 832 414 884 338 944 246" stroke-width="5"/>
+    <path d="M790 492 C 760 440 706 414 634 392" stroke-width="4"/>
+    <path d="M812 494 C 852 444 922 420 990 396" stroke-width="3"/>
+    <path d="M806 486 C 806 408 802 330 812 214" stroke-width="4"/>
+  </g>
+  <g fill="#9a7a4f">
+    <ellipse cx="690" cy="252" rx="20" ry="52" transform="rotate(-34 690 252)" opacity="0.9"/>
+    <ellipse cx="706" cy="300" rx="16" ry="44" transform="rotate(-28 706 300)" opacity="0.8"/>
+    <ellipse cx="656" cy="320" rx="14" ry="38" transform="rotate(-52 656 320)" opacity="0.7"/>
+    <ellipse cx="944" cy="252" rx="18" ry="48" transform="rotate(28 944 252)" opacity="0.9"/>
+    <ellipse cx="930" cy="306" rx="14" ry="40" transform="rotate(34 930 306)" opacity="0.75"/>
+    <ellipse cx="980" cy="330" rx="12" ry="34" transform="rotate(52 980 330)" opacity="0.65"/>
+    <ellipse cx="646" cy="402" rx="12" ry="30" transform="rotate(-76 646 402)" opacity="0.7"/>
+    <ellipse cx="988" cy="404" rx="11" ry="28" transform="rotate(72 988 404)" opacity="0.6"/>
+    <ellipse cx="812" cy="222" rx="12" ry="36" opacity="0.65"/>
+  </g>
+  <g fill="#7b6342">
+    <ellipse cx="724" cy="266" rx="9" ry="26" transform="rotate(-32 724 266)" opacity="0.75"/>
+    <ellipse cx="896" cy="286" rx="9" ry="26" transform="rotate(26 896 286)" opacity="0.7"/>
+    <ellipse cx="762" cy="226" rx="8" ry="24" transform="rotate(-10 762 226)" opacity="0.6"/>
+  </g>
+
+  <!-- vase -->
+  <path d="M742 474 C 736 500 690 534 676 626 C 662 720 692 800 752 834 L 872 834 C 932 800 962 720 948 626 C 934 534 888 500 882 474 Z" fill="url(#vase)"/>
+  <path d="M742 474 C 736 500 690 534 676 626 C 662 720 692 800 752 834 L 872 834 C 932 800 962 720 948 626 C 934 534 888 500 882 474 Z" fill="url(#vaseShade)"/>
+  <path d="M714 606 C 708 686 728 756 766 800" fill="none" stroke="#fff3df" stroke-opacity="0.5" stroke-width="22" stroke-linecap="round" filter="url(#blur6)"/>
+  <ellipse cx="812" cy="474" rx="70" ry="18" fill="#8d6648"/>
+  <ellipse cx="812" cy="470" rx="70" ry="18" fill="#e7cfad"/>
+  <ellipse cx="812" cy="472" rx="52" ry="11" fill="#5d402c"/>
+  <path d="M806 834 L806 848 C 806 862 818 872 832 872 C 846 872 858 862 858 848 L858 834 Z" fill="#a8815e"/>
+
+  <!-- books -->
+  <g>
+    <rect x="250" y="900" width="300" height="46" rx="6" fill="url(#book)" transform="rotate(-3 400 923)"/>
+    <rect x="262" y="884" width="288" height="26" rx="5" fill="#e9ddca" transform="rotate(-3 406 897)"/>
+    <rect x="270" y="944" width="280" height="56" rx="6" fill="url(#spine)" transform="rotate(-1 410 972)"/>
+    <rect x="290" y="954" width="170" height="4" fill="#d9b285" opacity="0.65"/>
+    <rect x="290" y="968" width="110" height="3" fill="#d9b285" opacity="0.4"/>
+    <rect x="252" y="996" width="300" height="34" rx="5" fill="#dfd0bb" transform="rotate(1 402 1013)"/>
+  </g>
+
+  <!-- bowl and lemon -->
+  <g>
+    <ellipse cx="1182" cy="974" rx="128" ry="28" fill="#604a37" opacity="0.25" filter="url(#blur6)"/>
+    <path d="M1062 914 C 1066 986 1100 1014 1182 1014 C 1264 1014 1298 986 1302 914 Z" fill="#efe4d3"/>
+    <path d="M1062 914 C 1066 986 1100 1014 1182 1014 C 1264 1014 1298 986 1302 914 Z" fill="#9a7c5e" opacity="0.18"/>
+    <ellipse cx="1182" cy="914" rx="120" ry="26" fill="#f8efe1"/>
+    <ellipse cx="1182" cy="916" rx="104" ry="18" fill="#7b5d43" opacity="0.25"/>
+    <ellipse cx="1180" cy="906" rx="56" ry="42" fill="url(#lemon)"/>
+    <path d="M1224 878 C 1244 870 1252 884 1240 894" fill="none" stroke="#8c6a2a" stroke-width="4" stroke-linecap="round"/>
+    <ellipse cx="1158" cy="892" rx="14" ry="7" fill="#fff5c8" opacity="0.55" transform="rotate(-24 1158 892)"/>
+  </g>
+
+  <!-- fine table texture -->
+  <g stroke="#f0e2ce" stroke-opacity="0.22" stroke-width="1">
+    <path d="M280 1040 C 520 1028 690 1044 910 1038"/>
+    <path d="M220 1082 C 500 1070 760 1088 1040 1078"/>
+    <path d="M340 1122 C 640 1112 940 1128 1260 1116"/>
+  </g>
+
+  <rect width="1600" height="1200" filter="url(#grain)" opacity="0.55" style="mix-blend-mode:multiply"/>
+  <rect x="-120" y="-120" width="1840" height="1440" fill="none" stroke="#2f2115" stroke-width="260" opacity="0.22" filter="url(#vignette)"/>
+</svg>

@@ -1,0 +1,494 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>CutOut — Background removal in the browser | {{STUDIO_SHORT}} Studio</title>
+    <meta
+      name="description"
+      content="Remove image backgrounds in your browser with a real U²-Netp model. No upload, no account, no API key. Transparent PNG out, plus a FastAPI service for production."
+    />
+    <meta name="author" content="{{FOUNDER}}" />
+    <link rel="canonical" href="{{SITE_URL}}/projects/cutout/" />
+    <meta
+      property="og:title"
+      content="CutOut — Background removal in the browser | {{STUDIO_SHORT}} Studio"
+    />
+    <meta
+      property="og:description"
+      content="Remove image backgrounds in your browser with a real U²-Netp model. No upload, no account, no API key. Transparent PNG out, plus a FastAPI service for production."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="{{SITE_URL}}/projects/cutout/" />
+    <meta property="og:image" content="{{SITE_URL}}/assets/og-polarbeam.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#0A0A0A" />
+    <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css?v=2" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="site-header">
+      <div class="wrap header-inner">
+        <a
+          class="brand"
+          href="../../"
+          aria-label="CutOut by {{STUDIO_SHORT}} Studio — back to all projects"
+        >
+          <span class="brand-mark" aria-hidden="true">
+            <svg
+              viewBox="0 0 32 32"
+              width="22"
+              height="22"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.6"
+            >
+              <path d="M4 4h8v8H4zM20 4h8v8h-8zM4 20h8v8H4zM20 20h8v8h-8z" />
+            </svg>
+          </span>
+          <span class="brand-text">
+            <span class="brand-name">CutOut</span>
+            <span class="brand-sub">{{STUDIO_SHORT}} Studio</span>
+          </span>
+        </a>
+
+        <button
+          class="menu-btn"
+          id="menu-btn"
+          type="button"
+          aria-expanded="false"
+          aria-controls="site-nav"
+          aria-label="Toggle menu"
+        >
+          <span aria-hidden="true"></span><span aria-hidden="true"></span>
+        </button>
+
+        <nav class="site-nav" id="site-nav" aria-label="Main">
+          <a href="#studio">Studio</a>
+          <a href="#how">How it works</a>
+          <a href="#service">Python service</a>
+          <a class="btn btn-sm" href="../../services.html#contact">Hire {{STUDIO_SHORT}}</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main" tabindex="-1">
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="wrap hero-grid">
+          <div class="hero-copy">
+            <p class="eyebrow">
+              <span aria-hidden="true"></span> No. 06 — browser background removal
+            </p>
+            <h1 id="hero-title">Remove the background.<br /><em>Keep the subject.</em></h1>
+            <p class="lede">
+              A real U²-Netp segmentation model runs in this tab. No upload, no queue, no API key.
+              Drop a portrait or product shot and get a transparent PNG in a few seconds.
+            </p>
+            <div class="hero-actions">
+              <a class="btn" href="#studio"
+                >Open the studio <span class="btn-arrow" aria-hidden="true">↓</span></a
+              >
+              <a class="news-link" href="#how"
+                >See how it works <span aria-hidden="true">→</span></a
+              >
+            </div>
+            <ul class="hero-facts">
+              <li>U²-Netp</li>
+              <li>4.4 MB model</li>
+              <li>On-device</li>
+              <li>PNG out</li>
+            </ul>
+          </div>
+
+          <figure
+            class="hero-plate"
+            aria-label="Before and after: a portrait isolated from its yellow background"
+          >
+            <div class="plate-top">
+              <span>sample-portrait.jpg</span>
+              <span>1200 × 1057</span>
+            </div>
+            <div class="plate-media">
+              <div class="plate-half plate-before">
+                <img
+                  src="assets/sample-portrait.jpg"
+                  alt="Original portrait against a yellow background"
+                />
+                <span class="plate-tag">Original</span>
+              </div>
+              <div class="plate-half plate-after">
+                <img
+                  src="assets/sample-portrait-cutout.webp"
+                  alt="The same portrait with the background removed, shown on a checkerboard"
+                />
+                <span class="plate-tag">Cutout</span>
+              </div>
+              <span class="plate-divider" aria-hidden="true"><i></i></span>
+            </div>
+            <figcaption class="plate-foot">
+              <span>U²-Netp · one pass</span>
+              <span>Actual model output</span>
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="studio" id="studio" aria-labelledby="studio-title">
+        <div class="wrap">
+          <div class="section-head">
+            <div>
+              <p class="section-label">I · The studio</p>
+              <h2 id="studio-title">Drop a photo.<br />Lift the subject.</h2>
+            </div>
+            <p class="section-note">
+              Everything runs on this device. The first run downloads the model once (~16 MB with
+              the runtime); after that, each image takes a second or two.
+            </p>
+          </div>
+
+          <div class="studio-grid">
+            <aside class="control-card" aria-label="Cutout controls">
+              <div class="control-head">
+                <p class="mono">01 / Source</p>
+                <span class="status-chip" id="status-chip"
+                  ><i aria-hidden="true"></i><span id="status-text">Ready</span></span
+                >
+              </div>
+
+              <label class="dropzone" id="dropzone" for="file-input">
+                <input
+                  id="file-input"
+                  type="file"
+                  accept="image/jpeg,image/png,image/webp"
+                  hidden
+                />
+                <span class="drop-icon" aria-hidden="true">
+                  <svg
+                    viewBox="0 0 32 32"
+                    width="24"
+                    height="24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.7"
+                  >
+                    <path d="M16 21V7M10 13l6-6 6 6M6 21v5h20v-5" />
+                  </svg>
+                </span>
+                <span class="drop-copy"
+                  ><strong>Drop a photo</strong> or <span class="drop-browse">browse</span></span
+                >
+                <span class="drop-meta">JPEG · PNG · WebP · 15 MB max</span>
+              </label>
+
+              <div class="file-meta">
+                <p class="file-name" id="file-name">sample-portrait.jpg</p>
+                <p class="file-dims" id="file-dims">1200 × 1057 px · 87 KB</p>
+              </div>
+
+              <button class="btn btn-remove" id="remove-btn" type="button">
+                <span>Remove background</span>
+                <span class="btn-icon" aria-hidden="true">✳</span>
+              </button>
+
+              <div class="progress-box" id="progress-box" hidden>
+                <div class="progress-top">
+                  <span id="progress-label">Loading model</span>
+                  <span id="progress-value">0%</span>
+                </div>
+                <div class="progress-track"><span id="progress-fill"></span></div>
+              </div>
+
+              <div class="result-controls" id="result-controls" hidden>
+                <p class="control-label">Background for download</p>
+                <div class="swatches" role="group" aria-label="Background color">
+                  <button
+                    class="swatch swatch-transparent is-active"
+                    type="button"
+                    data-bg="transparent"
+                    aria-pressed="true"
+                    title="Transparent"
+                  >
+                    <span class="sr-only">Transparent</span>
+                  </button>
+                  <button
+                    class="swatch"
+                    type="button"
+                    data-bg="#ffffff"
+                    style="--swatch: #ffffff"
+                    aria-pressed="false"
+                    title="White"
+                  >
+                    <span class="sr-only">White</span>
+                  </button>
+                  <button
+                    class="swatch"
+                    type="button"
+                    data-bg="#0a0a0a"
+                    style="--swatch: #0a0a0a"
+                    aria-pressed="false"
+                    title="Black"
+                  >
+                    <span class="sr-only">Black</span>
+                  </button>
+                  <button
+                    class="swatch"
+                    type="button"
+                    data-bg="#f3efe6"
+                    style="--swatch: #f3efe6"
+                    aria-pressed="false"
+                    title="Bone"
+                  >
+                    <span class="sr-only">Bone</span>
+                  </button>
+                </div>
+                <button class="btn btn-download" id="download-btn" type="button">
+                  <span>Download PNG</span>
+                  <span class="btn-arrow" aria-hidden="true">↓</span>
+                </button>
+              </div>
+
+              <p class="model-note" id="model-note">
+                The model loads on the first run, then stays cached in this tab.
+              </p>
+              <p class="form-note">
+                <span class="note-dot" aria-hidden="true"></span> Photos stay in the browser. No
+                upload, no account. U²-Netp by Xuebin Qin, Apache-2.0.
+              </p>
+              <p class="notice" id="notice" role="status" hidden></p>
+            </aside>
+
+            <div class="stage-card">
+              <div class="stage-head">
+                <p class="mono">02 / Canvas</p>
+                <div class="view-toggle" id="view-toggle" role="group" aria-label="View" hidden>
+                  <button class="toggle-btn" id="view-cutout" type="button" aria-pressed="true">
+                    Cutout
+                  </button>
+                  <button class="toggle-btn" id="view-original" type="button" aria-pressed="false">
+                    Original
+                  </button>
+                </div>
+              </div>
+
+              <div class="stage-frame" id="stage-frame">
+                <img
+                  class="stage-img"
+                  id="stage-img"
+                  src="assets/sample-portrait.jpg"
+                  alt="Sample portrait against a yellow background"
+                  width="1200"
+                  height="1057"
+                />
+                <span class="stage-badge" id="stage-badge" hidden>PNG · alpha</span>
+              </div>
+
+              <div class="stage-foot">
+                <p id="stage-caption">
+                  Sample photo from Pexels. Press “Remove background” to segment it.
+                </p>
+                <p class="mono" id="timing">U²-Netp / 320 × 320</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="how" id="how" aria-labelledby="how-title">
+        <div class="wrap">
+          <div class="section-head">
+            <div>
+              <p class="section-label">II · Under the hood</p>
+              <h2 id="how-title">Three passes.<br />No server.</h2>
+            </div>
+            <p class="section-note">
+              The same architecture runs in the Python service below. The browser is just a
+              different runtime for the same ONNX graph.
+            </p>
+          </div>
+
+          <ol class="how-grid">
+            <li>
+              <span class="step-num">01</span>
+              <h3>Decode locally</h3>
+              <p>
+                The file is read with the browser’s image decoder and drawn to a 320 × 320 canvas.
+                Nothing is sent over the network.
+              </p>
+            </li>
+            <li>
+              <span class="step-num">02</span>
+              <h3>Predict a mask</h3>
+              <p>
+                U²-Netp receives a normalized 3-channel tensor. WebAssembly runs the ONNX graph and
+                returns a 320 × 320 saliency mask.
+              </p>
+            </li>
+            <li>
+              <span class="step-num">03</span>
+              <h3>Composite alpha</h3>
+              <p>
+                The mask is normalized, scaled to the photo, and applied with
+                <code>destination-in</code>. The result is a transparent PNG.
+              </p>
+            </li>
+          </ol>
+
+          <p class="privacy-strip">
+            <span aria-hidden="true">●</span> The photo never leaves this tab. The only network
+            requests are the page assets, the model, and the wasm runtime — all from this origin.
+          </p>
+        </div>
+      </section>
+
+      <section class="service" id="service" aria-labelledby="service-title">
+        <div class="wrap service-grid">
+          <div class="service-copy">
+            <p class="section-label">III · Production</p>
+            <h2 id="service-title">Need this<br />as an API?</h2>
+            <p>
+              The repo includes a FastAPI service that runs the same ONNX model with onnxruntime.
+              Deploy it on a small container host; swap in a larger model or a GPU when volume
+              grows.
+            </p>
+            <ul class="service-list">
+              <li>
+                <span>01</span> <span><code>POST /remove</code> with a multipart image</span>
+              </li>
+              <li><span>02</span> <span>model loaded once at startup</span></li>
+              <li><span>03</span> <span>transparent PNG response</span></li>
+            </ul>
+            <div class="service-actions">
+              <a class="btn" href="../../python/cutout-service/main.py" download
+                >Download main.py <span class="btn-arrow" aria-hidden="true">↓</span></a
+              >
+              <a class="news-link" href="../../python/cutout-service/README.md" download
+                >Read the service guide <span aria-hidden="true">↗</span></a
+              >
+            </div>
+          </div>
+
+          <div class="code-card" aria-label="FastAPI service example">
+            <div class="code-head">
+              <span class="mono">python / fastapi</span>
+              <span class="code-tag">onnxruntime</span>
+            </div>
+            <pre
+              class="code-body"
+            ><code><span class="tok">@app.post</span>(<span class="str">"/remove"</span>)
+<span class="tok">async def</span> remove(file: UploadFile = File(...)):
+    image = Image.open(file.file)
+    mask = predict(image)
+    cutout = apply_alpha(image, mask)
+    buffer = BytesIO()
+    cutout.save(buffer, <span class="str">"PNG"</span>)
+    <span class="tok">return</span> Response(buffer.getvalue(), media_type=<span class="str">"image/png"</span>)
+
+<span class="comment"># curl -F "file=@portrait.jpg" \
+#   http://localhost:8000/remove -o cutout.png</span></code></pre>
+            <div class="code-foot">
+              <span>No API key</span>
+              <span>PNG in / PNG out</span>
+              <span>Dockerfile included</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="cta" aria-labelledby="cta-title">
+        <div class="wrap cta-grid">
+          <div>
+            <p class="section-label">IV · Next</p>
+            <h2 id="cta-title">Your product photos<br />deserve a clean edge.</h2>
+          </div>
+          <div class="cta-copy">
+            <p>
+              I build on-device tools, image APIs, and small ML systems that ship without a platform
+              bill. If your catalogue needs consistent cutouts, start with a model that runs on the
+              user’s machine.
+            </p>
+            <div class="cta-actions">
+              <a class="btn btn-invert" href="../../services.html#contact"
+                >Hire {{STUDIO_SHORT}} <span class="btn-arrow" aria-hidden="true">→</span></a
+              >
+              <a class="news-link" href="../pixelpress/"
+                >See PixelPress <span aria-hidden="true">→</span></a
+              >
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="wrap footer-grid">
+        <div class="footer-brand">
+          <a class="brand" href="../../">
+            <span class="brand-mark" aria-hidden="true">
+              <svg
+                viewBox="0 0 32 32"
+                width="22"
+                height="22"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.6"
+              >
+                <path d="M4 4h8v8H4zM20 4h8v8h-8zM4 20h8v8H4zM20 20h8v8h-8z" />
+              </svg>
+            </span>
+            <span class="brand-text"
+              ><span class="brand-name">CutOut</span
+              ><span class="brand-sub">{{STUDIO_SHORT}} Studio</span></span
+            >
+          </a>
+          <p>
+            Browser background removal with a real segmentation model, plus the Python service for
+            production.
+          </p>
+        </div>
+        <div>
+          <h3>Projects</h3>
+          <a href="../../">All projects</a>
+          <a href="../nexacrm/">NexaCRM</a>
+          <a href="../aster-dental/">Aster Dental</a>
+          <a href="../leadflow/">LeadFlow</a>
+        </div>
+        <div>
+          <h3>Explore</h3>
+          <a href="#studio">Studio</a>
+          <a href="#how">How it works</a>
+          <a href="#service">Python service</a>
+          <a href="overview.html">Case study</a>
+        </div>
+        <div>
+          <h3>Contact</h3>
+          <a href="mailto:{{EMAIL}}">{{EMAIL}}</a>
+          <a href="../../services.html#contact">Start a project</a>
+          <a href="https://github.com/YashVerm-A" target="_blank" rel="noopener">GitHub ↗</a>
+        </div>
+      </div>
+      <div class="wrap footer-bottom">
+        <p>
+          © <span id="year">2026</span> {{STUDIO_SHORT}} Studio. Demo only — photos stay in your
+          browser.
+        </p>
+        <p>U²-Netp · ONNX Runtime Web · Apache-2.0 / MIT</p>
+      </div>
+    </footer>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <p class="sr-only" id="live-status" role="status" aria-live="polite"></p>
+
+    <script src="vendor/ort.min.js"></script>
+    <script src="app.js?v=2"></script>
+  </body>
+</html>

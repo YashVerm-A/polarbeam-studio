@@ -1,0 +1,459 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SlotWise — Appointments, payments and follow-ups | {{STUDIO_SHORT}} Studio</title>
+  <meta name="description" content="SlotWise is a multi-tenant booking platform for Indian salons, clinics, gyms and studios. Branded booking page, Hinglish AI assistant, UPI deposits, no-show risk, WhatsApp reminders and analytics. Runs with zero API keys.">
+  <meta name="author" content="{{FOUNDER}}">
+  <link rel="canonical" href="{{SITE_URL}}/projects/slotwise/">
+  <meta property="og:title" content="SlotWise — Appointments, payments and follow-ups | {{STUDIO_SHORT}} Studio">
+  <meta property="og:description" content="SlotWise is a multi-tenant booking platform for Indian salons, clinics, gyms and studios. Branded booking page, Hinglish AI assistant, UPI deposits, no-show risk, WhatsApp reminders and analytics. Runs with zero API keys.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="{{SITE_URL}}/projects/slotwise/">
+  <meta property="og:image" content="{{SITE_URL}}/assets/og-polarbeam.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#F4F1E8">
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,700;12..96,800&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bone: #f4f1e8;
+      --bone-2: #ece7d9;
+      --ink: #161616;
+      --ink-soft: #3d3a31;
+      --muted: #6e6a5e;
+      --rule: #d8d3c3;
+      --cobalt: #2447f9;
+      --cobalt-deep: #1a34c4;
+      --lime: #c6f24e;
+      --teal: #0f766e;
+      --display: "Bricolage Grotesque", "Arial Black", system-ui, sans-serif;
+      --body: "Public Sans", system-ui, -apple-system, sans-serif;
+      --pad: clamp(20px, 4vw, 56px);
+      --max: 1180px;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+    body {
+      margin: 0; background: var(--bone); color: var(--ink);
+      font-family: var(--body); font-size: 16px; line-height: 1.55;
+      -webkit-font-smoothing: antialiased; overflow-x: clip;
+    }
+    ::selection { background: var(--cobalt); color: var(--bone); }
+    img { display: block; max-width: 100%; height: auto; }
+    a { color: inherit; text-decoration: none; }
+    h1, h2, h3, p, ul, ol, figure { margin: 0; }
+    ul, ol { padding: 0; list-style: none; }
+    code, pre { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    :focus-visible { outline: 2px solid var(--cobalt); outline-offset: 3px; }
+    .skip-link {
+      position: fixed; top: 10px; left: 10px; z-index: 200; padding: 10px 16px;
+      background: var(--ink); color: var(--bone); font-size: 13px;
+      transform: translateY(-180%); transition: transform .15s ease;
+    }
+    .skip-link:focus { transform: none; }
+    .wrap { max-width: var(--max); margin: 0 auto; padding: 0 var(--pad); }
+
+    /* header */
+    .site-header {
+      position: sticky; top: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between; gap: 24px;
+      padding: 14px var(--pad);
+      background: color-mix(in srgb, var(--bone) 94%, transparent);
+      backdrop-filter: blur(10px); border-bottom: 1px solid var(--rule);
+    }
+    .wordmark { display: inline-flex; align-items: center; gap: 10px; font-family: var(--display); font-size: 17px; font-weight: 700; letter-spacing: -.02em; }
+    .wordmark em { font-style: normal; color: var(--muted); font-weight: 500; }
+    .site-nav { display: flex; align-items: center; gap: clamp(14px, 2.2vw, 28px); font-size: 13px; font-weight: 500; }
+    .site-nav a:hover { color: var(--cobalt); }
+    .nav-cta { padding: 9px 14px; background: var(--ink); color: var(--bone) !important; }
+    .nav-cta:hover { background: var(--cobalt); }
+
+    /* hero */
+    .hero { padding: clamp(48px, 8vw, 96px) var(--pad) clamp(32px, 5vw, 56px); }
+    .eyebrow { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; font-size: 11px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+    .eyebrow .num { display: inline-grid; place-items: center; width: 26px; height: 26px; border: 1px solid var(--ink); color: var(--ink); font-size: 11px; letter-spacing: 0; }
+    .hero h1 { margin: 22px 0 0; font-family: var(--display); font-size: clamp(56px, 11vw, 144px); line-height: .88; letter-spacing: -.055em; font-weight: 700; }
+    .hero h1 span { color: var(--cobalt); }
+    .hero-lede { margin-top: 26px; max-width: 62ch; font-size: clamp(18px, 2vw, 22px); line-height: 1.45; color: var(--ink-soft); }
+    .hero-lede strong { font-weight: 600; color: var(--ink); }
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 26px; }
+    .chip { padding: 6px 11px; border: 1px solid var(--rule); font-size: 11.5px; font-weight: 500; color: var(--ink-soft); background: color-mix(in srgb, var(--bone-2) 55%, transparent); }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
+    .btn { display: inline-flex; align-items: center; gap: 8px; padding: 13px 20px; font-size: 14px; font-weight: 600; border: 1px solid var(--ink); transition: background .18s ease, color .18s ease, transform .18s ease; }
+    .btn:hover { transform: translateY(-1px); }
+    .btn-solid { background: var(--ink); color: var(--bone); }
+    .btn-solid:hover { background: var(--cobalt); border-color: var(--cobalt); }
+    .btn-line:hover { background: var(--ink); color: var(--bone); }
+
+    .hero-shot { margin-top: clamp(40px, 6vw, 72px); border: 1px solid var(--ink); background: var(--ink); }
+    .hero-shot img { width: 100%; }
+    .hero-shot figcaption { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; padding: 12px 16px; color: color-mix(in srgb, var(--bone) 70%, transparent); font-size: 11.5px; }
+    .hero-shot figcaption span:last-child { color: var(--lime); }
+
+    /* stats */
+    .stats { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--ink); border-bottom: 1px solid var(--rule); margin: 0 var(--pad); max-width: var(--max); }
+    .stat { padding: 24px 18px 24px 0; }
+    .stat + .stat { padding-left: 18px; border-left: 1px solid var(--rule); }
+    .stat b { display: block; font-family: var(--display); font-size: clamp(26px, 3.4vw, 40px); font-weight: 600; letter-spacing: -.03em; line-height: 1; }
+    .stat span { display: block; margin-top: 7px; font-size: 11px; letter-spacing: .05em; text-transform: uppercase; color: var(--muted); }
+    .stats-outer { max-width: var(--max); margin: 0 auto; padding: 0 var(--pad); }
+    .stats-inner { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--ink); border-bottom: 1px solid var(--rule); }
+
+    /* sections */
+    section.block { padding: clamp(56px, 8vw, 96px) var(--pad) 0; }
+    .section-head { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.4fr); gap: clamp(20px, 5vw, 72px); align-items: start; padding-bottom: 28px; border-bottom: 1px solid var(--ink); }
+    .section-head h2 { font-family: var(--display); font-size: clamp(30px, 4.4vw, 54px); line-height: .98; letter-spacing: -.04em; font-weight: 600; }
+    .section-head p { max-width: 62ch; color: var(--ink-soft); font-size: 15.5px; }
+    .section-head p + p { margin-top: 12px; }
+
+    .feature-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; border-left: 1px solid var(--rule); margin-top: 0; }
+    .feature { padding: 26px 24px 30px; border-right: 1px solid var(--rule); border-bottom: 1px solid var(--rule); }
+    .feature-num { font-size: 11px; font-weight: 600; letter-spacing: .1em; color: var(--cobalt); }
+    .feature h3 { margin: 12px 0 8px; font-family: var(--display); font-size: 20px; font-weight: 600; letter-spacing: -.02em; line-height: 1.15; }
+    .feature p { font-size: 13.5px; color: var(--ink-soft); }
+    .feature code { font-size: 11.5px; background: var(--bone-2); padding: 1px 5px; }
+
+    /* gallery */
+    .gallery { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; margin-top: 28px; }
+    .gallery figure { border: 1px solid var(--rule); background: #fff; overflow: clip; }
+    .gallery .wide { grid-column: 1 / -1; }
+    .gallery a { display: block; background: var(--bone-2); }
+    .gallery img { width: 100%; transition: opacity .2s ease; }
+    .gallery a:hover img { opacity: .9; }
+    .gallery figcaption { padding: 12px 14px; font-size: 12px; color: var(--muted); border-top: 1px solid var(--rule); }
+    .gallery figcaption b { color: var(--ink); font-weight: 600; }
+
+    .mobile-band { margin-top: 24px; display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: clamp(20px, 4vw, 44px); align-items: center; padding: clamp(20px, 4vw, 36px); background: var(--ink); color: var(--bone); }
+    .mobile-band img { width: 100%; max-width: 220px; justify-self: center; border: 1px solid rgba(244,241,232,.18); }
+    .mobile-band .kicker { font-size: 10.5px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--lime); }
+    .mobile-band h3 { margin-top: 10px; font-family: var(--display); font-size: clamp(24px, 3vw, 36px); line-height: 1.02; letter-spacing: -.03em; font-weight: 600; }
+    .mobile-band p { margin-top: 10px; max-width: 54ch; font-size: 13.5px; color: color-mix(in srgb, var(--bone) 72%, transparent); }
+
+    /* run */
+    .run-panel { margin-top: 28px; display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr); gap: 0; border: 1px solid var(--ink); }
+    .run-main { min-width: 0; padding: clamp(24px, 4vw, 40px); background: var(--ink); color: var(--bone); }
+    .run-main h3 { font-family: var(--display); font-size: clamp(22px, 2.6vw, 30px); letter-spacing: -.025em; font-weight: 600; }
+    .run-main p { margin-top: 8px; color: color-mix(in srgb, var(--bone) 68%, transparent); font-size: 13.5px; }
+    pre { margin: 18px 0 0; padding: 18px; background: #0b0b0b; border: 1px solid #2a2a2a; color: var(--lime); font-size: 12.5px; line-height: 1.75; overflow-x: auto; }
+    pre .dim { color: #8b8b8b; }
+    .run-side { min-width: 0; padding: clamp(24px, 4vw, 40px); background: var(--bone-2); }
+    .run-side h3 { font-family: var(--display); font-size: 18px; font-weight: 600; letter-spacing: -.02em; }
+    .creds { margin-top: 14px; border-top: 1px solid var(--rule); }
+    .cred { display: flex; justify-content: space-between; gap: 16px; padding: 11px 0; border-bottom: 1px solid var(--rule); font-size: 12.5px; }
+    .cred span:first-child { color: var(--muted); }
+    .cred code { font-size: 12px; font-weight: 600; overflow-wrap: anywhere; }
+    @media (max-width: 480px) { .cred { flex-wrap: wrap; gap: 2px 16px; } }
+    .run-side p { margin-top: 16px; font-size: 12.5px; color: var(--ink-soft); }
+    .run-links { display: flex; flex-wrap: wrap; gap: 8px 18px; margin-top: 18px; font-size: 12.5px; font-weight: 600; }
+    .run-links a { border-bottom: 1px solid var(--cobalt); color: var(--cobalt-deep); }
+    .run-links a:hover { color: var(--ink); border-color: var(--ink); }
+
+    .deploy-band { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 24px; align-items: center; padding: 22px 24px; border: 1px solid var(--ink); border-top: 0; background: var(--bone); }
+    .deploy-band h3 { font-family: var(--display); font-size: clamp(20px, 2.2vw, 27px); line-height: 1.05; letter-spacing: -.03em; font-weight: 600; }
+    .deploy-band p { margin-top: 7px; max-width: 72ch; font-size: 12.5px; color: var(--ink-soft); }
+    .deploy-band .btn { flex: none; }
+    @media (max-width: 720px) { .deploy-band { grid-template-columns: 1fr; } }
+
+    /* stack */
+    .layers { display: grid; grid-template-columns: repeat(3, 1fr); margin-top: 28px; border-top: 1px solid var(--ink); }
+    .layer { padding: 22px 24px 26px 0; border-bottom: 1px solid var(--rule); }
+    .layer + .layer { padding-left: 24px; border-left: 1px solid var(--rule); }
+    .layer h3 { font-family: var(--display); font-size: 17px; font-weight: 600; letter-spacing: -.015em; }
+    .layer p { margin-top: 6px; font-size: 13px; color: var(--ink-soft); }
+    .layer code { font-size: 11.5px; color: var(--cobalt-deep); }
+
+    /* close */
+    .close { margin-top: clamp(56px, 8vw, 96px); border-top: 1px solid var(--ink); background: var(--bone-2); }
+    .close-inner { max-width: var(--max); margin: 0 auto; padding: clamp(40px, 6vw, 72px) var(--pad); display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 28px; }
+    .close h2 { font-family: var(--display); font-size: clamp(30px, 4.6vw, 56px); line-height: .96; letter-spacing: -.045em; font-weight: 600; max-width: 16ch; }
+    .close p { margin-top: 12px; max-width: 52ch; font-size: 14.5px; color: var(--ink-soft); }
+
+    footer { padding: 22px var(--pad); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; font-size: 11.5px; color: var(--muted); border-top: 1px solid var(--rule); }
+    footer a { text-decoration: underline; text-underline-offset: 3px; }
+    footer a:hover { color: var(--ink); }
+
+    @media (max-width: 900px) {
+      .section-head { grid-template-columns: 1fr; gap: 14px; }
+      .feature-grid { grid-template-columns: repeat(2, 1fr); }
+      .run-panel { grid-template-columns: minmax(0, 1fr); }
+      .layers { grid-template-columns: 1fr; }
+      .layer { padding-right: 0; }
+      .layer + .layer { padding-left: 0; border-left: 0; }
+    }
+    @media (max-width: 640px) {
+      .site-nav a:not(.nav-cta) { display: none; }
+      .stats-inner { grid-template-columns: repeat(2, 1fr); }
+      .stat:nth-child(3) { border-left: 0; padding-left: 0; }
+      .stat:nth-child(n+3) { border-top: 1px solid var(--rule); }
+      .feature-grid { grid-template-columns: 1fr; border-left: 0; }
+      .feature { border-right: 0; }
+      .gallery { grid-template-columns: 1fr; }
+      .mobile-band { grid-template-columns: 1fr; }
+      .hero h1 { font-size: clamp(54px, 19vw, 96px); }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <a class="wordmark" href="../../index.html" aria-label="{{STUDIO_SHORT}} Studio home">
+      <svg width="24" height="24" viewBox="0 0 64 64" aria-hidden="true">
+  <rect width="64" height="64" rx="13" fill="#2447F9"/>
+  <path d="M32 8 38 26 56 32 38 38 32 56 26 38 8 32 26 26Z" fill="#F4F1E8"/>
+  <circle cx="32" cy="32" r="4.5" fill="#C6F24E"/>
+</svg>
+      <span>{{STUDIO_SHORT}} <em>Studio</em></span>
+    </a>
+    <nav class="site-nav" aria-label="Page">
+      <a href="#build">Build notes</a>
+      <a href="#screens">Screens</a>
+      <a href="#run">Run it</a>
+      <a class="nav-cta" href="../../services.html#contact">Start a project</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="hero wrap" aria-labelledby="title">
+      <p class="eyebrow"><span class="num">07</span> Full-stack SaaS · Self-hosted demo</p>
+      <h1 id="title">Slot<span>Wise</span></h1>
+      <p class="hero-lede">
+        Appointments, payments and follow-ups for Indian service businesses.
+        A branded booking page, a <strong>Hinglish-speaking AI receptionist</strong>,
+        UPI deposits, no-show risk and WhatsApp reminders — in one multi-tenant app.
+      </p>
+      <div class="chips" aria-label="Technology">
+        <span class="chip">Next.js 14</span>
+        <span class="chip">TypeScript</span>
+        <span class="chip">PostgreSQL + Prisma</span>
+        <span class="chip">Auth.js</span>
+        <span class="chip">Razorpay / UPI</span>
+        <span class="chip">WhatsApp Cloud API</span>
+        <span class="chip">Tool-calling AI</span>
+      </div>
+      <div class="hero-actions">
+        <a class="btn btn-solid" href="#run">Run the demo <span aria-hidden="true">→</span></a>
+        <a class="btn btn-line" href="#build">See how it works</a>
+      </div>
+
+      <figure class="hero-shot">
+        <img src="../../assets/slotwise/public-booking.webp" width="1440" height="1000" alt="SlotWise public booking page for Glow & Co. salon, showing services, stylists and live availability">
+        <figcaption><span>Public booking page · /b/demo-salon</span><span>Mock mode · no API keys</span></figcaption>
+      </figure>
+    </section>
+
+    <div class="stats-outer">
+      <div class="stats-inner" aria-label="Project facts">
+        <div class="stat"><b>2</b><span>demo tenants</span></div>
+        <div class="stat"><b>6 wks</b><span>seeded history</span></div>
+        <div class="stat"><b>48</b><span>automated tests</span></div>
+        <div class="stat"><b>0</b><span>API keys needed</span></div>
+      </div>
+    </div>
+
+    <section class="block wrap" id="build" aria-labelledby="build-title">
+      <div class="section-head">
+        <h2 id="build-title">A booking page is the easy part.</h2>
+        <div>
+          <p>A salon loses money in three places: no-shows, staff time spent confirming appointments, and a WhatsApp inbox nobody answers. SlotWise fixes all three from one booking page — then shows the owner what happened.</p>
+          <p>Every external service has a mock path, so the whole product can be reviewed offline. Razorpay, WhatsApp and real LLM providers switch on with environment variables; the business logic is the same in both modes.</p>
+        </div>
+      </div>
+
+      <div class="feature-grid">
+        <article class="feature">
+          <p class="feature-num">01 / BOOKING ENGINE</p>
+          <h3>Two people cannot take the same slot.</h3>
+          <p>Working hours, buffers, holidays, lead time and existing bookings generate the grid. A Postgres exclusion constraint plus serializable retries make the database the final arbiter — not an application check that races.</p>
+        </article>
+        <article class="feature">
+          <p class="feature-num">02 / AI RECEPTIONIST</p>
+          <h3>English, Hindi, Hinglish — with tools.</h3>
+          <p>Availability, booking, reschedule, cancel and FAQs are tool calls against live tenant data. It never invents a price or a slot. If it cannot help, it hands the conversation to a human. Mock mode is a deterministic state machine; OpenAI and Anthropic use the same tools.</p>
+        </article>
+        <article class="feature">
+          <p class="feature-num">03 / NO-SHOW RISK</p>
+          <h3>Explainable, not a black box.</h3>
+          <p>First visit, short notice, evening slot, Monday, prior no-shows and completed visits produce a score with human-readable reasons. High risk forces at least a 20% deposit and an extra reminder. The interface can be swapped for a trained model later.</p>
+        </article>
+        <article class="feature">
+          <p class="feature-num">04 / WHATSAPP</p>
+          <h3>Follow-up that runs itself.</h3>
+          <p>Confirmation, 24-hour and 2-hour reminders, review request and 45-day win-back are queued from booking events and dispatched by a cron route. Opt-out keywords cancel queued messages. Every send lands in one log — mocked or live.</p>
+        </article>
+        <article class="feature">
+          <p class="feature-num">05 / PAYMENTS</p>
+          <h3>Deposit or full amount, then policy.</h3>
+          <p>Mock UPI checkout for demos; Razorpay Orders, HMAC signature verification and webhook reconciliation in live mode. Cancellation and refunds use the tenant's own window and policy — the same policy the assistant quotes.</p>
+        </article>
+        <article class="feature">
+          <p class="feature-num">06 / TENANCY</p>
+          <h3>One deployment, many businesses.</h3>
+          <p>Every owner query is scoped by <code>tenantId</code>; dashboard routes derive the tenant only from the session. Tests prove that Tenant A's services, staff, bookings and AI sessions never leak into Tenant B.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="block wrap" id="screens" aria-labelledby="screens-title">
+      <div class="section-head">
+        <h2 id="screens-title">Every screen is real.</h2>
+        <p>The screenshots below were captured from the running app, not designed separately. Two seeded businesses — Glow &amp; Co. salon and Twine Health clinic — share one codebase, one database and one deployment.</p>
+      </div>
+
+      <div class="gallery">
+        <figure class="wide">
+          <a href="../../assets/slotwise/confirmation.webp" aria-label="Open full booking confirmation screenshot">
+            <img src="../../assets/slotwise/confirmation.webp" width="1440" height="1000" loading="lazy" alt="Booking confirmation page showing the captured mock deposit, appointment summary and cancellation policy">
+          </a>
+          <figcaption><b>Confirmation.</b> The deposit is captured, the WhatsApp confirmation is queued, and the receipt, calendar file and policy are all on one page.</figcaption>
+        </figure>
+        <figure>
+          <a href="../../assets/slotwise/assistant-hinglish.webp" aria-label="Open full Hinglish assistant screenshot">
+            <img src="../../assets/slotwise/assistant-hinglish.webp" width="1440" height="1000" loading="lazy" alt="Chat widget answering a Hinglish question with live haircut availability">
+          </a>
+          <figcaption><b>Hinglish assistant.</b> “Kal shaam haircut available hai?” answered from live data, in the customer's language.</figcaption>
+        </figure>
+        <figure>
+          <a href="../../assets/slotwise/checkout.webp" aria-label="Open full checkout screenshot">
+            <img src="../../assets/slotwise/checkout.webp" width="1440" height="1000" loading="lazy" alt="Mock UPI deposit checkout with booking summary and payment options">
+          </a>
+          <figcaption><b>Checkout.</b> Deposit or full payment, cancellation policy and the amount shown before any money moves.</figcaption>
+        </figure>
+        <figure class="wide">
+          <a href="../../assets/slotwise/dashboard-today.webp" aria-label="Open full owner dashboard screenshot">
+            <img src="../../assets/slotwise/dashboard-today.webp" width="1440" height="1000" loading="lazy" alt="Owner dashboard showing today's calendar, revenue, bookings and risk badges">
+          </a>
+          <figcaption><b>Owner, today.</b> Calendar, money, next appointments and the message queue on one screen — built for a phone at the front desk.</figcaption>
+        </figure>
+        <figure>
+          <a href="../../assets/slotwise/bookings-risk.webp" aria-label="Open full bookings and risk screenshot">
+            <img src="../../assets/slotwise/bookings-risk.webp" width="1440" height="1000" loading="lazy" alt="Bookings table filtered to a customer with a High risk badge and risk reasons">
+          </a>
+          <figcaption><b>Risk badge.</b> The score and reasons are visible on the booking; high risk changes the deposit and reminder behaviour.</figcaption>
+        </figure>
+        <figure>
+          <a href="../../assets/slotwise/analytics.webp" aria-label="Open full analytics screenshot">
+            <img src="../../assets/slotwise/analytics.webp" width="1440" height="1000" loading="lazy" alt="Analytics charts for revenue, bookings per day, top services and peak hours">
+          </a>
+          <figcaption><b>Analytics.</b> Revenue, bookings per day, top services, repeat rate, no-show rate and peak hours from real bookings.</figcaption>
+        </figure>
+        <figure class="wide">
+          <a href="../../assets/slotwise/whatsapp.webp" aria-label="Open full WhatsApp log screenshot">
+            <img src="../../assets/slotwise/whatsapp.webp" width="1440" height="1000" loading="lazy" alt="WhatsApp message log and simulator showing queued and mocked reminders">
+          </a>
+          <figcaption><b>WhatsApp log.</b> Confirmations, reminders, reviews and win-backs queued automatically; the simulator answers without a Meta account.</figcaption>
+        </figure>
+      </div>
+
+      <aside class="mobile-band">
+        <img src="../../assets/slotwise/public-mobile.webp" width="780" height="1688" loading="lazy" alt="Mobile booking page showing service selection and the assistant button">
+        <div>
+          <p class="kicker">Mobile first</p>
+          <h3>Most bookings start in a chat, on a phone.</h3>
+          <p>The public page is built for a 390px screen first: one decision per step, thumb-sized targets, the assistant always reachable, and no pinch-zoom to read a price. The owner dashboard follows the same rule — a salon should not need a laptop at the front desk.</p>
+        </div>
+      </aside>
+    </section>
+
+    <section class="block wrap" id="run" aria-labelledby="run-title">
+      <div class="section-head">
+        <h2 id="run-title">Run it in five commands.</h2>
+        <p>Requires Docker Desktop. No Node, database, Razorpay account or WhatsApp credentials are needed. On first boot the container migrates, seeds both demo businesses and starts Next.js.</p>
+      </div>
+
+      <div class="run-panel">
+        <div class="run-main">
+          <h3>Terminal</h3>
+          <p>From the repository root. Change <code>APP_PORT</code> if 3100 is busy.</p>
+          <pre><span class="dim">// 1-3</span>
+cd slotwise
+cp .env.example .env
+docker compose up --build
+
+<span class="dim">// 4-5</span>
+open http://localhost:3100/b/demo-salon
+open http://localhost:3100/login</pre>
+        </div>
+        <div class="run-side">
+          <h3>Demo logins</h3>
+          <div class="creds">
+            <div class="cred"><span>Salon</span><code>owner@demo-salon.test</code></div>
+            <div class="cred"><span>Clinic</span><code>owner@demo-clinic.test</code></div>
+            <div class="cred"><span>Password</span><code>demo1234</code></div>
+            <div class="cred"><span>Salon page</span><code>/b/demo-salon</code></div>
+            <div class="cred"><span>Clinic page</span><code>/b/demo-clinic</code></div>
+          </div>
+          <p>Search <b>Yash Thakkar</b> in Bookings to see a seeded High-risk booking, then make a test booking from the public page and watch it appear on Today.</p>
+          <div class="run-links">
+            <a href="{{REPO_URL}}/blob/main/slotwise/README.md">README</a>
+            <a href="{{REPO_URL}}/blob/main/slotwise/DEMO_SCRIPT.md">2-minute script</a>
+            <a href="{{REPO_URL}}/blob/main/slotwise/PRICING_IDEAS.md">Pricing ideas</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="deploy-band">
+        <div>
+          <h3>Want it hosted?</h3>
+          <p>The repo includes a <code>render.yaml</code> blueprint: one Docker web service plus Postgres. Free tier sleeps after 15 minutes and the free database expires after 30 days; point it at Neon or upgrade for a permanent demo.</p>
+        </div>
+        <a class="btn btn-solid" href="https://render.com/deploy?repo={{REPO_URL}}" target="_blank" rel="noopener">Deploy on Render <span aria-hidden="true">↗</span></a>
+      </div>
+    </section>
+
+    <section class="block wrap" aria-labelledby="stack-title">
+      <div class="section-head">
+        <h2 id="stack-title">Thin routes. Real layers.</h2>
+        <p>Route handlers validate input and translate errors. Business rules live in testable modules. The repository layer is the only place that reads or writes tenant data.</p>
+      </div>
+      <div class="layers">
+        <div class="layer">
+          <h3>Booking core</h3>
+          <p><code>lib/booking</code> generates slots with duration, buffers, staff hours, holidays and existing bookings, then runs create/cancel/reschedule in a serializable transaction.</p>
+        </div>
+        <div class="layer">
+          <h3>Assistant + automation</h3>
+          <p><code>lib/ai</code> shares one tool schema across the mock, OpenAI and Anthropic providers. <code>lib/jobs</code> queues reminders, reviews and win-backs; <code>lib/whatsapp</code> owns templates and inbound parsing.</p>
+        </div>
+        <div class="layer">
+          <h3>Risk + money</h3>
+          <p><code>lib/risk</code> is a documented weighted rule engine. <code>lib/payments</code> handles mock capture, Razorpay orders, signatures, webhooks and policy-based refunds.</p>
+        </div>
+        <div class="layer">
+          <h3>Data</h3>
+          <p>PostgreSQL 16 via Prisma. Tenant, customer, booking, payment, message and AI tables are indexed; the exclusion constraint guards staff time at the database level.</p>
+        </div>
+        <div class="layer">
+          <h3>Tests</h3>
+          <p>27 unit tests for slots, risk, time and opt-out rules. 19 integration tests for tenant isolation, the double-booking race, WhatsApp lifecycle and the mock assistant. 2 Playwright journeys.</p>
+        </div>
+        <div class="layer">
+          <h3>Ops</h3>
+          <p>Dockerfile, compose with a Postgres healthcheck, entrypoint migration and conditional seed. A cron route dispatches due messages and expires unpaid holds.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="close" aria-labelledby="close-title">
+      <div class="close-inner">
+        <div>
+          <h2 id="close-title">Your booking page, receptionist and no-show insurance.</h2>
+          <p>Setup is done for the client: services, staff, hours, deposit policy, WhatsApp templates, one test booking and training. Monthly keeps the reminders and analytics running.</p>
+        </div>
+        <a class="btn btn-solid" href="mailto:{{EMAIL}}?subject=SlotWise%20for%20my%20business">Talk about your business <span aria-hidden="true">→</span></a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>Project 07 · <a href="../../index.html">{{STUDIO_SHORT}} Studio</a> · Self-initiated demo, not client work.</p>
+    <p>Mock-first. <a href="{{REPO_URL}}/blob/main/slotwise/README.md">Read the build notes</a>.</p>
+  </footer>
+</body>
+</html>

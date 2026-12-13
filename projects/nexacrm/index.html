@@ -1,0 +1,367 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>NexaCRM — a working CRM demo by {{STUDIO_SHORT}} Studio</title>
+    <meta
+      name="description"
+      content="A lightweight CRM demo with a drag-and-drop pipeline, lead drawer, activity notes, and CSV import/export. Data stays in your browser."
+    />
+    <meta name="author" content="{{FOUNDER}}" />
+    <link rel="canonical" href="{{SITE_URL}}/projects/nexacrm/" />
+    <meta property="og:title" content="NexaCRM — a working CRM demo by {{STUDIO_SHORT}} Studio" />
+    <meta
+      property="og:description"
+      content="A lightweight CRM demo with a drag-and-drop pipeline, lead drawer, activity notes, and CSV import/export. Data stays in your browser."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="{{SITE_URL}}/projects/nexacrm/" />
+    <meta property="og:image" content="{{SITE_URL}}/assets/og-polarbeam.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#0E2A23" />
+    <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <div class="app">
+      <aside class="sidebar">
+        <a class="brand" href="../../" aria-label="NexaCRM demo — back to {{STUDIO_SHORT}} Studio">
+          <span class="brand-mark" aria-hidden="true">N</span>
+          <span class="brand-text">NexaCRM <small>demo</small></span>
+        </a>
+
+        <nav class="side-nav" aria-label="CRM sections">
+          <button class="nav-item active" type="button" data-view="dashboard" aria-current="page">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <rect x="3" y="3" width="7" height="7" rx="1.5" />
+              <rect x="14" y="3" width="7" height="7" rx="1.5" />
+              <rect x="3" y="14" width="7" height="7" rx="1.5" />
+              <rect x="14" y="14" width="7" height="7" rx="1.5" />
+            </svg>
+            <span>Dashboard</span>
+          </button>
+          <button class="nav-item" type="button" data-view="pipeline">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <rect x="3" y="4" width="5" height="16" rx="1.5" />
+              <rect x="10" y="4" width="5" height="11" rx="1.5" />
+              <rect x="17" y="4" width="4" height="7" rx="1.5" />
+            </svg>
+            <span>Pipeline</span>
+            <span class="nav-count" id="nav-open-count">0</span>
+          </button>
+          <button class="nav-item" type="button" data-view="leads">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="9" cy="8" r="3.5" />
+              <path d="M2.5 20c.6-3.5 3.2-5.5 6.5-5.5s5.9 2 6.5 5.5" />
+              <path d="M16 5.5a3 3 0 0 1 0 5.8" />
+              <path d="M17.5 14.6c2.3.5 3.7 2.3 4 5.4" />
+            </svg>
+            <span>Leads</span>
+            <span class="nav-count" id="nav-total-count">0</span>
+          </button>
+        </nav>
+
+        <div class="sidebar-foot">
+          <p class="demo-note">
+            <span class="pulse" aria-hidden="true"></span> Live demo. Data stays in your browser.
+          </p>
+          <button class="link-btn" id="reset-data" type="button">Reset demo data</button>
+          <a class="back-link" href="overview.html">Case study</a>
+          <a class="back-link" href="../../">← All projects</a>
+        </div>
+      </aside>
+
+      <div class="main">
+        <header class="topbar">
+          <div class="search-box">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="11" cy="11" r="6.5" />
+              <path d="m16 16 4.5 4.5" />
+            </svg>
+            <input
+              id="global-search"
+              type="search"
+              placeholder="Search leads, companies…"
+              aria-label="Search all leads"
+              autocomplete="off"
+            />
+          </div>
+          <div class="topbar-actions">
+            <span class="today" id="today-label"></span>
+            <button class="btn btn-accent" id="new-lead-btn" type="button">
+              <span aria-hidden="true">+</span> New lead
+            </button>
+          </div>
+        </header>
+
+        <main id="main" class="content" tabindex="-1">
+          <h1 class="sr-only">NexaCRM — relationship pipeline demo</h1>
+
+          <section class="view" id="view-dashboard" aria-labelledby="dash-title">
+            <div class="view-head">
+              <div>
+                <h2 id="dash-title">Dashboard</h2>
+                <p>Everything in your pipeline, at a glance.</p>
+              </div>
+              <span class="demo-pill">Demo data</span>
+            </div>
+
+            <div class="kpis" id="kpis"></div>
+
+            <div class="dash-grid">
+              <section class="panel" aria-labelledby="stage-title">
+                <div class="panel-head">
+                  <h2 id="stage-title">Pipeline by stage</h2>
+                  <span class="panel-note">Open deals</span>
+                </div>
+                <div class="stage-bars" id="stage-bars"></div>
+                <div class="stage-foot" id="stage-foot"></div>
+              </section>
+
+              <section class="panel" aria-labelledby="activity-title">
+                <div class="panel-head">
+                  <h2 id="activity-title">Recent activity</h2>
+                  <span class="panel-note">Last 5 notes</span>
+                </div>
+                <ol class="activity" id="activity-list"></ol>
+              </section>
+            </div>
+
+            <section class="panel recent-panel" aria-labelledby="recent-title">
+              <div class="panel-head">
+                <h2 id="recent-title">Recently added</h2>
+                <button class="text-btn" type="button" data-view-link="leads">
+                  View all leads
+                </button>
+              </div>
+              <div class="table-wrap">
+                <table class="data-table" id="recent-table">
+                  <thead>
+                    <tr>
+                      <th>Lead</th>
+                      <th>Stage</th>
+                      <th>Value</th>
+                      <th>Updated</th>
+                      <th><span class="sr-only">Open</span></th>
+                    </tr>
+                  </thead>
+                  <tbody></tbody>
+                </table>
+              </div>
+            </section>
+          </section>
+
+          <section class="view" id="view-pipeline" hidden aria-labelledby="pipeline-title">
+            <div class="view-head">
+              <div>
+                <h2 id="pipeline-title">Pipeline</h2>
+                <p>Drag a card to move it, or use the stage menu on the card.</p>
+              </div>
+              <div class="head-stat">
+                <span>Open value</span><strong id="pipeline-total">₹0</strong>
+              </div>
+            </div>
+            <div class="kanban" id="kanban"></div>
+          </section>
+
+          <section class="view" id="view-leads" hidden aria-labelledby="leads-title">
+            <div class="view-head">
+              <div>
+                <h2 id="leads-title">Leads</h2>
+                <p id="leads-count">0 leads</p>
+              </div>
+              <div class="head-actions">
+                <button class="btn btn-ghost" id="import-btn" type="button">Import CSV</button>
+                <button class="btn btn-ghost" id="export-btn" type="button">Export CSV</button>
+                <button class="btn btn-accent" id="new-lead-btn-2" type="button">+ New lead</button>
+              </div>
+            </div>
+
+            <div class="filters">
+              <div class="search-box small">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <circle cx="11" cy="11" r="6.5" />
+                  <path d="m16 16 4.5 4.5" />
+                </svg>
+                <input
+                  id="lead-search"
+                  type="search"
+                  placeholder="Filter this list…"
+                  aria-label="Filter leads"
+                  autocomplete="off"
+                />
+              </div>
+              <label class="select-wrap">
+                <span class="sr-only">Filter by stage</span>
+                <select id="stage-filter">
+                  <option value="all">All stages</option>
+                  <option value="new">New</option>
+                  <option value="contacted">Contacted</option>
+                  <option value="qualified">Qualified</option>
+                  <option value="proposal">Proposal</option>
+                  <option value="won">Won</option>
+                  <option value="lost">Lost</option>
+                </select>
+              </label>
+              <label class="select-wrap">
+                <span class="sr-only">Sort leads</span>
+                <select id="sort-select">
+                  <option value="newest">Newest first</option>
+                  <option value="value">Value: high to low</option>
+                  <option value="name">Name: A to Z</option>
+                  <option value="updated">Recently updated</option>
+                </select>
+              </label>
+              <button class="text-btn" id="clear-filters" type="button" hidden>
+                Clear filters
+              </button>
+            </div>
+
+            <section class="panel table-panel">
+              <div class="table-wrap">
+                <table class="data-table" id="leads-table">
+                  <thead>
+                    <tr>
+                      <th>Lead</th>
+                      <th>Stage</th>
+                      <th>Value</th>
+                      <th>Source</th>
+                      <th>Updated</th>
+                      <th><span class="sr-only">Open</span></th>
+                    </tr>
+                  </thead>
+                  <tbody></tbody>
+                </table>
+              </div>
+              <div class="empty" id="leads-empty" hidden>
+                <p>No leads match those filters.</p>
+                <button class="btn btn-ghost" id="empty-clear" type="button">Clear filters</button>
+              </div>
+            </section>
+          </section>
+        </main>
+      </div>
+    </div>
+
+    <div class="overlay" id="overlay" hidden></div>
+
+    <aside
+      class="drawer"
+      id="drawer"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="drawer-name"
+      aria-hidden="true"
+      inert
+    ></aside>
+
+    <div class="modal-layer" id="lead-modal" hidden>
+      <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+        <div class="modal-head">
+          <h2 id="modal-title">New lead</h2>
+          <button class="icon-btn" id="modal-close" type="button" aria-label="Close dialog">
+            ×
+          </button>
+        </div>
+        <form id="lead-form" novalidate>
+          <div class="form-grid">
+            <label class="field">
+              <span>Name <b aria-hidden="true">*</b></span>
+              <input id="f-name" name="name" autocomplete="name" required />
+              <em class="field-error" data-error-for="name"></em>
+            </label>
+            <label class="field">
+              <span>Company</span>
+              <input id="f-company" name="company" autocomplete="organization" />
+              <em class="field-error" data-error-for="company"></em>
+            </label>
+            <label class="field">
+              <span>Email <b aria-hidden="true">*</b></span>
+              <input id="f-email" name="email" type="email" autocomplete="email" required />
+              <em class="field-error" data-error-for="email"></em>
+            </label>
+            <label class="field">
+              <span>Phone</span>
+              <input id="f-phone" name="phone" type="tel" autocomplete="tel" />
+              <em class="field-error" data-error-for="phone"></em>
+            </label>
+            <label class="field">
+              <span>Deal value (₹)</span>
+              <input
+                id="f-value"
+                name="value"
+                type="number"
+                min="0"
+                step="1000"
+                inputmode="numeric"
+              />
+              <em class="field-error" data-error-for="value"></em>
+            </label>
+            <label class="field">
+              <span>Stage</span>
+              <select id="f-stage" name="stage">
+                <option value="new">New</option>
+                <option value="contacted">Contacted</option>
+                <option value="qualified">Qualified</option>
+                <option value="proposal">Proposal</option>
+                <option value="won">Won</option>
+                <option value="lost">Lost</option>
+              </select>
+              <em class="field-error" data-error-for="stage"></em>
+            </label>
+            <label class="field field-wide">
+              <span>Source</span>
+              <select id="f-source" name="source">
+                <option>Referral</option>
+                <option>Website</option>
+                <option>Instagram</option>
+                <option>LinkedIn</option>
+                <option>IndiaMART</option>
+                <option>Outbound</option>
+                <option>Other</option>
+              </select>
+              <em class="field-error" data-error-for="source"></em>
+            </label>
+          </div>
+          <div class="modal-foot">
+            <button class="btn btn-ghost" id="modal-cancel" type="button">Cancel</button>
+            <button class="btn btn-accent" type="submit" id="modal-save">Save lead</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <div class="modal-layer" id="confirm-modal" hidden>
+      <div
+        class="modal modal-sm"
+        role="alertdialog"
+        aria-modal="true"
+        aria-labelledby="confirm-title"
+        aria-describedby="confirm-message"
+      >
+        <h2 id="confirm-title">Delete lead?</h2>
+        <p id="confirm-message">This removes the lead and its notes from this browser.</p>
+        <div class="modal-foot">
+          <button class="btn btn-ghost" id="confirm-cancel" type="button">Cancel</button>
+          <button class="btn btn-danger" id="confirm-ok" type="button">Delete</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <input type="file" id="csv-file" accept=".csv,text/csv" hidden />
+
+    <script src="app.js"></script>
+  </body>
+</html>

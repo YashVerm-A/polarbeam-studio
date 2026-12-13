@@ -1,0 +1,27 @@
+{
+  "name": "{{STUDIO_NAME}}",
+  "short_name": "{{STUDIO_SHORT}}",
+  "description": "{{STUDIO_NAME}} builds websites that book, custom CRMs, booking and payment systems, and AI automation.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#F4F1E8",
+  "theme_color": "#2447F9",
+  "icons": [
+    {
+      "src": "/assets/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/assets/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "/assets/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

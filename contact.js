@@ -1,0 +1,90 @@
+(() => {
+  const form = document.querySelector("[data-enquiry-form]");
+  if (!form) return;
+
+  const result = form.querySelector("[data-enquiry-result]");
+  const waLink = form.querySelector("[data-wa]");
+  const mailLink = form.querySelector("[data-mail]");
+  const copyButton = form.querySelector("[data-copy]");
+  const messageBox = form.querySelector("[data-message]");
+  const copyStatus = form.querySelector("[data-copy-status]");
+
+  const email = form.dataset.email || "{{EMAIL}}";
+  const phone = form.dataset.phone || "{{WHATSAPP_DIGITS}}";
+
+  const getValue = (data, key) => String(data.get(key) || "").trim();
+  const orDash = (value) => value || "Not specified";
+
+  form.addEventListener("submit", (event) => {
+    event.preventDefault();
+
+    const data = new FormData(form);
+    const name = getValue(data, "name");
+    const business = getValue(data, "business");
+    const senderEmail = getValue(data, "email");
+    const senderPhone = getValue(data, "phone");
+    const project = getValue(data, "project");
+    const budget = getValue(data, "budget");
+    const message = getValue(data, "message");
+
+    const subject = `Project enquiry — ${name}${business ? ` (${business})` : ""}`;
+    const body = [
+      "Hi Yash,",
+      "",
+      "I'd like to talk about a project.",
+      "",
+      `Name: ${name}`,
+      `Business: ${orDash(business)}`,
+      `Email: ${senderEmail}`,
+      `Phone / WhatsApp: ${orDash(senderPhone)}`,
+      `Project: ${orDash(project)}`,
+      `Budget: ${orDash(budget)}`,
+      "",
+      "What is manual or slow today:",
+      message,
+      "",
+      "Sent from the {{STUDIO_SHORT}} Studio services page.",
+    ].join("\n");
+
+    waLink.href = `https://wa.me/${phone}?text=${encodeURIComponent(body)}`;
+    mailLink.href = `mailto:${email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    messageBox.textContent = body;
+    copyStatus.textContent = "";
+
+    result.hidden = false;
+    result.scrollIntoView({
+      behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
+      block: "nearest",
+    });
+    waLink.focus({ preventScroll: true });
+  });
+
+  form.addEventListener("input", () => {
+    if (!result.hidden) {
+      result.hidden = true;
+      copyStatus.textContent = "";
+    }
+  });
+
+  copyButton.addEventListener("click", async () => {
+    const text = messageBox.textContent || "";
+    try {
+      if (navigator.clipboard && window.isSecureContext) {
+        await navigator.clipboard.writeText(text);
+      } else {
+        const helper = document.createElement("textarea");
+        helper.value = text;
+        helper.setAttribute("readonly", "");
+        helper.style.position = "fixed";
+        helper.style.opacity = "0";
+        document.body.appendChild(helper);
+        helper.select();
+        document.execCommand("copy");
+        helper.remove();
+      }
+      copyStatus.textContent = "Copied. Paste it into WhatsApp, email or a message.";
+    } catch {
+      copyStatus.textContent = "Copy failed. Select the message above and copy it manually.";
+    }
+  });
+})();

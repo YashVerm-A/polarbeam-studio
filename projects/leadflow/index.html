@@ -1,0 +1,575 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>LeadFlow — Automate every inbound lead | {{STUDIO_SHORT}} Studio</title>
+    <meta
+      name="description"
+      content="A live form-to-CRM automation demo. Watch a lead get validated, routed, written to a sheet, and alerted — then deploy the same stack for ₹0 a month with Google Apps Script."
+    />
+    <meta name="author" content="{{FOUNDER}}" />
+    <link rel="canonical" href="{{SITE_URL}}/projects/leadflow/" />
+    <meta
+      property="og:title"
+      content="LeadFlow — Automate every inbound lead | {{STUDIO_SHORT}} Studio"
+    />
+    <meta
+      property="og:description"
+      content="A live form-to-CRM automation demo. Watch a lead get validated, routed, written to a sheet, and alerted — then deploy the same stack for ₹0 a month with Google Apps Script."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="{{SITE_URL}}/projects/leadflow/" />
+    <meta property="og:image" content="{{SITE_URL}}/assets/og-polarbeam.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#F3F4F0" />
+    <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css?v=3" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="site-header">
+      <div class="wrap header-inner">
+        <a class="brand" href="../../">
+          <span class="brand-mark" aria-hidden="true">LF</span>
+          <span class="brand-text">
+            <span class="brand-name">LeadFlow</span>
+            <span class="brand-sub">{{STUDIO_SHORT}} Studio</span>
+          </span>
+        </a>
+
+        <button
+          class="menu-btn"
+          id="menu-btn"
+          type="button"
+          aria-expanded="false"
+          aria-controls="site-nav"
+          aria-label="Toggle menu"
+        >
+          <span aria-hidden="true"></span>
+          <span aria-hidden="true"></span>
+          <span aria-hidden="true"></span>
+        </button>
+
+        <nav class="site-nav" id="site-nav" aria-label="Main">
+          <a href="#workspace">Live demo</a>
+          <a href="#runs">Run log</a>
+          <a href="#deploy">Deploy free</a>
+          <a class="btn btn-sm" href="../../services.html#contact">Hire {{STUDIO_SHORT}}</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main" tabindex="-1">
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="wrap hero-grid">
+          <div class="hero-copy">
+            <p class="eyebrow">
+              <span class="live-dot" aria-hidden="true"></span> Automation demo — zero-cost stack
+            </p>
+            <h1 id="hero-title">
+              Leads in.<br />Work out.<br /><span class="highlight">Automatically.</span>
+            </h1>
+            <p class="lede">
+              A form-to-CRM pipeline you can watch. Submit an enquiry and see it validated, routed
+              to the right queue, written to a sheet, and alerted — in about a second.
+            </p>
+            <div class="hero-actions">
+              <a class="btn" href="#workspace">Run the demo <span aria-hidden="true">↓</span></a>
+              <a class="link-arrow" href="#deploy"
+                >See the free stack <span aria-hidden="true">→</span></a
+              >
+            </div>
+            <ul class="hero-ticks">
+              <li>No sign-up</li>
+              <li>No server</li>
+              <li>No monthly bill</li>
+            </ul>
+          </div>
+
+          <aside class="hero-panel" aria-label="The zero-cost automation stack">
+            <div class="panel-top">
+              <span class="mono">Stack / 00</span>
+              <span class="panel-status"><i aria-hidden="true"></i> Ready</span>
+            </div>
+
+            <div class="stack">
+              <div class="stack-node">
+                <span class="stack-num">01</span>
+                <div>
+                  <strong>Web form</strong>
+                  <small>name · email · budget</small>
+                </div>
+                <span class="stack-tag">Input</span>
+              </div>
+              <span class="stack-link" aria-hidden="true"><span>↓</span></span>
+              <div class="stack-node">
+                <span class="stack-num">02</span>
+                <div>
+                  <strong>Apps Script</strong>
+                  <small>validate · route</small>
+                </div>
+                <span class="stack-tag">Logic</span>
+              </div>
+              <span class="stack-link" aria-hidden="true"><span>↓</span></span>
+              <div class="stack-node">
+                <span class="stack-num">03</span>
+                <div>
+                  <strong>Google Sheet</strong>
+                  <small>one row per lead</small>
+                </div>
+                <span class="stack-tag">Store</span>
+              </div>
+              <span class="stack-link" aria-hidden="true"><span>↓</span></span>
+              <div class="stack-node">
+                <span class="stack-num">04</span>
+                <div>
+                  <strong>Email + WhatsApp</strong>
+                  <small>owner gets the alert</small>
+                </div>
+                <span class="stack-tag">Alert</span>
+              </div>
+            </div>
+
+            <dl class="panel-stats">
+              <div>
+                <dt>Typical run</dt>
+                <dd>1.4s</dd>
+              </div>
+              <div>
+                <dt>Hosting</dt>
+                <dd>₹0</dd>
+              </div>
+              <div>
+                <dt>Backend</dt>
+                <dd>Sheets</dd>
+              </div>
+            </dl>
+            <p class="panel-foot">
+              The live demo is simulated in your browser. The included Apps Script is the real,
+              deployable backend.
+            </p>
+          </aside>
+        </div>
+      </section>
+
+      <section class="workspace-section" id="workspace" aria-labelledby="workspace-title">
+        <div class="wrap">
+          <div class="section-head">
+            <div>
+              <p class="section-label">[ 01 ] Live pipeline</p>
+              <h2 id="workspace-title">Put a lead through it.</h2>
+            </div>
+            <p class="section-note">
+              The form is prefilled with a demo lead. Change the details or run it as-is.
+            </p>
+          </div>
+
+          <div class="workspace">
+            <div class="form-card">
+              <div class="card-head">
+                <p class="mono">Inbound / Form</p>
+                <span class="chip chip-ready">Ready</span>
+              </div>
+              <h3>New enquiry</h3>
+              <p class="form-sub">Five fields. One button. No follow-up spreadsheet gymnastics.</p>
+
+              <form id="lead-form" novalidate>
+                <div class="field">
+                  <label for="lf-name">Name</label>
+                  <input id="lf-name" name="name" type="text" autocomplete="name" required />
+                  <p class="field-error" data-error-for="name"></p>
+                </div>
+
+                <div class="field">
+                  <label for="lf-email">Email</label>
+                  <input id="lf-email" name="email" type="email" autocomplete="email" required />
+                  <p class="field-error" data-error-for="email"></p>
+                </div>
+
+                <div class="field-row">
+                  <div class="field">
+                    <label for="lf-company">Company <span>optional</span></label>
+                    <input id="lf-company" name="company" type="text" autocomplete="organization" />
+                    <p class="field-error" data-error-for="company"></p>
+                  </div>
+                  <div class="field">
+                    <label for="lf-budget">Budget</label>
+                    <select id="lf-budget" name="budget" required>
+                      <option value="" disabled>Choose a range</option>
+                      <option value="Under ₹50k">Under ₹50k</option>
+                      <option value="₹50k–1L">₹50k–1L</option>
+                      <option value="₹1–3L">₹1–3L</option>
+                      <option value="₹3L+">₹3L+</option>
+                    </select>
+                    <p class="field-error" data-error-for="budget"></p>
+                  </div>
+                </div>
+
+                <div class="field">
+                  <label for="lf-message">What do they need?</label>
+                  <textarea id="lf-message" name="message" rows="4" required></textarea>
+                  <p class="field-error" data-error-for="message"></p>
+                </div>
+
+                <button class="btn btn-run" id="run-btn" type="submit">
+                  <span class="btn-label">Run this lead</span>
+                  <span class="btn-arrow" aria-hidden="true">→</span>
+                </button>
+                <p class="form-note">
+                  Simulation only. Nothing is sent or stored outside this browser.
+                </p>
+              </form>
+            </div>
+
+            <div class="run-card">
+              <div class="run-head">
+                <div>
+                  <p class="mono">Pipeline / Live</p>
+                  <h3 id="run-title">Ready for a lead</h3>
+                </div>
+                <div class="run-meta">
+                  <span class="run-time" id="run-time">—</span>
+                  <span class="chip chip-idle" id="run-state">Idle</span>
+                </div>
+              </div>
+
+              <ol class="pipeline" id="pipeline">
+                <li class="step" data-step="capture">
+                  <div class="step-top">
+                    <span class="step-num">01</span>
+                    <span class="step-state">Wait</span>
+                  </div>
+                  <h4>Capture</h4>
+                  <p data-default="Read the form">Read the form</p>
+                </li>
+                <li class="step" data-step="validate">
+                  <div class="step-top">
+                    <span class="step-num">02</span>
+                    <span class="step-state">Wait</span>
+                  </div>
+                  <h4>Validate</h4>
+                  <p data-default="Check email + budget">Check email + budget</p>
+                </li>
+                <li class="step" data-step="route">
+                  <div class="step-top">
+                    <span class="step-num">03</span>
+                    <span class="step-state">Wait</span>
+                  </div>
+                  <h4>Route</h4>
+                  <p data-default="Pick the owner">Pick the owner</p>
+                </li>
+                <li class="step" data-step="notify">
+                  <div class="step-top">
+                    <span class="step-num">04</span>
+                    <span class="step-state">Wait</span>
+                  </div>
+                  <h4>Notify</h4>
+                  <p data-default="Email + WhatsApp">Email + WhatsApp</p>
+                </li>
+              </ol>
+
+              <div class="output">
+                <div class="output-head">
+                  <div class="tabs" role="tablist" aria-label="Pipeline output">
+                    <button
+                      class="tab"
+                      id="tab-sheet"
+                      type="button"
+                      role="tab"
+                      aria-selected="true"
+                      aria-controls="panel-sheet"
+                      data-tab="sheet"
+                    >
+                      Sheet row
+                    </button>
+                    <button
+                      class="tab"
+                      id="tab-email"
+                      type="button"
+                      role="tab"
+                      aria-selected="false"
+                      aria-controls="panel-email"
+                      data-tab="email"
+                      tabindex="-1"
+                    >
+                      Email
+                    </button>
+                    <button
+                      class="tab"
+                      id="tab-whatsapp"
+                      type="button"
+                      role="tab"
+                      aria-selected="false"
+                      aria-controls="panel-whatsapp"
+                      data-tab="whatsapp"
+                      tabindex="-1"
+                    >
+                      WhatsApp
+                    </button>
+                    <button
+                      class="tab"
+                      id="tab-webhook"
+                      type="button"
+                      role="tab"
+                      aria-selected="false"
+                      aria-controls="panel-webhook"
+                      data-tab="webhook"
+                      tabindex="-1"
+                    >
+                      Webhook
+                    </button>
+                  </div>
+                  <div class="output-tools">
+                    <span class="chip chip-preview" id="output-badge">Preview</span>
+                    <button class="copy-btn" id="copy-output" type="button">Copy</button>
+                  </div>
+                </div>
+                <div class="output-body">
+                  <div
+                    class="tab-panel"
+                    id="panel-sheet"
+                    role="tabpanel"
+                    aria-labelledby="tab-sheet"
+                    tabindex="0"
+                  ></div>
+                  <div
+                    class="tab-panel"
+                    id="panel-email"
+                    role="tabpanel"
+                    aria-labelledby="tab-email"
+                    tabindex="0"
+                    hidden
+                  ></div>
+                  <div
+                    class="tab-panel"
+                    id="panel-whatsapp"
+                    role="tabpanel"
+                    aria-labelledby="tab-whatsapp"
+                    tabindex="0"
+                    hidden
+                  ></div>
+                  <div
+                    class="tab-panel is-code"
+                    id="panel-webhook"
+                    role="tabpanel"
+                    aria-labelledby="tab-webhook"
+                    tabindex="0"
+                    hidden
+                  ></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="runs-section" id="runs" aria-labelledby="runs-title">
+        <div class="wrap">
+          <div class="section-head">
+            <div>
+              <p class="section-label">[ 02 ] Run log</p>
+              <h2 id="runs-title">Recent runs</h2>
+            </div>
+            <div class="runs-actions">
+              <p class="section-note">The last 10 runs are kept in this browser.</p>
+              <button class="text-btn" id="reset-runs" type="button">Reset demo</button>
+            </div>
+          </div>
+
+          <div class="table-wrap">
+            <table class="runs-table">
+              <thead>
+                <tr>
+                  <th scope="col">When</th>
+                  <th scope="col">Lead</th>
+                  <th scope="col">Budget</th>
+                  <th scope="col">Route</th>
+                  <th scope="col">Status</th>
+                </tr>
+              </thead>
+              <tbody id="runs-body"></tbody>
+            </table>
+            <div class="empty-runs" id="empty-runs" hidden>
+              <p class="mono">No runs yet</p>
+              <p>Submit the form above and your first run will appear here.</p>
+            </div>
+          </div>
+          <p class="runs-note">
+            <span class="live-dot" aria-hidden="true"></span> Auto-saved to localStorage. The real
+            pipeline writes each row to Google Sheets.
+          </p>
+        </div>
+      </section>
+
+      <section class="deploy" id="deploy" aria-labelledby="deploy-title">
+        <div class="wrap">
+          <div class="section-head">
+            <div>
+              <p class="section-label">[ 03 ] Deploy</p>
+              <h2 id="deploy-title">
+                This stack costs<br /><span class="mark-lime">₹0 a month.</span>
+              </h2>
+            </div>
+            <p class="section-note">
+              A static page, a Google Sheet, and Apps Script. No servers, no subscriptions, no card
+              on file.
+            </p>
+          </div>
+
+          <div class="deploy-grid">
+            <div class="deploy-copy">
+              <ol class="deploy-steps">
+                <li>
+                  <span>01</span>
+                  <div>
+                    <h3>Make the sheet</h3>
+                    <p>
+                      Create a Google Sheet with a tab named <code>Leads</code>. The script adds the
+                      header row if the tab is empty.
+                    </p>
+                  </div>
+                </li>
+                <li>
+                  <span>02</span>
+                  <div>
+                    <h3>Paste the script</h3>
+                    <p>
+                      Open <code>Extensions → Apps Script</code>, paste <code>Code.gs</code>, and
+                      set your notification email. WhatsApp is optional.
+                    </p>
+                  </div>
+                </li>
+                <li>
+                  <span>03</span>
+                  <div>
+                    <h3>Deploy the web app</h3>
+                    <p>
+                      Deploy as a web app, execute as yourself, and allow access to anyone. Point
+                      your form at the URL. Done.
+                    </p>
+                  </div>
+                </li>
+              </ol>
+
+              <div class="cost-grid" aria-label="Monthly cost breakdown">
+                <div><span>Apps Script</span><strong>₹0</strong></div>
+                <div><span>Sheets</span><strong>₹0</strong></div>
+                <div><span>Email alerts</span><strong>₹0</strong></div>
+                <div><span>Hosting</span><strong>₹0</strong></div>
+              </div>
+              <p class="deploy-note">
+                The core form → sheet → email flow runs inside Google's free quotas. Optional
+                WhatsApp Cloud API has separate Meta pricing and needs an approved template; the
+                demo works without it.
+              </p>
+            </div>
+
+            <div class="code-card">
+              <details class="code-details" open>
+                <summary>
+                  <span class="mono">apps-script / Code.gs</span>
+                  <span class="code-toggle" aria-hidden="true"></span>
+                </summary>
+                <div class="code-bar">
+                  <span class="mono">Ready to paste</span>
+                  <div class="code-actions">
+                    <a href="apps-script/Code.gs" download="Code.gs">Download ↓</a>
+                    <button class="copy-btn" id="copy-code" type="button">Copy code</button>
+                  </div>
+                </div>
+                <pre class="code-block"><code id="apps-script-code">Loading Code.gs…</code></pre>
+              </details>
+              <p class="code-foot">
+                Setup notes and field mapping:
+                <a href="apps-script/README.md" target="_blank" rel="noopener"
+                  >apps-script/README.md ↗</a
+                >
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="cta" aria-labelledby="cta-title">
+        <div class="wrap cta-inner">
+          <div>
+            <p class="section-label">[ Next ]</p>
+            <h2 id="cta-title">Want this wired<br />into your site?</h2>
+          </div>
+          <div class="cta-copy">
+            <p>
+              I build the form, the sheet, the routing, and the alerts. Fixed scope, fixed price, no
+              per-seat software. This demo is one day of work; your version can be live this week.
+            </p>
+            <div class="cta-actions">
+              <a class="btn" href="../../services.html#contact"
+                >Hire {{STUDIO_SHORT}} <span aria-hidden="true">→</span></a
+              >
+              <a class="link-arrow" href="../nexacrm/"
+                >See NexaCRM <span aria-hidden="true">→</span></a
+              >
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="wrap footer-grid">
+        <div class="footer-brand">
+          <a class="brand" href="../../">
+            <span class="brand-mark" aria-hidden="true">LF</span>
+            <span class="brand-text">
+              <span class="brand-name">LeadFlow</span>
+              <span class="brand-sub">{{STUDIO_SHORT}} Studio</span>
+            </span>
+          </a>
+          <p>
+            A working automation demo by {{STUDIO_SHORT}} Studio. Forms, sheets, and alerts that
+            remove the manual middle.
+          </p>
+        </div>
+        <div>
+          <h3>Projects</h3>
+          <a href="../../">All projects</a>
+          <a href="../nexacrm/">NexaCRM</a>
+          <a href="../aster-dental/">Aster Dental</a>
+        </div>
+        <div>
+          <h3>Explore</h3>
+          <a href="#workspace">Live demo</a>
+          <a href="#runs">Run log</a>
+          <a href="#deploy">Deploy free</a>
+          <a href="overview.html">Case study</a>
+        </div>
+        <div>
+          <h3>Contact</h3>
+          <a href="mailto:{{EMAIL}}">{{EMAIL}}</a>
+          <a href="../../services.html#contact">Start a project</a>
+          <a href="https://github.com/YashVerm-A" target="_blank" rel="noopener">GitHub ↗</a>
+        </div>
+      </div>
+      <div class="wrap footer-bottom">
+        <p>
+          © <span id="year">2026</span> {{STUDIO_SHORT}} Studio. Demo only — no data leaves your
+          browser.
+        </p>
+        <p>Form → Sheet → Email, for ₹0 a month.</p>
+      </div>
+    </footer>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <script src="app.js?v=3"></script>
+  </body>
+</html>

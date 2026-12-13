@@ -1,0 +1,43 @@
+name: Lighthouse CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  lighthouse:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version-file: ".nvmrc"
+          cache: "npm"
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build the static site
+        run: npm run build
+
+      - name: Run Lighthouse CI
+        uses: treosh/lighthouse-ci-action@v1
+        with:
+          urls:
+            [
+              "http://localhost:4173/",
+              "http://localhost:4173/services.html",
+              "http://localhost:4173/projects/cutout/",
+              "http://localhost:4173/projects/slotwise/",
+            ]
+          configPath: "./lighthouserc.json"
+          server: false
+          temporaryPublicStorage: true
+          runs: 2

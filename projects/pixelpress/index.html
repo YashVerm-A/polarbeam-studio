@@ -1,0 +1,519 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>PixelPress — Smaller files, same photograph | {{STUDIO_SHORT}} Studio</title>
+    <meta
+      name="description"
+      content="Compress and convert photos to WebP or AVIF in your browser. See exactly how many bytes you save, then deploy the same pipeline on AWS with a ready SAM template."
+    />
+    <meta name="author" content="{{FOUNDER}}" />
+    <link rel="canonical" href="{{SITE_URL}}/projects/pixelpress/" />
+    <meta
+      property="og:title"
+      content="PixelPress — Smaller files, same photograph | {{STUDIO_SHORT}} Studio"
+    />
+    <meta
+      property="og:description"
+      content="Compress and convert photos to WebP or AVIF in your browser. See exactly how many bytes you save, then deploy the same pipeline on AWS with a ready SAM template."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="{{SITE_URL}}/projects/pixelpress/" />
+    <meta property="og:image" content="{{SITE_URL}}/assets/og-polarbeam.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#1B1D1F" />
+    <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css?v=1" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="site-header">
+      <div class="wrap header-inner">
+        <a
+          class="brand"
+          href="../../"
+          aria-label="PixelPress by {{STUDIO_SHORT}} Studio — back to all projects"
+        >
+          <span class="brand-mark" aria-hidden="true">
+            <svg
+              viewBox="0 0 32 32"
+              width="22"
+              height="22"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.4"
+              stroke-linecap="square"
+            >
+              <path d="M11 5H5v6M21 5h6v6M11 27H5v-6M21 27h6v-6" />
+              <path d="M13 13h6v6h-6z" fill="currentColor" stroke="none" />
+            </svg>
+          </span>
+          <span class="brand-text">
+            <span class="brand-name">PixelPress</span>
+            <span class="brand-sub">{{STUDIO_SHORT}} Studio</span>
+          </span>
+        </a>
+
+        <button
+          class="menu-btn"
+          id="menu-btn"
+          type="button"
+          aria-expanded="false"
+          aria-controls="site-nav"
+          aria-label="Toggle menu"
+        >
+          <span aria-hidden="true"></span><span aria-hidden="true"></span>
+        </button>
+
+        <nav class="site-nav" id="site-nav" aria-label="Main">
+          <a href="#workbench">Workbench</a>
+          <a href="#pipeline">Pipeline</a>
+          <a href="#deploy">Deploy</a>
+          <a class="btn btn-sm" href="../../services.html#contact">Hire {{STUDIO_SHORT}}</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main" tabindex="-1">
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="wrap hero-grid">
+          <div class="hero-copy">
+            <p class="eyebrow"><span aria-hidden="true"></span> No. 05 — AWS image pipeline</p>
+            <h1 id="hero-title">Smaller files.<br />Same <em>photograph.</em></h1>
+            <p class="lede">
+              Drop a photo. PixelPress re-encodes it in your browser and shows the bytes you saved —
+              no upload, no account, no queue. The production blueprint ships with the page: S3 in,
+              Lambda processing, CloudFront out.
+            </p>
+            <div class="hero-actions">
+              <a class="btn" href="#workbench"
+                >Open the workbench <span class="btn-arrow" aria-hidden="true">↓</span></a
+              >
+              <a class="news-link" href="#pipeline"
+                >See the AWS path <span aria-hidden="true">→</span></a
+              >
+            </div>
+            <ul class="hero-notes">
+              <li>WebP + AVIF</li>
+              <li>In-browser</li>
+              <li>Zero upload</li>
+            </ul>
+          </div>
+
+          <figure class="hero-plate">
+            <div class="plate-top">
+              <span>Studio still / 1600 × 1200</span>
+              <span class="plate-io"
+                >JPEG <span aria-hidden="true">→</span> <b id="hero-format">WebP</b></span
+              >
+            </div>
+            <div class="plate-image">
+              <img
+                src="assets/sample-studio.svg"
+                alt="A warm studio still life with a ceramic vase, dried stems, books, and a lemon"
+                width="1600"
+                height="1200"
+              />
+              <span class="plate-saving" id="hero-saving" aria-hidden="true">−86%</span>
+              <span class="plate-corner plate-corner-a" aria-hidden="true"></span>
+              <span class="plate-corner plate-corner-b" aria-hidden="true"></span>
+            </div>
+            <figcaption class="plate-foot">
+              <span><small>Source</small><b id="hero-source-size">—</b></span>
+              <span><small>Optimized</small><b id="hero-output-size">—</b></span>
+              <span class="plate-accent"><small>Saved</small><b id="hero-saved-size">—</b></span>
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="workbench" id="workbench" aria-labelledby="workbench-title">
+        <div class="wrap">
+          <div class="section-head">
+            <div>
+              <p class="section-label">I · The workbench</p>
+              <h2 id="workbench-title">Drop a photo.<br />Watch it shrink.</h2>
+            </div>
+            <p class="section-note">
+              Everything happens on this device. The sample is a generated studio still life;
+              replace it with any JPEG, PNG, or WebP under 25 MB.
+            </p>
+          </div>
+
+          <div class="work-grid">
+            <section class="source-card" aria-labelledby="source-title">
+              <div class="card-head">
+                <p class="mono" id="source-title">01 / Source</p>
+                <div class="head-tools">
+                  <button class="text-btn" id="sample-btn" type="button">Use sample</button>
+                  <button class="text-btn" id="reset-btn" type="button">Reset</button>
+                </div>
+              </div>
+
+              <label class="dropzone" id="dropzone" for="file-input">
+                <input
+                  id="file-input"
+                  type="file"
+                  accept="image/jpeg,image/png,image/webp"
+                  hidden
+                />
+                <span class="drop-icon" aria-hidden="true">
+                  <svg
+                    viewBox="0 0 32 32"
+                    width="24"
+                    height="24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    stroke-linecap="square"
+                  >
+                    <path d="M16 21V7M10 13l6-6 6 6M6 21v5h20v-5" />
+                  </svg>
+                </span>
+                <span class="drop-copy"
+                  ><strong>Drop a photo</strong> or <span class="drop-browse">browse</span></span
+                >
+                <span class="drop-meta">JPEG · PNG · WebP · 25 MB max</span>
+              </label>
+
+              <div class="compare-wrap">
+                <div class="compare" id="compare" style="--split: 50%">
+                  <img
+                    class="compare-before"
+                    id="img-before"
+                    src="assets/sample-studio.svg"
+                    alt="Original studio still life"
+                  />
+                  <div class="compare-after" aria-hidden="true">
+                    <img id="img-after" src="assets/sample-studio.svg" alt="" />
+                  </div>
+                  <span class="compare-tag tag-before">Original</span>
+                  <span class="compare-tag tag-after">Optimized</span>
+                  <span class="compare-line" aria-hidden="true"><i></i></span>
+                  <span class="compare-busy" id="compare-busy" hidden>Encoding…</span>
+                </div>
+                <div class="compare-control">
+                  <label for="compare-range">Compare original and optimized</label>
+                  <input id="compare-range" type="range" min="0" max="100" value="50" step="1" />
+                  <span class="compare-value" id="compare-value">50 / 50</span>
+                </div>
+              </div>
+
+              <div class="file-meta">
+                <p class="file-name" id="file-name">sample-studio.jpg</p>
+                <p class="file-dims" id="file-dims">1600 × 1200 px</p>
+              </div>
+            </section>
+
+            <section class="output-card" aria-labelledby="output-title">
+              <div class="card-head">
+                <p class="mono" id="output-title">02 / Output</p>
+                <span class="status-chip" id="status-chip"
+                  ><i aria-hidden="true"></i><span id="status-text">Ready</span></span
+                >
+              </div>
+
+              <div class="control-group">
+                <span class="control-label">Format</span>
+                <div class="format-grid" role="radiogroup" aria-label="Output format">
+                  <label class="format-option">
+                    <input type="radio" name="format" value="image/webp" checked />
+                    <span><b>WebP</b><small>Best all-round</small></span>
+                  </label>
+                  <label class="format-option">
+                    <input type="radio" name="format" value="image/avif" />
+                    <span><b>AVIF</b><small>Smallest file</small></span>
+                  </label>
+                  <label class="format-option">
+                    <input type="radio" name="format" value="image/jpeg" />
+                    <span><b>JPEG</b><small>Universal</small></span>
+                  </label>
+                </div>
+                <p class="control-hint" id="format-hint">
+                  WebP is supported everywhere modern. The browser encodes it locally.
+                </p>
+              </div>
+
+              <div class="control-group">
+                <div class="label-row">
+                  <label class="control-label" for="quality">Quality</label>
+                  <output class="control-value" id="quality-value" for="quality">80</output>
+                </div>
+                <input id="quality" type="range" min="35" max="95" value="80" step="1" />
+                <div class="range-scale" aria-hidden="true">
+                  <span>Smaller</span><span>Sharper</span>
+                </div>
+              </div>
+
+              <div class="control-group">
+                <label class="control-label" for="max-width">Longest edge</label>
+                <select id="max-width">
+                  <option value="2400">2400 px</option>
+                  <option value="1600" selected>1600 px</option>
+                  <option value="1200">1200 px</option>
+                  <option value="800">800 px</option>
+                  <option value="0">Keep original</option>
+                </select>
+              </div>
+
+              <div class="stats" aria-live="polite" aria-atomic="true">
+                <div class="stat"><span>Original</span><strong id="stat-original">—</strong></div>
+                <div class="stat"><span>Optimized</span><strong id="stat-output">—</strong></div>
+                <div class="stat stat-accent">
+                  <span>Saved</span><strong id="stat-saving">—</strong>
+                </div>
+                <div class="stat"><span>Encode</span><strong id="stat-time">—</strong></div>
+              </div>
+
+              <div class="saving-meter" aria-hidden="true">
+                <span id="saving-fill"></span>
+              </div>
+              <p class="saving-copy" id="saving-copy">The output will appear here.</p>
+
+              <button class="btn btn-download" id="download-btn" type="button" disabled>
+                <span>Download optimized</span>
+                <span class="btn-arrow" aria-hidden="true">↓</span>
+              </button>
+              <p class="form-note">
+                <span class="note-dot" aria-hidden="true"></span> Your photo never leaves this
+                browser. Use this demo freely.
+              </p>
+              <p class="notice" id="notice" role="status" hidden></p>
+              <p class="sr-only" id="live-status" role="status" aria-live="polite"></p>
+            </section>
+          </div>
+        </div>
+      </section>
+
+      <section class="pipeline" id="pipeline" aria-labelledby="pipeline-title">
+        <div class="wrap">
+          <div class="section-head">
+            <div>
+              <p class="section-label">II · The production path</p>
+              <h2 id="pipeline-title">A serverless<br />assembly line.</h2>
+            </div>
+            <p class="section-note">
+              The live demo is deliberately server-free. For a real product, the same job moves to
+              AWS: upload once, process on demand, serve every size from the edge.
+            </p>
+          </div>
+
+          <div class="pipeline-grid">
+            <ol class="pipeline-flow">
+              <li>
+                <span class="node-num">01</span>
+                <div class="node-body">
+                  <h3>S3 upload</h3>
+                  <p>
+                    The original lands in a private source bucket. An event notification fires for
+                    each new image.
+                  </p>
+                </div>
+                <span class="node-cost">Pennies</span>
+              </li>
+              <li>
+                <span class="node-num">02</span>
+                <div class="node-body">
+                  <h3>Lambda</h3>
+                  <p>
+                    Pillow reads the object, resizes the longest edge, strips metadata, and writes
+                    WebP or JPEG.
+                  </p>
+                </div>
+                <span class="node-cost">Free tier</span>
+              </li>
+              <li>
+                <span class="node-num">03</span>
+                <div class="node-body">
+                  <h3>S3 output</h3>
+                  <p>
+                    Optimized files are stored with the right content type and a cache header.
+                    Originals stay untouched.
+                  </p>
+                </div>
+                <span class="node-cost">Pennies</span>
+              </li>
+              <li>
+                <span class="node-num">04</span>
+                <div class="node-body">
+                  <h3>CloudFront</h3>
+                  <p>
+                    The CDN serves the nearest copy. One URL per image, cached until you publish a
+                    new version.
+                  </p>
+                </div>
+                <span class="node-cost">Free tier</span>
+              </li>
+            </ol>
+
+            <aside class="pipeline-note">
+              <p class="mono">Why this shape</p>
+              <h3>No servers. No idle bill.</h3>
+              <p>
+                There is no EC2 instance waiting for traffic. The Lambda runs only when an image
+                arrives; CloudFront absorbs the reads. For a small catalogue, the monthly bill can
+                sit at zero.
+              </p>
+              <ul class="cost-list">
+                <li><span>S3</span><b>5 GB free</b></li>
+                <li><span>Lambda</span><b>1M req / month</b></li>
+                <li><span>CloudFront</span><b>1 TB transfer</b></li>
+                <li><span>NAT gateway</span><b>not needed</b></li>
+              </ul>
+              <p class="fine">
+                Free-tier limits change. The template includes a rough monthly estimate for 10k
+                images at 2 MB.
+              </p>
+              <a class="server-link" href="#deploy"
+                >Get the SAM template <span aria-hidden="true">↓</span></a
+              >
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      <section class="deploy" id="deploy" aria-labelledby="deploy-title">
+        <div class="wrap deploy-grid">
+          <div class="deploy-copy">
+            <p class="section-label">III · Deploy it</p>
+            <h2 id="deploy-title">The blueprint is<br />in the repo.</h2>
+            <p>
+              One SAM template, one Lambda handler, one README with the exact commands. It creates
+              both buckets, the processing function, the event trigger, and a CloudFront
+              distribution in front of the output.
+            </p>
+            <ul class="deploy-list">
+              <li><span>01</span> Upload to the source bucket</li>
+              <li><span>02</span> Lambda writes the optimized copy</li>
+              <li><span>03</span> Serve it from CloudFront</li>
+            </ul>
+            <div class="deploy-actions">
+              <a class="btn" href="../../aws/pixelpress-sam/template.yaml" download
+                >Download template <span class="btn-arrow" aria-hidden="true">↓</span></a
+              >
+              <a class="news-link" href="../../aws/pixelpress-sam/README.md" download
+                >Read the deploy guide <span aria-hidden="true">↗</span></a
+              >
+            </div>
+          </div>
+
+          <div class="code-card" aria-label="Deployment commands">
+            <div class="code-head">
+              <span class="mono">terminal / sam</span>
+              <span class="code-tag">Python 3.12</span>
+            </div>
+            <pre class="code-body"><code><span class="tok">cd</span> aws/pixelpress-sam
+<span class="tok">sam</span> build
+<span class="tok">sam</span> deploy <span class="flag">--guided</span>
+
+<span class="comment"># stack outputs</span>
+SourceBucket    <span class="str">pixelpress-source-…</span>
+DistributionId  <span class="str">E2EXAMPLE…</span>
+OutputDomain    <span class="str">d111111abcdef8.cloudfront.net</span></code></pre>
+            <div class="code-foot">
+              <span>No NAT</span>
+              <span>No database</span>
+              <span>No idle server</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="cta" aria-labelledby="cta-title">
+        <div class="wrap cta-grid">
+          <div>
+            <p class="section-label">IV · Next</p>
+            <h2 id="cta-title">Your images are<br />costing you speed.</h2>
+          </div>
+          <div class="cta-copy">
+            <p>
+              I build image pipelines, CDN setups, and small AWS systems that stay inside the free
+              tier. If your site ships 4 MB hero photos, this is a one-week fix with a measurable
+              before and after.
+            </p>
+            <div class="cta-actions">
+              <a class="btn btn-invert" href="../../services.html#contact"
+                >Hire {{STUDIO_SHORT}} <span class="btn-arrow" aria-hidden="true">→</span></a
+              >
+              <a class="news-link" href="../cutout/"
+                >See CutOut <span aria-hidden="true">→</span></a
+              >
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="wrap footer-grid">
+        <div class="footer-brand">
+          <a class="brand" href="../../">
+            <span class="brand-mark" aria-hidden="true">
+              <svg
+                viewBox="0 0 32 32"
+                width="22"
+                height="22"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2.4"
+                stroke-linecap="square"
+              >
+                <path d="M11 5H5v6M21 5h6v6M11 27H5v-6M21 27h6v-6" />
+                <path d="M13 13h6v6h-6z" fill="currentColor" stroke="none" />
+              </svg>
+            </span>
+            <span class="brand-text"
+              ><span class="brand-name">PixelPress</span
+              ><span class="brand-sub">{{STUDIO_SHORT}} Studio</span></span
+            >
+          </a>
+          <p>
+            A working image pipeline demo by {{STUDIO_SHORT}} Studio. Browser optimizer included;
+            AWS blueprint optional.
+          </p>
+        </div>
+        <div>
+          <h3>Projects</h3>
+          <a href="../../">All projects</a>
+          <a href="../nexacrm/">NexaCRM</a>
+          <a href="../aster-dental/">Aster Dental</a>
+          <a href="../leadflow/">LeadFlow</a>
+        </div>
+        <div>
+          <h3>Explore</h3>
+          <a href="#workbench">Workbench</a>
+          <a href="#pipeline">Pipeline</a>
+          <a href="#deploy">Deploy</a>
+          <a href="overview.html">Case study</a>
+        </div>
+        <div>
+          <h3>Contact</h3>
+          <a href="mailto:{{EMAIL}}">{{EMAIL}}</a>
+          <a href="../../services.html#contact">Start a project</a>
+          <a href="https://github.com/YashVerm-A" target="_blank" rel="noopener">GitHub ↗</a>
+        </div>
+      </div>
+      <div class="wrap footer-bottom">
+        <p>
+          © <span id="year">2026</span> {{STUDIO_SHORT}} Studio. Demo only — photos stay in your
+          browser.
+        </p>
+        <p>Smaller bytes. Same picture. No subscription.</p>
+      </div>
+    </footer>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <script src="app.js?v=1"></script>
+  </body>
+</html>

@@ -1,0 +1,186 @@
+AWSTemplateFormatVersion: "2010-09-09"
+Transform: AWS::Serverless-2016-10-31
+Description: >
+  PixelPress — an S3 → Lambda → S3 → CloudFront image optimization pipeline.
+  Upload an original to the source bucket; the function writes a resized,
+  metadata-stripped WebP next to it in the output bucket, served by CloudFront.
+
+Parameters:
+  MaxEdge:
+    Type: Number
+    Default: 2000
+    MinValue: 200
+    MaxValue: 8000
+    Description: Longest edge, in pixels, of the optimized image.
+
+  Quality:
+    Type: Number
+    Default: 80
+    MinValue: 35
+    MaxValue: 95
+    Description: Encoder quality for WebP or JPEG.
+
+  OutputFormat:
+    Type: String
+    Default: webp
+    AllowedValues:
+      - webp
+      - jpeg
+    Description: WebP is smaller; JPEG is universal.
+
+  PriceClass:
+    Type: String
+    Default: PriceClass_100
+    AllowedValues:
+      - PriceClass_100
+      - PriceClass_200
+      - PriceClass_All
+    Description: CloudFront edge locations. PriceClass_100 is the cheapest.
+
+Globals:
+  Function:
+    Runtime: python3.12
+    Timeout: 60
+    MemorySize: 1024
+
+Resources:
+  SourceBucket:
+    Type: AWS::S3::Bucket
+    Properties:
+      BucketEncryption:
+        ServerSideEncryptionConfiguration:
+          - ServerSideEncryptionByDefault:
+              SSEAlgorithm: AES256
+      PublicAccessBlockConfiguration:
+        BlockPublicAcls: true
+        BlockPublicPolicy: true
+        IgnorePublicAcls: true
+        RestrictPublicBuckets: true
+
+  ProcessorFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      CodeUri: lambda/
+      Handler: app.handler
+      Description: Resize and re-encode images uploaded under uploads/.
+      Environment:
+        Variables:
+          OUTPUT_BUCKET: !Ref OutputBucket
+          OUTPUT_PREFIX: optimized/
+          MAX_EDGE: !Ref MaxEdge
+          QUALITY: !Ref Quality
+          OUTPUT_FORMAT: !Ref OutputFormat
+      Policies:
+        - S3ReadPolicy:
+            BucketName: !Ref SourceBucket
+        - S3WritePolicy:
+            BucketName: !Ref OutputBucket
+      Events:
+        Upload:
+          Type: S3
+          Properties:
+            Bucket: !Ref SourceBucket
+            Events: s3:ObjectCreated:*
+            Filter:
+              S3Key:
+                Rules:
+                  - Name: prefix
+                    Value: uploads/
+
+  OutputBucket:
+    Type: AWS::S3::Bucket
+    Properties:
+      BucketEncryption:
+        ServerSideEncryptionConfiguration:
+          - ServerSideEncryptionByDefault:
+              SSEAlgorithm: AES256
+      PublicAccessBlockConfiguration:
+        BlockPublicAcls: true
+        BlockPublicPolicy: true
+        IgnorePublicAcls: true
+        RestrictPublicBuckets: true
+
+  OutputOriginAccessControl:
+    Type: AWS::CloudFront::OriginAccessControl
+    Properties:
+      OriginAccessControlConfig:
+        Name: !Sub "${AWS::StackName}-output-oac"
+        Description: CloudFront reads the private optimized bucket
+        OriginAccessControlOriginType: s3
+        SigningBehavior: always
+        SigningProtocol: sigv4
+
+  Distribution:
+    Type: AWS::CloudFront::Distribution
+    Properties:
+      DistributionConfig:
+        Enabled: true
+        Comment: PixelPress optimized images
+        HttpVersion: http2
+        IPV6Enabled: true
+        PriceClass: !Ref PriceClass
+        Origins:
+          - Id: OutputBucketOrigin
+            DomainName: !GetAtt OutputBucket.RegionalDomainName
+            OriginAccessControlId: !Ref OutputOriginAccessControl
+            S3OriginConfig:
+              OriginAccessIdentity: ""
+        DefaultCacheBehavior:
+          TargetOriginId: OutputBucketOrigin
+          ViewerProtocolPolicy: redirect-to-https
+          AllowedMethods:
+            - GET
+            - HEAD
+          CachedMethods:
+            - GET
+            - HEAD
+          Compress: true
+          CachePolicyId: 658327ea-f89d-4fab-a63d-7e88639e58f6
+        ViewerCertificate:
+          CloudFrontDefaultCertificate: true
+
+  OutputBucketPolicy:
+    Type: AWS::S3::BucketPolicy
+    Properties:
+      Bucket: !Ref OutputBucket
+      PolicyDocument:
+        Version: "2012-10-17"
+        Statement:
+          - Sid: AllowCloudFrontRead
+            Effect: Allow
+            Principal:
+              Service: cloudfront.amazonaws.com
+            Action: s3:GetObject
+            Resource: !Sub "${OutputBucket.Arn}/*"
+            Condition:
+              StringEquals:
+                AWS:SourceArn: !Sub "arn:${AWS::Partition}:cloudfront::${AWS::AccountId}:distribution/${Distribution}"
+
+Outputs:
+  SourceBucketName:
+    Description: Upload originals here, under uploads/.
+    Value: !Ref SourceBucket
+
+  OutputBucketName:
+    Description: Private bucket holding the optimized files.
+    Value: !Ref OutputBucket
+
+  DistributionDomainName:
+    Description: CloudFront hostname for optimized images.
+    Value: !GetAtt Distribution.DomainName
+
+  UploadExample:
+    Description: Copy a local image into the pipeline.
+    Value: !Sub "aws s3 cp photo.jpg s3://${SourceBucket}/uploads/photo.jpg"
+
+  OptimizedUrlPrefix:
+    Description: Prefix for optimized files. The name mirrors the source, with a .webp or .jpg extension.
+    Value: !Sub "https://${Distribution.DomainName}/optimized/"
+
+  FunctionName:
+    Description: Lambda function that processes uploads.
+    Value: !Ref ProcessorFunction
+
+  TailLogs:
+    Description: Follow the most recent processing logs.
+    Value: !Sub "aws logs tail /aws/lambda/${ProcessorFunction} --follow"

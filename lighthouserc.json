@@ -1,0 +1,21 @@
+{
+  "ci": {
+    "collect": {
+      "numberOfRuns": 2,
+      "startServerCommand": "npm run preview",
+      "startServerReadyPattern": "Previewing dist/",
+      "port": 4173
+    },
+    "assert": {
+      "assertions": [
+        "categories:performance>=90",
+        "categories:accessibility>=90",
+        "categories:best-practices>=90",
+        "categories:seo>=90"
+      ]
+    },
+    "upload": {
+      "target": "temporary-public-storage"
+    }
+  }
+}

@@ -1,0 +1,45 @@
+# One-click Render blueprint for the SlotWise demo.
+# The app lives in slotwise/; this file must stay at the repository root so
+# Render can find it from https://render.com/deploy?repo=<repository-url>.
+#
+# Free-tier caveats (see render.com/docs/free):
+#   - the web service sleeps after 15 minutes idle and takes ~1 minute to wake
+#   - the free Postgres database expires 30 days after creation
+# For a permanent demo, create a free Neon database and set DATABASE_URL in
+# the Render dashboard instead of using the database below.
+
+databases:
+  - name: slotwise-db
+    databaseName: slotwise
+    user: slotwise
+    plan: free
+    region: singapore
+    postgresMajorVersion: "16"
+
+services:
+  - type: web
+    name: polarbeam-slotwise
+    runtime: docker
+    plan: free
+    region: singapore
+    dockerContext: slotwise
+    dockerfilePath: slotwise/Dockerfile
+    healthCheckPath: /b/demo-salon
+    autoDeployTrigger: commit
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase:
+          name: slotwise-db
+          property: connectionString
+      - key: NEXTAUTH_SECRET
+        generateValue: true
+      - key: CRON_SECRET
+        generateValue: true
+      - key: PAYMENTS_MODE
+        value: mock
+      - key: WHATSAPP_MODE
+        value: mock
+      - key: AI_PROVIDER
+        value: mock
+      - key: SEED_ON_START
+        value: true
