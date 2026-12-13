@@ -6,21 +6,29 @@
 - Existing branch: `main`, 23 commits, no tags
 - Existing remote: the old GitHub Pages repository (not the new `polarbeam-studio` repository)
 - Existing deployment: one GitHub Pages workflow plus a Render blueprint for the SlotWise subproject
-- Site type: hand-built static multi-page HTML/CSS/JS site. There is **no root `package.json`, Vite config, or build step** in the current tree.
+- Site type: hand-built static multi-page HTML/CSS/JS site. There was **no root `package.json`, Vite config, or build step** in the original tree.
 - SlotWise: a separate Next.js/PostgreSQL application under `slotwise/`; its public case study is part of the static site.
 
-## Backup
+## Backup (completed)
 
 Full backup, including `.git` and local dependencies:
 
 `/Users/yashverma/polarbeam-backup-2026-12-13-1854.zip`
 
-Integrity was checked with `unzip -t` (no errors). Restore into a fresh directory, never over the live project:
+Integrity checked with `unzip -t` (no errors). Restore into a fresh directory:
 
 ```bash
 mkdir -p /Users/yashverma/polarbeam-restore
 unzip /Users/yashverma/polarbeam-backup-2026-12-13-1854.zip -d /Users/yashverma/polarbeam-restore
 ```
+
+## Git history (completed)
+
+Old `.git` removed and replaced with `git init -b main`. First commit:
+
+`f23a9a9 chore: initial commit for Polbeam Studio` (249 files)
+
+Working tree clean. No remote yet — the new `polarbeam-studio` repository must be created on GitHub and added as `origin`.
 
 ## Assumptions
 
