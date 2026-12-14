@@ -39,9 +39,16 @@ const files = (await walk(root)).filter((file) => scriptExtensions.has(path.extn
 const failures = [];
 
 for (const file of files) {
-  const result = spawnSync(process.execPath, ["--check", file], { encoding: "utf8" });
+  const relative = path.relative(root, file);
+  const isModule = relative.split(path.sep)[0] === "functions";
+  const result = isModule
+    ? spawnSync(process.execPath, ["--input-type=module", "--check"], {
+        encoding: "utf8",
+        input: await readFile(file, "utf8"),
+      })
+    : spawnSync(process.execPath, ["--check", file], { encoding: "utf8" });
   if (result.status !== 0) {
-    failures.push(`${path.relative(root, file)}\n${result.stderr.trim()}`);
+    failures.push(`${relative}\n${result.stderr.trim()}`);
   }
 }
 

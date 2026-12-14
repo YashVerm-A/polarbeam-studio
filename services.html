@@ -519,14 +519,15 @@
           <form
             class="enquiry-form"
             data-enquiry-form
+            data-endpoint="/api/contact"
             data-email="{{EMAIL}}"
             data-phone="{{WHATSAPP_DIGITS}}"
           >
             <div class="form-head">
               <h3>Project enquiry</h3>
               <p>
-                This form prepares a message in your browser. Nothing is sent until you choose
-                WhatsApp or email.
+                This goes straight to my inbox. Replies usually within one business day. No
+                newsletter, no trackers.
               </p>
             </div>
 
@@ -589,27 +590,41 @@
               ></textarea>
             </label>
 
-            <button class="btn btn-solid form-submit" type="submit">Build my message</button>
-            <p class="form-hint">No spam, no newsletter. Just a reply about the project.</p>
+            <div class="hp-field" aria-hidden="true">
+              <label>
+                Company website
+                <input name="company_website" type="text" tabindex="-1" autocomplete="off" />
+              </label>
+            </div>
+
+            <button class="btn btn-solid form-submit" type="submit">Send enquiry</button>
+            <p class="form-hint">
+              Your details are sent to Polarbeam Studio and used only to reply. No spam, no
+              newsletter.
+            </p>
+            <p class="form-status" data-enquiry-status aria-live="polite"></p>
 
             <div class="enquiry-result" data-enquiry-result hidden aria-live="polite">
-              <p class="result-kicker">Message ready</p>
-              <p>
-                Send it through whichever is easier. Both open with the message already written.
+              <p class="result-kicker" data-result-kicker>Message sent</p>
+              <p data-result-text>
+                Thanks — your enquiry is in. I’ll reply by email or WhatsApp within one business
+                day.
               </p>
               <div class="result-actions">
-                <a class="btn btn-solid" data-wa target="_blank" rel="noopener">Open WhatsApp</a>
-                <a class="btn btn-line" data-mail>Send email</a>
+                <a class="btn btn-solid" data-wa target="_blank" rel="noopener"
+                  >Continue on WhatsApp</a
+                >
+                <a class="btn btn-line" data-mail>Send by email instead</a>
                 <button class="btn btn-line" type="button" data-copy>Copy message</button>
               </div>
-              <pre data-message></pre>
+              <pre data-message hidden></pre>
               <p class="copy-status" data-copy-status></p>
             </div>
           </form>
 
           <noscript>
             <p class="noscript-note">
-              JavaScript is off, so the form cannot prepare a message. Email
+              JavaScript is off, so the form cannot send. Email
               <a href="mailto:{{EMAIL}}">{{EMAIL}}</a> or WhatsApp
               <a href="https://wa.me/{{WHATSAPP_DIGITS}}">{{WHATSAPP_DISPLAY}}</a> directly.
             </p>

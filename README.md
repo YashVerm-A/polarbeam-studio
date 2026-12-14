@@ -32,12 +32,16 @@ The demos live at `projects/<slug>/`; the six static case studies live at
 - **Identity:** `Polarbeam Studio`, `https://polarbeam.dev`,
   `hello@polarbeam.dev`, WhatsApp `+91 81276 79906`. All of these live in one
   place: `site.config.mjs`.
-- **Deployment:** Cloudflare Pages via GitHub integration, building from `main`
-  into `dist/`. No server, no tracker, no analytics.
-- **Contact:** the enquiry form composes a WhatsApp or email message in the
-  visitor's browser. Nothing is posted to a server.
-- **License:** All rights reserved. Add a LICENSE file if you want a different
-  licence.
+- **Deployment:** Cloudflare Pages Direct Upload through GitHub Actions and
+  Wrangler. CI runs first; a successful `main` build deploys `dist/` plus the
+  `functions/` directory. No analytics or ad trackers.
+- **Contact:** the enquiry form posts to `/api/contact`, a Cloudflare Pages
+  Function that sends the enquiry through Brevo. WhatsApp and email remain
+  available as fallbacks. The only required secret is `BREVO_API_KEY`; an
+  optional `CONTACT_TO_EMAIL` overrides the default recipient.
+  `BREVO_FORM_API_KEY` is preferred when a transactional-only key exists.
+- **License:** Copyright © 2026 Yash Verma. All rights reserved. No open-source
+  licence is granted; do not reuse the code or brand assets without permission.
 
 ## Local setup
 
@@ -92,9 +96,11 @@ polarbeam-studio/
 ├── styles.css              # Shared styles
 ├── services.css            # Services page styles
 ├── app.js                  # Navigation + year
-├── contact.js              # Enquiry form composer
+├── contact.js              # Enquiry form submit + WhatsApp/email fallback
+├── functions/api/contact.js # Pages Function: validates and sends via Brevo
 ├── site.config.mjs         # ONE source of truth: name, domain, email, WhatsApp
 ├── vite.config.mjs         # Vite dev server
+├── .github/workflows/      # CI, secret scan, Lighthouse, deploy
 ├── scripts/                # Build, token replacement, checks
 ├── public/                 # Copied verbatim into dist/
 │   ├── _headers            # CSP + security headers

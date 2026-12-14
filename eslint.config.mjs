@@ -30,6 +30,17 @@ export default [
     },
   },
   {
+    files: ["functions/**/*.js"],
+    languageOptions: {
+      ecmaVersion: "latest",
+      sourceType: "module",
+      globals: {
+        ...globals.browser,
+        caches: "readonly",
+      },
+    },
+  },
+  {
     files: ["scripts/**/*.mjs", "vite.config.mjs", "eslint.config.mjs"],
     languageOptions: {
       ecmaVersion: "latest",

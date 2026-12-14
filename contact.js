@@ -3,19 +3,38 @@
   if (!form) return;
 
   const result = form.querySelector("[data-enquiry-result]");
+  const resultKicker = form.querySelector("[data-result-kicker]");
+  const resultText = form.querySelector("[data-result-text]");
   const waLink = form.querySelector("[data-wa]");
   const mailLink = form.querySelector("[data-mail]");
   const copyButton = form.querySelector("[data-copy]");
   const messageBox = form.querySelector("[data-message]");
   const copyStatus = form.querySelector("[data-copy-status]");
+  const status = form.querySelector("[data-enquiry-status]");
+  const submitButton = form.querySelector('button[type="submit"]');
 
+  const endpoint = form.dataset.endpoint || "/api/contact";
   const email = form.dataset.email || "{{EMAIL}}";
   const phone = form.dataset.phone || "{{WHATSAPP_DIGITS}}";
 
   const getValue = (data, key) => String(data.get(key) || "").trim();
   const orDash = (value) => value || "Not specified";
 
-  form.addEventListener("submit", (event) => {
+  function revealResult() {
+    result.hidden = false;
+    result.scrollIntoView({
+      behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
+      block: "nearest",
+    });
+  }
+
+  function setBusy(busy) {
+    submitButton.disabled = busy;
+    submitButton.textContent = busy ? "Sending…" : "Send enquiry";
+    form.setAttribute("aria-busy", String(busy));
+  }
+
+  form.addEventListener("submit", async (event) => {
     event.preventDefault();
 
     const data = new FormData(form);
@@ -50,19 +69,51 @@
     mailLink.href = `mailto:${email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
     messageBox.textContent = body;
     copyStatus.textContent = "";
+    status.textContent = "";
 
-    result.hidden = false;
-    result.scrollIntoView({
-      behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
-      block: "nearest",
-    });
-    waLink.focus({ preventScroll: true });
+    setBusy(true);
+    try {
+      const response = await fetch(endpoint, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify({
+          name,
+          business,
+          email: senderEmail,
+          phone: senderPhone,
+          project,
+          budget,
+          message,
+          company_website: getValue(data, "company_website"),
+        }),
+      });
+      const reply = await response.json().catch(() => ({}));
+      if (!response.ok || reply.ok !== true) throw new Error("send failed");
+
+      resultKicker.textContent = "Message sent";
+      resultText.textContent =
+        "Thanks — your enquiry is in. I’ll reply by email or WhatsApp within one business day.";
+      messageBox.hidden = true;
+      copyButton.hidden = true;
+      revealResult();
+    } catch {
+      resultKicker.textContent = "Could not send";
+      resultText.textContent =
+        "The form could not reach the server. Use WhatsApp or email below — your message is already written.";
+      messageBox.hidden = false;
+      copyButton.hidden = false;
+      status.textContent = "Sending failed. Please use WhatsApp or email instead.";
+      revealResult();
+    } finally {
+      setBusy(false);
+    }
   });
 
   form.addEventListener("input", () => {
     if (!result.hidden) {
       result.hidden = true;
       copyStatus.textContent = "";
+      status.textContent = "";
     }
   });
 
