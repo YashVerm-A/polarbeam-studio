@@ -1,147 +1,115 @@
-# Manual steps (only you can do these)
+# Manual steps and post-launch runbook
 
-This repository is ready to push, but several steps require your GitHub and
-Cloudflare accounts. Do them in order.
+Everything below is either already configured (kept here as the source of
+truth) or still needs the account owner. No step requires Google Workspace, and
+no step should create Google MX or SPF records.
 
-## 1. Create and push the new GitHub repository
+## Already configured
 
-1. Go to https://github.com/new
-2. Repository name: `polarbeam-studio`
-3. Do **not** initialize with README, .gitignore, or license (empty repo).
-4. Create repository.
-5. In this project folder, run:
+| Area              | State                                                                  |
+| ----------------- | ---------------------------------------------------------------------- |
+| GitHub repository | Public `YashVerm-A/polarbeam-studio`, `main` protected, CI required    |
+| Hosting           | Cloudflare Pages `polarbeam-studio`, Direct Upload from GitHub Actions |
+| Custom domains    | `polarbeam.dev` active; `www.polarbeam.dev` redirects 301 to the apex  |
+| TLS               | Always Use HTTPS on, minimum TLS 1.2, HSTS already sent by the site    |
+| Inbound email     | Cloudflare Email Routing enabled; `hello@polarbeam.dev` forwards       |
+| Outbound email    | Brevo sender domain authenticated; `hello@polarbeam.dev` sender active |
+| Contact form      | `/api/contact` Pages Function, Brevo transactional send, honeypot      |
+| DMARC             | One record at `_dmarc`, `p=none`, aggregate reports to Brevo           |
+| Analytics         | Cloudflare Web Analytics automatic setup disabled; no beacon is served |
+| Caching           | Zone Browser Cache TTL 0; CSS and JS revalidate after every deploy     |
 
-```bash
-git remote add origin https://github.com/YashVerm-A/polarbeam-studio.git
-git push -u origin main
-```
+The destination inbox for Email Routing is the account owner's mailbox. It is
+already verified. The catch-all rule is intentionally disabled; mail to an
+address without a rule is rejected rather than forwarded.
 
-If git is not authenticated, run `gh auth login` first, or use GitHub Desktop.
+## Only the account owner can do these
 
-**Never** push to the old repository `YashVerm-A/northbeam-studio`.
+### 1. Confirm inbound forwarding
 
-## 2. Retire the old repository (after you confirm the new repo has everything)
+Send a message from an unrelated mailbox to `hello@polarbeam.dev`. Confirm it
+arrives at the verified destination inbox and that the sender/recipient headers
+look correct. Reply to it to confirm the reply path.
 
-Option A — archive (recommended):
+**Status:** confirmed on 2026-12-14. The test enquiry reached the verified
+inbox through `hello@polarbeam.dev`. A reply-path test is still optional.
 
-1. Go to the old repository `YashVerm-A/northbeam-studio`.
-2. Settings → General → Rename to `northbeam-studio-archive`.
-3. Make it Private (Settings → General → Danger Zone → Change visibility).
-4. Archive this repository (Settings → General → Danger Zone → Archive this repository).
+### 2. Confirm outbound authentication
 
-Option B — delete (only once you are certain you do not need it):
+Send one test through the live form (or a Brevo test email), then open the
+received message in Gmail and choose **Show original**. Confirm:
 
-1. Settings → General → Danger Zone → Delete this repository.
+- `SPF: PASS` with `spf.brevo.com` or a Brevo bounce domain
+- `DKIM: PASS` with `polarbeam.dev`
+- `DMARC: PASS`
+- The visible From address is `hello@polarbeam.dev`
 
-Keep the local backup zip (`/Users/yashverma/polarbeam-backup-2026-12-13-1854.zip`)
-until the new site has been live for at least a week.
+**Status:** confirmed on 2026-12-14. SPF, DKIM, and DMARC all passed, and the
+sender displayed as Polarbeam Studio.
 
-## 3. Clean up Cloudflare
+If any check fails, stop and inspect the Brevo domain's DNS records before
+sending more mail.
 
-1. Open Workers & Pages in Cloudflare.
-2. Check whether an old Pages project (Northbeam repo or a pages.dev link)
-   exists. If it is not attached to `polarbeam.dev`, delete it or disconnect its
-   Git repo.
-3. Remove any old DNS records, custom domains, redirects, and Email Routing
-   addresses that point to `northbeam.studio`, `yashverm-a.github.io`, or old
-   names.
+### 3. Keep the Brevo API reachable
 
-## 4. GitHub repository settings (new repo)
+Brevo's authorized-IP blocking must stay **Deactivated** for API keys. The
+contact form runs on Cloudflare's shared egress addresses, which are not fixed,
+so an allowlist will break submissions whenever Cloudflare changes addresses.
 
-1. Settings → Code security and analysis:
-   - Enable Dependabot alerts.
-   - Enable secret scanning.
-   - Enable push protection.
-2. Settings → Branches → Add branch protection rule for `main`:
-   - Require a pull request before merging.
-   - Require status checks to pass (CI).
-   - Do not allow force pushes.
-   - Do not allow deletions.
-   - Auto-merge: enabled (optional).
-3. Settings → General → Auto-merge and branch deletion:
-   - Enable "Automatically delete head branches".
-4. Your personal account: enable two-factor authentication (2FA).
+- Do not click **Authorize IP addresses** on the Brevo security page; that
+  re-activates blocking for every other address.
+- If Brevo later re-activates blocking automatically, deactivate it again at
+  <https://app.brevo.com/security/authorised_ips>.
+- If the key is ever leaked, rotate it in Brevo and update the Pages secret.
 
-## 5. Cloudflare Pages
+### 4. Replace the form key when a transactional key exists
 
-1. Workers & Pages → Create → Pages → Connect to Git.
-2. Select `YashVerm-A/polarbeam-studio`.
-3. Beginner setup → exact build settings:
-   - Framework preset: Vite
-   - Build command: `npm run build`
-   - Build output directory: `dist`
-   - Environment variable: `NODE_VERSION = 22`
-   - Production branch: `main`
-4. Save and deploy.
+The Pages secret currently uses the account's `BREVO_API_KEY`. Once a
+transactional-email-only key exists, add it as `BREVO_FORM_API_KEY` in the Pages
+project. The function prefers `BREVO_FORM_API_KEY` and falls back to
+`BREVO_API_KEY`, so no code change is needed. Remove the old secret only after
+the new one is confirmed working.
 
-## 6. Custom domains
+### 5. Tighten DMARC after a clean period
 
-1. Workers & Pages → your project → Custom domains → Add a domain.
-2. Add `polarbeam.dev` and `www.polarbeam.dev`.
-3. Set up a redirect: `www.polarbeam.dev` → `polarbeam.dev` (apex).
-4. Cloudflare will issue the HTTPS certificate. `.dev` is HSTS-preloaded, so
-   only HTTPS works — that is correct.
-5. Wait for the DNS check to pass, then confirm `https://polarbeam.dev` loads.
+The DMARC record starts at `p=none` so nothing is rejected during setup. After
+two to four weeks of clean SPF/DKIM results, change it to `p=quarantine`, then
+`p=reject`. Keep exactly one DMARC record.
 
-## 7. Email: hello@polarbeam.dev
+Do **not** add Brevo's SPF include by editing the Email Routing record in place;
+Cloudflare locks it and deletes managed records if routing is disabled. Brevo
+authenticates this domain with DKIM, so the single Cloudflare SPF record is
+sufficient. If SPF must change later, unlock the record in **Email Service →
+Email Routing → Settings** first.
 
-Recommended: Google Workspace, with `hello@polarbeam.dev` as the primary user
-(display name "Yash Verma — Polarbeam Studio").
+### 6. Optional: Search Console
 
-DNS records in Cloudflare:
+Add `polarbeam.dev` as a domain property, verify with the DNS TXT record Google
+provides, and submit `https://polarbeam.dev/sitemap.xml`. This is optional and
+was not part of the automated setup.
 
-| Type | Name                | Value                                              | Priority |
-| ---- | ------------------- | -------------------------------------------------- | -------- |
-| MX   | `@`                 | `smtp.google.com`                                  | `1`      |
-| TXT  | `@`                 | `v=spf1 include:_spf.google.com ~all`              | —        |
-| TXT  | `google._domainkey` | DKIM value from Workspace Admin                    | —        |
-| TXT  | `_dmarc`            | `v=DMARC1; p=none; rua=mailto:hello@polarbeam.dev` | —        |
+### 7. Account hygiene
 
-- Get the DKIM value from: Google Admin → Apps → Google Workspace → Gmail →
-  Authenticate email.
-- Start with `p=none`, move to `p=quarantine` after a couple of weeks of clean
-  mail.
-- Sign in to Gmail with `hello@polarbeam.dev`, add it to the Gmail mobile app,
-  set the signature, and create labels `Leads`, `Active clients`, `Invoices`.
+- Enable two-factor authentication on GitHub, Cloudflare, and Brevo.
+- Keep the local backup
+  `/Users/yashverma/polarbeam-backup-2026-12-13-1854.zip` until the site has
+  been live for at least a week.
+- Review the open Dependabot pull requests and merge or close them deliberately.
+- Rotate `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID`, and `BREVO_API_KEY` if
+  this machine or the repository is ever handed to someone else.
+- Never commit `.env` files or secrets. The only copies live in GitHub Actions
+  secrets and Cloudflare Pages project secrets.
 
-If you prefer a sending provider such as Brevo instead of Workspace, use only
-**one** SPF record per domain and add Brevo's SPF include to the existing
-Google SPF (or vice versa). Cloudflare Email Routing is optional for inbound
-forwarding only — do not run it together with Google Workspace MX records.
+## What not to do
 
-## 8. Google Search Console
-
-1. Go to Google Search Console.
-2. Add `polarbeam.dev` as a domain property.
-3. Verify by DNS TXT (Cloudflare).
-4. Submit `https://polarbeam.dev/sitemap.xml`.
-5. If the old `yashverm-a.github.io/northbeam-studio` URLs were indexed, you
-   may request removal there.
-
-## 9. Update your public profiles
-
-- LinkedIn: website and contact info
-- GitHub profile: bio, website, repository
-- Upwork / Fiverr: website and email
-- Gmail signature:
-
-```
-Yash Verma
-Founder, Polarbeam Studio
-Intelligent software, built to work.
-
-https://polarbeam.dev
-WhatsApp: +91 81276 79906
-hello@polarbeam.dev
-```
-
-## 10. Post-launch checks
-
-- [ ] HTTPS lock on `https://polarbeam.dev`
-- [ ] `www.polarbeam.dev` redirects to the apex
-- [ ] Mobile view works
-- [ ] Social preview (OG image) looks right
-- [ ] Test email in and out at `hello@polarbeam.dev`
-- [ ] SPF/DKIM/DMARC pass (Show original in Gmail)
-- [ ] Lighthouse: accessibility, SEO, best practices ≥ 90
-- [ ] All key pages return 200
+- Do not add Google Workspace MX records or a Google SPF include.
+- Do not create a second SPF record at the apex.
+- Do not re-enable Brevo authorized-IP blocking while the form is live.
+- Do not enable HSTS preload; the site already sends HSTS, and preload is hard
+  to undo.
+- Do not delete the Cloudflare Email Routing MX records while routing is
+  enabled.
+- Do not re-enable Cloudflare Web Analytics automatic setup; the site promises
+  no analytics or ad trackers.
+- Do not raise the zone Browser Cache TTL above 0 while CSS and JS are
+  unhashed; deploys would be hidden behind stale edge cache.
