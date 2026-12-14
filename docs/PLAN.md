@@ -1,4 +1,9 @@
-# Polarbeam Studio — clean hosting rebuild plan
+# Polarbeam Studio — clean hosting rebuild plan (archive)
+
+> This is the archived plan for the initial clean rebuild. Some assumptions here
+> were superseded by the production setup (serverless contact form, GitHub
+> Actions direct upload, Cloudflare Email Routing, and Brevo). Current operations
+> are recorded in `docs/DEPLOYMENT_LOG.md`.
 
 ## Snapshot before changes
 
