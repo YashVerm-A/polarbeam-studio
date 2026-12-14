@@ -59,3 +59,4 @@ addresses are recorded here.
 | 08:56:00 | Live endpoint     | Non-JSON 415; invalid JSON 400; honeypot returned 200 without sending.                  | Pass    |
 | 08:57:00 | Live assets       | `[hidden]` and revalidate headers live; `www` TLS valid and 301 preserves path/query.   | Pass    |
 | 16:28:00 | Email auth        | Owner confirmed the test message arrived; SPF, DKIM, and DMARC all passed.              | Pass    |
+| 16:40:00 | Repository        | Corrected README deploy notes to match the Direct Upload workflow.                      | Fixed   |

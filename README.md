@@ -129,22 +129,30 @@ polarbeam-studio/
 
 ## Deploy
 
-1. Create an empty GitHub repository named `polarbeam-studio` (no README, no
-   license, no .gitignore).
-2. Push this repo: `git remote add origin <URL> && git push -u origin main`.
-3. In Cloudflare: Workers & Pages → Create → Pages → Connect to Git → select
-   `polarbeam-studio`.
-4. Build settings:
-   - Framework preset: Vite
-   - Build command: `npm run build`
-   - Build output directory: `dist`
-   - Node version: `22` (set `NODE_VERSION=22` as an environment variable)
-   - Production branch: `main`
-5. Add custom domains `polarbeam.dev` and `www.polarbeam.dev`, redirect `www`
-   to the apex, and enforce HTTPS.
+Production deploys run from GitHub Actions. Cloudflare Pages is a Direct
+Upload project; there is no Pages Git integration.
 
-See `docs/MANUAL_STEPS.md` for the post-launch checklist (old repository,
-Cloudflare cleanup, GitHub security settings, email, Search Console, profiles).
+1. Every push to `main` runs the **CI** workflow: lint, typecheck, format,
+   secret scan, build, and internal-link checks.
+2. When CI succeeds, the **Deploy** workflow checks out that exact commit,
+   builds with `.nvmrc`, and runs
+   `wrangler pages deploy dist --project-name=polarbeam-studio --branch=main`.
+   Uploading from the repo root also publishes `functions/`.
+3. A failed CI run never deploys, and `concurrency` serializes production
+   deploys.
+
+Required GitHub Actions secrets are `CLOUDFLARE_API_TOKEN` and
+`CLOUDFLARE_ACCOUNT_ID`. The Pages project also needs `BREVO_API_KEY` (or a
+transactional-only `BREVO_FORM_API_KEY`) for the contact form; optionally set
+`CONTACT_TO_EMAIL`.
+
+The one-time setup is already complete: the `polarbeam-studio` Pages project,
+both custom domains, a single `www` to apex 301 rule, and TLS. To rebuild it
+elsewhere, create the Pages project, add the secrets, attach `polarbeam.dev`
+and `www.polarbeam.dev`, add the redirect rule, and turn on Always Use HTTPS.
+
+See `docs/MANUAL_STEPS.md` for owner-only checks: mailbox authentication,
+DMARC tightening, Brevo key rotation, and the optional Search Console setup.
 
 ## Changing the studio identity
 
