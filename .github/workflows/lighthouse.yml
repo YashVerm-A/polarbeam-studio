@@ -30,14 +30,11 @@ jobs:
       - name: Run Lighthouse CI
         uses: treosh/lighthouse-ci-action@v12
         with:
-          urls:
-            [
-              "http://localhost:4173/",
-              "http://localhost:4173/services.html",
-              "http://localhost:4173/projects/cutout/",
-              "http://localhost:4173/projects/slotwise/",
-            ]
+          urls: |
+            http://localhost:4173/
+            http://localhost:4173/services.html
+            http://localhost:4173/projects/cutout/
+            http://localhost:4173/projects/slotwise/
           configPath: "./lighthouserc.json"
-          server: false
           temporaryPublicStorage: true
           runs: 2
