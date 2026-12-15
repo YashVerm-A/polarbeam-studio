@@ -78,7 +78,7 @@ RPO target ≤ 24 h, RTO ≤ 2 h for a single-location client.
 
 | Environment | Backup |
 | --- | --- |
-| Demo | Neon free 6-hour restore history + nightly encrypted logical dump artifact (7 days) + lead email copy |
+| Demo | Neon free 6-hour restore history + nightly encrypted logical dump artifact (7 days, restored into a transient Postgres every night) + lead email copy |
 | Client | Render Postgres PITR (Hobby 3 days, Pro 7 days) + logical dump before migrations/plan changes |
 
 ### Take a logical dump manually

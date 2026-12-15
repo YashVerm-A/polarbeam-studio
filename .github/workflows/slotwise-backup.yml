@@ -46,3 +46,31 @@ jobs:
           path: ${{ env.FILE }}
           retention-days: 7
           if-no-files-found: error
+
+      - name: Verify the encrypted backup restores
+        env:
+          BACKUP_PASSPHRASE: ${{ secrets.SLOTWISE_BACKUP_PASSPHRASE }}
+          FILE: ${{ env.FILE }}
+        run: |
+          set -euo pipefail
+          openssl enc -d -aes-256-cbc -pbkdf2 -pass env:BACKUP_PASSPHRASE -in "$FILE" -out restore.dump
+          docker run --rm -d --name slotwise-restore -e POSTGRES_PASSWORD=restore -e POSTGRES_DB=restore -p 5435:5432 postgres:18-alpine
+          ready=0
+          for _ in $(seq 1 30); do
+            if docker exec slotwise-restore pg_isready -U postgres >/dev/null 2>&1; then ready=1; break; fi
+            sleep 1
+          done
+          if [ "$ready" -ne 1 ]; then
+            echo "::error::Restore Postgres did not become ready"
+            exit 1
+          fi
+          docker exec -i slotwise-restore \
+            pg_restore --no-owner --no-privileges --clean --if-exists -U postgres -d restore < restore.dump
+          counts="$(docker exec -e PGPASSWORD=restore slotwise-restore \
+            psql -U postgres -d restore -At -F ' ' -c 'select (select count(*) from "Tenant"), (select count(*) from "Booking"), (select count(*) from "Lead");')"
+          echo "Restored tenants/bookings/leads: $counts"
+          if [ -z "$counts" ]; then
+            echo "::error::Restore verification query returned no rows"
+            exit 1
+          fi
+          rm -f restore.dump
