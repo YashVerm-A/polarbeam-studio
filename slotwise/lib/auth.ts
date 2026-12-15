@@ -37,6 +37,7 @@ export const authOptions: NextAuthOptions = {
           name: user.name,
           tenantId: user.tenantId,
           role: user.role,
+          sessionVersion: user.sessionVersion,
         };
       },
     }),
@@ -47,6 +48,7 @@ export const authOptions: NextAuthOptions = {
         token.tenantId = user.tenantId;
         token.role = user.role;
         token.name = user.name;
+        token.sessionVersion = user.sessionVersion;
       }
       return token;
     },
@@ -55,6 +57,7 @@ export const authOptions: NextAuthOptions = {
         session.user.id = token.sub ?? "";
         session.user.tenantId = token.tenantId;
         session.user.role = token.role;
+        session.user.sessionVersion = token.sessionVersion;
       }
       return session;
     },

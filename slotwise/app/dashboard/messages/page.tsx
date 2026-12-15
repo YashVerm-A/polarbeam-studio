@@ -166,7 +166,7 @@ export default async function MessagesPage({
       <p className="text-[10px] leading-relaxed text-muted-foreground">
         Reminder delivery is driven by {" "}
         <code className="rounded bg-secondary px-1 py-0.5">GET /api/cron/messages</code> with the CRON_SECRET bearer token.
-        In this demo, use “Send due now” instead. Mock sends are logged as MOCKED so the full lifecycle is visible.
+        When WhatsApp runs in mock mode, use “Send due now” instead. Mock sends are logged as MOCKED so the full lifecycle is visible.
       </p>
     </div>
   );

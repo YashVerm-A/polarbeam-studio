@@ -2,6 +2,7 @@ import Link from "next/link";
 import type { Metadata } from "next";
 import { ArrowLeft, Bot, CalendarCheck2, ShieldCheck, Sparkles } from "lucide-react";
 import { LoginForm } from "@/components/auth/login-form";
+import { isDemoMode, publicBookingPath, salesEmail, siteName } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Owner sign in",
@@ -11,12 +12,16 @@ export const metadata: Metadata = {
 export default function LoginPage({
   searchParams,
 }: {
-  searchParams: { callbackUrl?: string };
+  searchParams: { callbackUrl?: string; passwordChanged?: string };
 }) {
   const callbackUrl =
     searchParams.callbackUrl && searchParams.callbackUrl.startsWith("/")
       ? searchParams.callbackUrl
       : "/dashboard";
+  const demoMode = isDemoMode();
+  const name = siteName();
+  const supportEmail = salesEmail();
+  const home = publicBookingPath();
 
   return (
     <main className="grid min-h-screen lg:grid-cols-[1.05fr_1fr]">
@@ -26,9 +31,9 @@ export default function LoginPage({
         <div className="absolute bottom-10 left-10 h-64 w-64 rounded-full bg-teal/30 blur-3xl" />
 
         <div className="relative">
-          <Link href="/" className="inline-flex items-center gap-2.5 text-cream/80 transition-colors hover:text-cream">
+          <Link href={demoMode ? "/" : home} className="inline-flex items-center gap-2.5 text-cream/80 transition-colors hover:text-cream">
             <span className="grid h-8 w-8 place-items-center rounded-xl bg-cream/10"><CalendarCheck2 className="h-4 w-4" /></span>
-            <span className="font-display text-xl text-cream">SlotWise</span>
+            <span className="font-display text-xl text-cream">{demoMode ? "SlotWise" : name}</span>
           </Link>
         </div>
 
@@ -56,25 +61,34 @@ export default function LoginPage({
         </div>
 
         <p className="relative text-[11px] text-cream/40">
-          Demo data only. Payments, WhatsApp, and AI run in mock mode unless configured.
+          {demoMode
+            ? "Demo data only. Payments, WhatsApp, and AI run in mock mode unless configured."
+            : `Owner access for ${name}.`}
         </p>
       </section>
 
       <section className="relative flex min-h-screen flex-col bg-cream px-5 py-6 sm:px-10">
         <div className="flex items-center justify-between">
-          <Link href="/" className="inline-flex items-center gap-1.5 text-xs font-medium text-muted-foreground hover:text-foreground">
-            <ArrowLeft className="h-3.5 w-3.5" /> Back to SlotWise
+          <Link href={demoMode ? "/" : home} className="inline-flex items-center gap-1.5 text-xs font-medium text-muted-foreground hover:text-foreground">
+            <ArrowLeft className="h-3.5 w-3.5" /> {demoMode ? "Back to SlotWise" : "Back to booking page"}
           </Link>
           <span className="rounded-full border bg-card px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">
             Owner portal
           </span>
         </div>
         <div className="flex flex-1 items-center justify-center py-10">
-          <LoginForm callbackUrl={callbackUrl} />
+          <LoginForm
+            callbackUrl={callbackUrl}
+            demoMode={demoMode}
+            supportEmail={supportEmail}
+            passwordChanged={searchParams.passwordChanged === "1"}
+          />
         </div>
-        <p className="text-center text-[10px] text-muted-foreground lg:hidden">
-          Salon: owner@demo-salon.test · Clinic: owner@demo-clinic.test · demo1234
-        </p>
+        {demoMode && (
+          <p className="text-center text-[10px] text-muted-foreground lg:hidden">
+            Salon: owner@demo-salon.test · Clinic: owner@demo-clinic.test · demo1234
+          </p>
+        )}
       </section>
     </main>
   );

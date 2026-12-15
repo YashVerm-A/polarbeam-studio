@@ -1,10 +1,12 @@
 import Link from "next/link";
+import { redirect } from "next/navigation";
 import {
   ArrowRight,
   BellRing,
   Bot,
   CalendarCheck2,
   ChartNoAxesCombined,
+  CheckCircle2,
   Clock3,
   IndianRupee,
   MessageCircle,
@@ -13,9 +15,15 @@ import {
   Star,
   Users,
 } from "lucide-react";
+import { SetupIncomplete } from "@/components/public/setup-incomplete";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
+import { PLANS, PRICING_NOTE } from "@/lib/pricing";
+import { isClientMode, salesEmail, salesWhatsapp, singleTenantSlug, whatsappLink } from "@/lib/site";
+import { formatInr } from "@/lib/utils";
+
+export const dynamic = "force-dynamic";
 
 const features = [
   {
@@ -56,7 +64,78 @@ const chat = [
   { from: "customer", text: "Haan kar do" },
 ];
 
+const setupSteps = [
+  {
+    title: "Send a setup request",
+    body: "Tell us your business, city, and plan. We reply on WhatsApp or email within one business day.",
+  },
+  {
+    title: "15-minute scoping call",
+    body: "We confirm services, staff, hours, policies, and any WhatsApp or Razorpay needs, then send a fixed quote.",
+  },
+  {
+    title: "We configure everything",
+    body: "Your booking page, services, staff, reminders, and dashboard are set up on your own domain.",
+  },
+  {
+    title: "Test booking, then go live",
+    body: "We run a test booking and payment with you, hand over owner access, and stay on for support.",
+  },
+];
+
+const faqs = [
+  {
+    q: "What does the setup fee include?",
+    a: "Branding, your service and staff list, working hours and holidays, deposit and cancellation policies, FAQs, WhatsApp templates, a test booking and payment, and the owner handover. You do not configure anything yourself.",
+  },
+  {
+    q: "What do you need from me to get started?",
+    a: "Your service list with prices and durations, staff names and working hours, upcoming holidays, deposit and cancellation policy, FAQs, brand colour, and access to your domain, Razorpay account, and WhatsApp number if you want those live from day one.",
+  },
+  {
+    q: "Do I need my own domain?",
+    a: "You can use a domain you already own — we add it to your deployment for you — or start on a temporary polarbeam.dev address and move to your domain later.",
+  },
+  {
+    q: "Where do customer deposits go?",
+    a: "Directly to your own Razorpay account. SlotWise does not hold customer payments. While your Razorpay account is being set up, the site can run in mock payment mode for testing.",
+  },
+  {
+    q: "Can I use my own WhatsApp number?",
+    a: "Yes. Messages are sent from your business's WhatsApp number through the Meta Cloud API. Meta's conversation charges are passed through at cost.",
+  },
+  {
+    q: "How long does setup take?",
+    a: "Most single-location setups go live within a week of receiving your service list, staff hours, and any policy details. The exact timeline is confirmed on the scoping call.",
+  },
+  {
+    q: "What happens to my data if I leave?",
+    a: "Your business's booking and customer data can be exported to you. Customer data belongs to your business, and we delete our copy after the agreed retention window. See our privacy policy for details.",
+  },
+  {
+    q: "How do I cancel?",
+    a: "Monthly plans can be cancelled with 30 days' written notice. The setup fee is non-refundable once configuration has started. See our terms and refund policy.",
+  },
+];
+
 export default function LandingPage() {
+  if (isClientMode()) {
+    const slug = singleTenantSlug();
+    if (!slug) {
+      console.error("[site] SITE_MODE=client requires SINGLE_TENANT_SLUG");
+      return <SetupIncomplete />;
+    }
+    redirect(`/b/${slug}`);
+  }
+
+  const whatsapp = salesWhatsapp();
+  const email = salesEmail();
+  const setupMessage = "Hi, I'd like to set up SlotWise for my business.";
+  const whatsappLabel =
+    whatsapp.startsWith("91") && whatsapp.length === 12
+      ? `+91 ${whatsapp.slice(2, 7)} ${whatsapp.slice(7)}`
+      : `+${whatsapp}`;
+
   return (
     <main className="min-h-screen overflow-x-hidden">
       <header className="sticky top-0 z-40 border-b border-foreground/10 bg-cream/85 backdrop-blur-md">
@@ -67,9 +146,10 @@ export default function LandingPage() {
             </span>
             <span className="font-display text-xl tracking-tight">SlotWise</span>
           </Link>
-          <nav className="hidden items-center gap-7 text-sm font-medium text-foreground/70 md:flex" aria-label="Main">
+          <nav className="hidden items-center gap-6 text-sm font-medium text-foreground/70 md:flex" aria-label="Main">
             <a href="#product" className="transition-colors hover:text-foreground">Product</a>
             <a href="#demos" className="transition-colors hover:text-foreground">Live demos</a>
+            <a href="#how" className="transition-colors hover:text-foreground">How it works</a>
             <a href="#pricing" className="transition-colors hover:text-foreground">Pricing</a>
           </nav>
           <div className="flex items-center gap-2">
@@ -77,8 +157,8 @@ export default function LandingPage() {
               <Link href="/login">Owner sign in</Link>
             </Button>
             <Button asChild size="sm">
-              <Link href="/b/demo-salon">
-                Try the demo <ArrowRight className="h-3.5 w-3.5" />
+              <Link href="/start">
+                Start setup <ArrowRight className="h-3.5 w-3.5" />
               </Link>
             </Button>
           </div>
@@ -103,12 +183,12 @@ export default function LandingPage() {
             </p>
             <div className="mt-8 flex flex-wrap items-center gap-3">
               <Button asChild size="lg">
-                <Link href="/b/demo-salon">
-                  Book at the demo salon <ArrowRight className="h-4 w-4" />
+                <Link href="/start">
+                  Start setup <ArrowRight className="h-4 w-4" />
                 </Link>
               </Button>
               <Button asChild size="lg" variant="outline">
-                <Link href="/login">Open the owner dashboard</Link>
+                <Link href="/b/demo-salon">Try the live demo</Link>
               </Button>
             </div>
             <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3 text-xs text-muted-foreground">
@@ -208,12 +288,12 @@ export default function LandingPage() {
             <p className="eyebrow">Two tenants, one codebase</p>
             <h2 className="display mt-3 text-3xl sm:text-4xl">Walk through a real booking.</h2>
             <p className="mt-3 text-foreground/65">
-              Every demo runs offline with mock payments, WhatsApp, and AI. Nothing to configure,
-              no keys to paste.
+              Every demo runs with sample data and mock payments, WhatsApp, and AI. Nothing to
+              configure, no keys to paste.
             </p>
           </div>
           <Button asChild variant="ghost">
-            <Link href="/login">Owner login <ArrowRight className="h-4 w-4" /></Link>
+            <Link href="/start">Start setup <ArrowRight className="h-4 w-4" /></Link>
           </Button>
         </div>
         <div className="mt-8 grid gap-5 md:grid-cols-2">
@@ -255,6 +335,37 @@ export default function LandingPage() {
               </div>
             </div>
           </Link>
+        </div>
+      </section>
+
+      <section id="how" className="border-y bg-card/50">
+        <div className="container py-16 lg:py-20">
+          <div className="max-w-2xl">
+            <p className="eyebrow">Done for you, in four steps</p>
+            <h2 className="display mt-3 text-3xl sm:text-4xl">You run the business. We set up the bookings.</h2>
+            <p className="mt-3 text-foreground/65">
+              No self-serve setup maze. Send a request, we scope it, configure it, and hand over
+              the keys after a test booking.
+            </p>
+          </div>
+          <ol className="mt-10 grid gap-4 md:grid-cols-4">
+            {setupSteps.map((step, index) => (
+              <li key={step.title} className="rounded-2xl border bg-card p-5">
+                <span className="font-display text-2xl text-clay">{String(index + 1).padStart(2, "0")}</span>
+                <h3 className="mt-3 text-sm font-semibold">{step.title}</h3>
+                <p className="mt-1.5 text-xs leading-relaxed text-muted-foreground">{step.body}</p>
+              </li>
+            ))}
+          </ol>
+          <div className="mt-8 flex flex-wrap items-center justify-between gap-4 rounded-2xl border bg-card px-5 py-4">
+            <p className="flex items-center gap-2 text-sm text-foreground/70">
+              <CheckCircle2 className="h-4 w-4 text-teal" />
+              Most setups go live within a week of receiving your service list and staff hours.
+            </p>
+            <Button asChild>
+              <Link href="/start">Start setup <ArrowRight className="h-4 w-4" /></Link>
+            </Button>
+          </div>
         </div>
       </section>
 
@@ -303,35 +414,86 @@ export default function LandingPage() {
           <p className="eyebrow">Done-for-you setup</p>
           <h2 className="display mt-3 text-3xl sm:text-4xl">Start with one location.</h2>
           <p className="mt-3 text-foreground/65">
-            Indicative India pricing. Setup includes branding, services, staff hours, policies,
+            Launch pricing for India. Setup includes branding, services, staff hours, policies,
             WhatsApp templates, and a test booking.
           </p>
         </div>
         <div className="mt-9 grid gap-4 md:grid-cols-3">
-          {[
-            { name: "Starter", price: "₹2,499", setup: "₹14,999 setup", body: "One location, booking page, reminders, deposits, dashboard.", accent: false },
-            { name: "Growth", price: "₹4,999", setup: "₹24,999 setup", body: "Everything in Starter plus the AI assistant, WhatsApp automation, risk scoring, and analytics.", accent: true },
-            { name: "Multi-site", price: "₹9,999", setup: "₹49,999 setup", body: "Up to five locations, consolidated reporting, priority support, and custom policies.", accent: false },
-          ].map((plan) => (
-            <Card key={plan.name} className={plan.accent ? "relative border-ink bg-card p-6 shadow-xl" : "p-6"}>
+          {PLANS.map((plan) => (
+            <Card key={plan.key} className={plan.accent ? "relative border-ink bg-card p-6 shadow-xl" : "p-6"}>
               {plan.accent && (
                 <span className="absolute -top-3 left-6 rounded-full bg-clay px-3 py-1 text-[10px] font-semibold uppercase tracking-wider text-white">
                   Most popular
                 </span>
               )}
               <p className="text-sm font-semibold">{plan.name}</p>
-              <p className="mt-3 display text-3xl">{plan.price}<span className="text-sm font-normal text-muted-foreground">/mo</span></p>
-              <p className="mt-1 text-[11px] text-muted-foreground">{plan.setup}</p>
+              <p className="mt-3 display text-3xl">
+                {formatInr(plan.monthly)}
+                <span className="text-sm font-normal text-muted-foreground">/mo</span>
+              </p>
+              <p className="mt-1 text-[11px] text-muted-foreground">{formatInr(plan.setup)} setup</p>
               <p className="mt-4 text-sm leading-relaxed text-foreground/70">{plan.body}</p>
               <Button asChild variant={plan.accent ? "default" : "outline"} className="mt-5 w-full">
-                <Link href="/b/demo-salon">See it in action</Link>
+                <Link href={`/start?plan=${plan.key}`}>
+                  Start setup <ArrowRight className="h-4 w-4" />
+                </Link>
               </Button>
+              <p className="mt-3 text-center text-[10px] text-muted-foreground">
+                <Link href="/b/demo-salon" className="hover:text-foreground">or see the demo first</Link>
+              </p>
             </Card>
           ))}
         </div>
-        <p className="mt-4 text-center text-[11px] text-muted-foreground">
-          Demo pricing for the portfolio build. Final quotes depend on locations, message volume, and integrations.
+        <p className="mx-auto mt-5 max-w-3xl text-center text-[11px] leading-relaxed text-muted-foreground">
+          {PRICING_NOTE}
         </p>
+      </section>
+
+      <section id="faq" className="border-t bg-card/30">
+        <div className="container py-16 lg:py-24">
+          <div className="mx-auto max-w-3xl">
+            <div className="max-w-2xl">
+              <p className="eyebrow">Questions, answered</p>
+              <h2 className="display mt-3 text-3xl sm:text-4xl">Before you book the call.</h2>
+            </div>
+            <div className="mt-8 divide-y rounded-2xl border bg-card">
+              {faqs.map((item) => (
+                <details key={item.q} className="group px-5 py-4">
+                  <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-sm font-semibold">
+                    {item.q}
+                    <span aria-hidden="true" className="text-lg font-normal text-muted-foreground transition-transform group-open:rotate-45">+</span>
+                  </summary>
+                  <p className="mt-2 max-w-2xl text-sm leading-relaxed text-foreground/70">{item.a}</p>
+                </details>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="container pb-16">
+        <div className="relative overflow-hidden rounded-[28px] bg-ink px-7 py-10 text-cream sm:px-10">
+          <div className="absolute -right-16 -top-16 h-56 w-56 rounded-full bg-clay/20 blur-3xl" />
+          <div className="relative flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
+            <div className="max-w-xl">
+              <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-cream/50">Not sure what you need?</p>
+              <h2 className="display mt-2 text-3xl sm:text-4xl">Ask a question on WhatsApp.</h2>
+              <p className="mt-3 text-sm leading-relaxed text-cream/65">
+                Tell us about your business and we&apos;ll suggest the right plan. No pressure, no signup.
+              </p>
+            </div>
+            <div className="flex flex-wrap gap-3">
+              <Button asChild>
+                <a href={whatsappLink(whatsapp, setupMessage)} target="_blank" rel="noreferrer">
+                  WhatsApp us <ArrowRight className="h-4 w-4" />
+                </a>
+              </Button>
+              <Button asChild variant="outline" className="border-cream/25 bg-transparent text-cream hover:bg-cream/10 hover:text-cream">
+                <a href={`mailto:${email}`}>{email}</a>
+              </Button>
+            </div>
+          </div>
+        </div>
       </section>
 
       <footer className="border-t bg-card/40">
@@ -349,14 +511,20 @@ export default function LandingPage() {
           <div className="flex flex-wrap gap-x-6 gap-y-2 text-xs font-medium text-foreground/70">
             <Link href="/b/demo-salon" className="hover:text-foreground">Salon demo</Link>
             <Link href="/b/demo-clinic" className="hover:text-foreground">Clinic demo</Link>
+            <Link href="/start" className="hover:text-foreground">Start setup</Link>
             <Link href="/login" className="hover:text-foreground">Owner login</Link>
-            <a href="#pricing" className="hover:text-foreground">Pricing</a>
           </div>
         </div>
         <div className="border-t">
-          <div className="container flex flex-col gap-2 py-4 text-[10px] text-muted-foreground sm:flex-row sm:items-center sm:justify-between">
-            <p>© 2026 Polarbeam Studio · SlotWise runs with mock integrations by default.</p>
-            <p>Made for Indian small businesses.</p>
+          <div className="container flex flex-col gap-3 py-4 text-[10px] text-muted-foreground sm:flex-row sm:items-center sm:justify-between">
+            <p>© 2026 Polarbeam Studio · SlotWise</p>
+            <div className="flex flex-wrap gap-x-4 gap-y-1">
+              <Link href="/privacy" className="hover:text-foreground">Privacy</Link>
+              <Link href="/terms" className="hover:text-foreground">Terms</Link>
+              <Link href="/refund-policy" className="hover:text-foreground">Refund policy</Link>
+              <a href={whatsappLink(whatsapp, setupMessage)} target="_blank" rel="noreferrer" className="hover:text-foreground">{whatsappLabel}</a>
+              <a href={`mailto:${email}`} className="hover:text-foreground">{email}</a>
+            </div>
           </div>
         </div>
       </footer>

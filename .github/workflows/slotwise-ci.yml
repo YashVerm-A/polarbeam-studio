@@ -1,0 +1,96 @@
+name: SlotWise CI
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "slotwise/**"
+      - ".github/workflows/slotwise-ci.yml"
+  pull_request:
+    paths:
+      - "slotwise/**"
+      - ".github/workflows/slotwise-ci.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: slotwise-ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: slotwise
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_USER: slotwise
+          POSTGRES_PASSWORD: slotwise
+          POSTGRES_DB: slotwise
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U slotwise -d slotwise"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    env:
+      DATABASE_URL: postgresql://slotwise:slotwise@localhost:5432/slotwise?schema=public
+      NEXTAUTH_URL: http://localhost:3100
+      NEXTAUTH_SECRET: ci-only-nextauth-secret-not-production
+      APP_URL: http://localhost:3100
+      CRON_SECRET: ci-only-cron-secret
+      PAYMENTS_MODE: mock
+      WHATSAPP_MODE: mock
+      AI_PROVIDER: mock
+      SEED_ON_START: "false"
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@v4
+
+      - name: Set up pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 10.11.0
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+          cache-dependency-path: slotwise/pnpm-lock.yaml
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Generate Prisma client
+        run: pnpm prisma generate
+
+      - name: Apply migrations
+        run: pnpm prisma migrate deploy
+
+      - name: Seed demo data
+        run: pnpm db:seed
+
+      - name: Typecheck
+        run: pnpm typecheck
+
+      - name: Unit tests
+        run: pnpm test
+
+      - name: Integration tests
+        run: pnpm test:integration
+
+      - name: Build
+        run: pnpm build
+
+      - name: Install Playwright Chromium
+        run: pnpm exec playwright install --with-deps chromium
+
+      - name: End-to-end tests
+        run: pnpm test:e2e

@@ -3,22 +3,35 @@ import "@fontsource-variable/fraunces";
 import "@fontsource-variable/manrope";
 import "./globals.css";
 import { Toaster } from "@/components/ui/sonner";
+import { appUrl, isClientMode, siteName } from "@/lib/site";
 
-export const metadata: Metadata = {
-  title: {
-    default: "SlotWise — bookings, reminders, and an AI front desk",
-    template: "%s · SlotWise",
-  },
-  description:
-    "SlotWise is an AI-powered booking and customer-support platform for salons, clinics, gyms, tutors, and studios in India. Live slots, UPI deposits, WhatsApp reminders, and no-show protection.",
-  metadataBase: new URL(process.env.APP_URL ?? "http://localhost:3100"),
-  openGraph: {
-    title: "SlotWise — bookings, reminders, and an AI front desk",
-    description:
-      "A multi-tenant booking platform for Indian appointment businesses. Public booking page, WhatsApp assistant, deposits, reminders, and analytics.",
-    type: "website",
-  },
-};
+export function generateMetadata(): Metadata {
+  const name = siteName();
+  const client = isClientMode();
+  const title = client
+    ? `${name} — Book an appointment`
+    : "SlotWise — bookings, reminders, and an AI front desk";
+  const description = client
+    ? `Book an appointment online at ${name}. Pick a service, choose a time, and get instant confirmation.`
+    : "SlotWise is an AI-powered booking and customer-support platform for salons, clinics, gyms, tutors, and studios in India. Live slots, UPI deposits, WhatsApp reminders, and no-show protection.";
+
+  return {
+    title: {
+      default: title,
+      template: `%s · ${name}`,
+    },
+    description,
+    applicationName: name,
+    metadataBase: new URL(appUrl()),
+    openGraph: {
+      title,
+      description,
+      siteName: name,
+      type: "website",
+      url: appUrl(),
+    },
+  };
+}
 
 export const viewport: Viewport = {
   themeColor: "#F7F2E9",

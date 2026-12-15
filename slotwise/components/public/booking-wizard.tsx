@@ -738,11 +738,11 @@ export function BookingWizard({
                   <div className="flex items-center gap-2">
                     <span className="grid h-8 w-8 place-items-center rounded-lg bg-ink text-cream"><Sparkles className="h-3.5 w-3.5" /></span>
                     <div>
-                      <p className="text-xs font-semibold">Mock UPI payment</p>
-                      <p className="text-[10px] text-muted-foreground">No money moves in demo mode</p>
+                      <p className="text-xs font-semibold">Test UPI payment</p>
+                      <p className="text-[10px] text-muted-foreground">No real money is charged</p>
                     </div>
                   </div>
-                  <span className="rounded-full border bg-card px-2 py-1 text-[10px] font-semibold text-muted-foreground">DEMO</span>
+                  <span className="rounded-full border bg-card px-2 py-1 text-[10px] font-semibold text-muted-foreground">TEST</span>
                 </div>
                 <p className="mt-3 rounded-lg bg-card px-3 py-2 text-center text-xs font-medium tabular">
                   {business.slug}@mockupi · {formatInr(booking.depositInr)}

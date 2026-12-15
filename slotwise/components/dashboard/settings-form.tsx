@@ -263,7 +263,7 @@ export function SettingsForm({ tenant }: { tenant: SettingsTenant }) {
               </div>
             </dl>
             <p className="mt-3 text-[10px] leading-relaxed text-muted-foreground">
-              The slug and timezone are fixed for the demo. In production, the slug is chosen at onboarding and the timezone defaults to Asia/Kolkata.
+              The booking link slug is fixed after setup. In production, the slug is chosen at onboarding and the timezone defaults to Asia/Kolkata.
             </p>
           </Card>
 

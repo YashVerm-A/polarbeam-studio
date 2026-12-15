@@ -1,14 +1,30 @@
 import { getServerSession } from "next-auth";
 import { ZodError } from "zod";
 import { authOptions } from "@/lib/auth";
+import { prisma } from "@/lib/db";
 
 export async function getSession() {
   return getServerSession(authOptions);
 }
 
+/**
+ * Returns the owner session only if the user still exists, belongs to the same
+ * tenant, and has not changed their password since the token was issued.
+ */
 export async function requireOwner() {
   const session = await getSession();
-  if (!session?.user?.tenantId) {
+  if (!session?.user?.id || !session.user.tenantId) {
+    return null;
+  }
+  const user = await prisma.user.findUnique({
+    where: { id: session.user.id },
+    select: { tenantId: true, sessionVersion: true },
+  });
+  if (
+    !user ||
+    user.tenantId !== session.user.tenantId ||
+    user.sessionVersion !== session.user.sessionVersion
+  ) {
     return null;
   }
   return session;

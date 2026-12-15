@@ -7,6 +7,7 @@ import { ChatWidget } from "@/components/public/chat-widget";
 import { Badge } from "@/components/ui/badge";
 import { Card } from "@/components/ui/card";
 import { getBusinessWithCatalog, listWorkingHours } from "@/lib/repositories";
+import { isClientMode } from "@/lib/site";
 import { hoursSummary } from "@/lib/public/hours";
 import { todayKey } from "@/lib/time";
 import { initials } from "@/lib/utils";
@@ -19,6 +20,7 @@ export async function generateMetadata({ params }: { params: { slug: string } })
   return {
     title: `${business.name} — Book an appointment`,
     description: business.tagline ?? business.description ?? `Book an appointment at ${business.name}.`,
+    robots: isClientMode() ? undefined : { index: false, follow: false },
   };
 }
 

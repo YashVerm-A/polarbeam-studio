@@ -1,4 +1,5 @@
 import type { NextRequest } from "next/server";
+import { withCronLock } from "@/lib/jobs/cron-lock";
 import { dispatchDueMessages, expirePendingBookings, queueWinbackMessages } from "@/lib/jobs/messages";
 
 export const dynamic = "force-dynamic";
@@ -14,17 +15,20 @@ async function run(request: NextRequest) {
   }
 
   const url = new URL(request.url);
-  const expired = await expirePendingBookings();
-  const dispatched = await dispatchDueMessages();
-  const winback = url.searchParams.get("winback") === "1" ? await queueWinbackMessages() : null;
+  const winback = url.searchParams.get("winback") === "1";
 
-  return Response.json({
-    ok: true,
-    at: new Date().toISOString(),
-    expired,
-    dispatched,
-    winback,
+  const lock = await withCronLock(async () => {
+    const expired = await expirePendingBookings();
+    const dispatched = await dispatchDueMessages();
+    const winbackResult = winback ? await queueWinbackMessages() : null;
+    return { expired, dispatched, winback: winbackResult };
   });
+
+  if (!lock.acquired) {
+    return Response.json({ ok: true, skipped: true, at: new Date().toISOString() });
+  }
+
+  return Response.json({ ok: true, at: new Date().toISOString(), ...lock.result });
 }
 
 export async function GET(request: NextRequest) {

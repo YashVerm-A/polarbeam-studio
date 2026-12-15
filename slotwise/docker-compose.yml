@@ -47,14 +47,22 @@ services:
       OPENAI_BASE_URL: "${OPENAI_BASE_URL:-https://api.openai.com/v1}"
       ANTHROPIC_API_KEY: "${ANTHROPIC_API_KEY:-}"
       ANTHROPIC_MODEL: "${ANTHROPIC_MODEL:-claude-sonnet-4-5}"
+      MIGRATE_ON_START: "${MIGRATE_ON_START:-true}"
       SEED_ON_START: "${SEED_ON_START:-true}"
+      SITE_MODE: "${SITE_MODE:-demo}"
+      SINGLE_TENANT_SLUG: "${SINGLE_TENANT_SLUG:-}"
+      SITE_NAME: "${SITE_NAME:-SlotWise}"
+      SALES_WHATSAPP: "${SALES_WHATSAPP:-918127679906}"
+      SALES_EMAIL: "${SALES_EMAIL:-hello@polarbeam.dev}"
+      LEAD_NOTIFY_EMAIL: "${LEAD_NOTIFY_EMAIL:-hello@polarbeam.dev}"
+      BREVO_API_KEY: "${BREVO_API_KEY:-}"
     healthcheck:
       test:
         [
           "CMD",
           "node",
           "-e",
-          "fetch('http://127.0.0.1:3000/b/demo-salon').then((r) => process.exit(r.ok ? 0 : 1)).catch(() => process.exit(1))",
+          "fetch('http://127.0.0.1:3000/api/health').then((r) => process.exit(r.ok ? 0 : 1)).catch(() => process.exit(1))",
         ]
       interval: 10s
       timeout: 5s

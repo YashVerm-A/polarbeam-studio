@@ -42,10 +42,16 @@ export function DashboardShell({
   children,
   tenant,
   user,
+  clientMode,
+  siteName,
+  modes,
 }: {
   children: React.ReactNode;
-  tenant: { name: string; slug: string; brandColor: string };
+  tenant: { name: string; slug: string; brandColor: string; timezone: string };
   user: { name: string; email: string };
+  clientMode: boolean;
+  siteName: string;
+  modes: { paymentsLive: boolean; whatsappLive: boolean; aiLive: boolean };
 }) {
   const pathname = usePathname();
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -82,7 +88,9 @@ export function DashboardShell({
           <Clock3 className="h-4 w-4" />
         </span>
         <span>
-          <span className="block font-display text-lg leading-tight text-cream">SlotWise</span>
+          <span className="block font-display text-lg leading-tight text-cream">
+            {clientMode ? siteName : "SlotWise"}
+          </span>
           <span className="block text-[9px] uppercase tracking-[0.16em] text-cream/40">Owner console</span>
         </span>
       </Link>
@@ -113,11 +121,28 @@ export function DashboardShell({
 
       <div className="rounded-xl border border-cream/10 bg-cream/[0.04] p-3">
         <p className="flex items-center gap-1.5 text-[9px] font-semibold uppercase tracking-[0.16em] text-cream/40">
-          <Sparkles className="h-2.5 w-2.5" /> Demo mode
+          <Sparkles className="h-2.5 w-2.5" /> {clientMode ? "Integrations" : "Demo mode"}
         </p>
-        <p className="mt-1.5 text-[10px] leading-relaxed text-cream/50">
-          Payments, WhatsApp, and AI are mocked unless env keys are configured.
-        </p>
+        {clientMode ? (
+          <dl className="mt-2 space-y-1 text-[10px] text-cream/50">
+            <div className="flex justify-between gap-2">
+              <dt>Payments</dt>
+              <dd className="font-semibold text-cream/75">{modes.paymentsLive ? "Live" : "Test mode"}</dd>
+            </div>
+            <div className="flex justify-between gap-2">
+              <dt>WhatsApp</dt>
+              <dd className="font-semibold text-cream/75">{modes.whatsappLive ? "Live" : "Test mode"}</dd>
+            </div>
+            <div className="flex justify-between gap-2">
+              <dt>AI assistant</dt>
+              <dd className="font-semibold text-cream/75">{modes.aiLive ? "Live" : "Test mode"}</dd>
+            </div>
+          </dl>
+        ) : (
+          <p className="mt-1.5 text-[10px] leading-relaxed text-cream/50">
+            Payments, WhatsApp, and AI are mocked unless env keys are configured.
+          </p>
+        )}
       </div>
 
       <div className="border-t border-cream/10 pt-3">
@@ -176,14 +201,18 @@ export function DashboardShell({
             >
               <ExternalLink className="h-3 w-3" /> Booking page
             </Link>
-            <span className="rounded-full bg-teal/10 px-2.5 py-1 text-[10px] font-semibold text-teal">Mock mode</span>
+            {(!modes.paymentsLive || !modes.whatsappLive || !modes.aiLive) && (
+              <span className="rounded-full bg-teal/10 px-2.5 py-1 text-[10px] font-semibold text-teal">Test mode</span>
+            )}
           </div>
         </header>
 
         <main className="flex-1 px-4 py-6 sm:px-6 lg:px-8 lg:py-8">{children}</main>
 
         <footer className="border-t px-4 py-4 text-[10px] text-muted-foreground sm:px-6 lg:px-8">
-          SlotWise demo · Asia/Kolkata · Data is seeded, payments and messages are mocked.
+          {clientMode
+            ? `${tenant.name} · ${tenant.timezone}`
+            : `SlotWise demo · ${tenant.timezone} · Data is seeded, payments and messages are mocked.`}
         </footer>
       </div>
 

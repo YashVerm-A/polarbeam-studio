@@ -1,3 +1,4 @@
+import { SecurityForm } from "@/components/dashboard/security-form";
 import { SettingsForm } from "@/components/dashboard/settings-form";
 import { requireOwner } from "@/lib/auth-guard";
 import { getTenantById } from "@/lib/repositories";
@@ -19,25 +20,28 @@ export default async function SettingsPage() {
     : [];
 
   return (
-    <SettingsForm
-      tenant={{
-        slug: tenant.slug,
-        name: tenant.name,
-        tagline: tenant.tagline,
-        description: tenant.description,
-        brandColor: tenant.brandColor,
-        phone: tenant.phone,
-        email: tenant.email,
-        address: tenant.address,
-        city: tenant.city,
-        slotIntervalMin: tenant.slotIntervalMin,
-        depositPercent: tenant.depositPercent,
-        cancellationWindowHours: tenant.cancellationWindowHours,
-        refundPolicy: tenant.refundPolicy,
-        whatsappDisplayPhone: tenant.whatsappDisplayPhone,
-        timezone: tenant.timezone,
-        faqs,
-      }}
-    />
+    <div className="space-y-5">
+      <SettingsForm
+        tenant={{
+          slug: tenant.slug,
+          name: tenant.name,
+          tagline: tenant.tagline,
+          description: tenant.description,
+          brandColor: tenant.brandColor,
+          phone: tenant.phone,
+          email: tenant.email,
+          address: tenant.address,
+          city: tenant.city,
+          slotIntervalMin: tenant.slotIntervalMin,
+          depositPercent: tenant.depositPercent,
+          cancellationWindowHours: tenant.cancellationWindowHours,
+          refundPolicy: tenant.refundPolicy,
+          whatsappDisplayPhone: tenant.whatsappDisplayPhone,
+          timezone: tenant.timezone,
+          faqs,
+        }}
+      />
+      <SecurityForm />
+    </div>
   );
 }

@@ -4,6 +4,8 @@
 
 SlotWise is a multi-tenant booking platform for salons, clinics, gyms, tutors and studios. Customers book from a branded page or a Hinglish-speaking AI assistant. Owners get a live calendar, customer history, no-show risk, WhatsApp reminders and revenue analytics — without stitching together five tools.
 
+It is sold **done-for-you**: `slotwise.polarbeam.dev` is the sales site and live demo, and each paying client gets a **dedicated deployment** (own Render web service, Postgres, cron, domain, and Razorpay/WhatsApp/AI credentials) provisioned from the setup fee. See [`docs/SELLABLE_V1.md`](docs/SELLABLE_V1.md).
+
 Everything runs in **mock mode with zero API keys**, so the full product can be demoed offline. Razorpay, WhatsApp Cloud API and real LLM providers are implemented and switch on with environment variables.
 
 ---
@@ -25,7 +27,7 @@ Everything runs in **mock mode with zero API keys**, so the full product can be 
 
 ---
 
-## Demo
+## Demo (local)
 
 Start the stack, then open:
 
@@ -66,16 +68,36 @@ The database is exposed on `localhost:5434` by default (`DB_PORT` changes it). O
 
 > `docker compose up` is intended for demos and small deployments. The image includes the Prisma CLI and `tsx` so it can migrate and seed itself. For a hardened production deployment, run migrations as a separate job and build a slimmer runtime image.
 
-### Hosted demo on Render
+### Hosted demo + sales site (free launch)
 
-The repository root has a [`render.yaml`](../render.yaml) blueprint. It creates a Docker web service from this folder plus a Postgres database, runs the entrypoint migration/seed and checks `/b/demo-salon`.
+The repository root has a [`render.yaml`](../render.yaml) blueprint for a **free** Render web service. The database is a free **Neon Postgres** project because Render's free Postgres expires after 30 days. Keepalive, cron, and the nightly encrypted backup run from GitHub Actions.
 
-1. Sign in at <https://render.com> with GitHub.
-2. Open <https://render.com/deploy?repo=https://github.com/YashVerm-A/polarbeam-studio>.
-3. Approve the blueprint and wait for the health check.
-4. Open the generated `https://polarbeam-slotwise.onrender.com` URL.
+| Resource | Setting |
+| --- | --- |
+| Domain | `https://slotwise.polarbeam.dev` (Cloudflare DNS-only CNAME to Render) |
+| Web | Render free Docker service (`slotwise/`), health `/api/health`, Singapore |
+| Database | Neon free Postgres, direct connection string in `DATABASE_URL` |
+| Keepalive | `.github/workflows/slotwise-keepalive.yml`: `/api/ping` every 10 min (DB-free), `/api/cron/messages` every 30 min |
+| Backup | `.github/workflows/slotwise-backup.yml`: nightly encrypted `pg_dump` artifact, 7-day retention |
 
-The entrypoint reads Render's `RENDER_EXTERNAL_URL` and sets `NEXTAUTH_URL` and `APP_URL` from it when they are not provided. Free web services sleep after 15 minutes and free Postgres databases expire after 30 days. For a permanent demo, create a free Neon/Supabase Postgres and set `DATABASE_URL` on the Render service; no code change is needed.
+GitHub Actions [`slotwise-ci.yml`](../.github/workflows/slotwise-ci.yml) runs typecheck, unit, integration, build, and Playwright against a Postgres service on every push/PR touching `slotwise/`.
+
+Setup steps, secrets, Neon limits, and the restore drill are in [`docs/OPERATIONS.md`](docs/OPERATIONS.md). In short:
+
+1. Create a Neon free project (Singapore) and copy the direct connection string.
+2. Render → **New → Blueprint** → choose the repository; fill `DATABASE_URL` and optional `BREVO_API_KEY`. Render generates `NEXTAUTH_SECRET` and `CRON_SECRET`.
+3. Add the domain in Render and create the Cloudflare CNAME (DNS-only).
+4. Add GitHub secrets `SLOTWISE_CRON_SECRET`, `SLOTWISE_DATABASE_URL`, `SLOTWISE_BACKUP_PASSPHRASE`.
+5. Run `pnpm verify:deployment -- --url https://slotwise.polarbeam.dev --mode demo` from `slotwise/`.
+
+Free-tier caveats: Render sleeps after 15 minutes idle (the keepalive prevents this unless Actions is delayed); Neon has 1 GB storage and 100 CU-hours/month with 6-hour restore history; monthly logical dumps cover lead recovery. Paying clients are never deployed on free tiers — see [`docs/CLIENT_ONBOARDING.md`](docs/CLIENT_ONBOARDING.md).
+
+### Deployment mode
+
+- `SITE_MODE=demo` (default) — SlotWise sales page at `/`, pricing CTAs to `/start`, setup-request form, live demo tenants, owner login with demo credentials.
+- `SITE_MODE=client` — single-tenant deployment. `/` redirects to `/b/<SINGLE_TENANT_SLUG>`, `/start` returns 404, login has no demo hints or prefilled credentials, and demo seeding is disabled.
+
+`POST /api/leads` validates setup requests, stores them in Postgres first, then emails the owner through Brevo if configured. List recent leads with `pnpm leads:list`.
 
 ---
 
@@ -93,12 +115,14 @@ Open <http://localhost:3100>. Useful commands:
 
 ```bash
 pnpm typecheck
-pnpm test                        # 27 unit tests
-pnpm test:integration            # 19 database/integration tests
-pnpm test:e2e                    # 2 Playwright journeys
+pnpm test                        # 42 unit tests
+pnpm test:integration            # 39 database/integration tests
+pnpm test:e2e                    # 5 Playwright journeys
 pnpm db:seed                     # rebuild only the two demo tenants
 pnpm tenant:create -- --name "New Client" --slug new-client \
   --email owner@newclient.in --phone +919812345678
+pnpm leads:list                   # setup requests (newest first)
+pnpm verify:deployment -- --url https://slotwise.polarbeam.dev --mode demo
 ```
 
 `pnpm test:e2e` starts its own dev server on port `3100` unless one is already running. Both integration and E2E tests need the database from `docker compose up db -d`.
@@ -321,6 +345,11 @@ Refunds follow the **tenant's** policy (`cancellationWindowHours` + `refundPolic
 
 - Every owner-facing query takes `tenantId`; there is no unscoped `findMany` in the repository layer.
 - Dashboard routes call `requireOwner()` and use only `session.user.tenantId`.
+- Password changes are bcrypt-hashed and increment `User.sessionVersion`; `requireOwner()` rejects tokens with a stale version, signing out every other session immediately.
+- Login attempts are rate-limited in middleware; `POST /api/leads` is rate-limited and honeypot-protected.
+- Security headers (HSTS, nosniff, frame deny, referrer policy, permissions policy) are set in `next.config.mjs`; `x-powered-by` is disabled.
+- `/api/health` checks the database; `/api/ping` is a DB-free liveness endpoint for the Render keepalive.
+- `/api/cron/messages` requires `CRON_SECRET` and takes a Postgres advisory lock so overlapping runs skip instead of double-sending.
 - Public availability/booking endpoints accept a business slug plus IDs, and the service layer re-checks that the service and staff belong to that tenant.
 - Public endpoints use an in-process sliding-window rate limiter.
 - Webhooks verify signatures and deduplicate provider event ids.
@@ -379,7 +408,16 @@ The data is computed from real bookings and payments — not hard-coded demo num
 | `OPENAI_BASE_URL` | `https://api.openai.com/v1` | Compatible endpoint (e.g. local vLLM) |
 | `ANTHROPIC_API_KEY` | — | Anthropic key |
 | `ANTHROPIC_MODEL` | `claude-sonnet-4-5` | Anthropic model |
-| `SEED_ON_START` | `true` | Docker only: seed an empty database |
+| `SEED_ON_START` | `true` (demo) | Seed an empty database with demo tenants; defaults to `false` when `SITE_MODE=client` |
+| `MIGRATE_ON_START` | `true` | Docker entrypoint runs `prisma migrate deploy`; set `false` when the platform runs migrations |
+| `SITE_MODE` | `demo` | `demo` (sales site + demos) or `client` (single tenant) |
+| `SINGLE_TENANT_SLUG` | — | Required when `SITE_MODE=client`; `/` redirects to `/b/<slug>` |
+| `SITE_NAME` | `SlotWise` | Brand name in metadata and client-mode UI |
+| `SALES_WHATSAPP` | `918127679906` | Public sales WhatsApp number (digits only) |
+| `SALES_EMAIL` | `hello@polarbeam.dev` | Public sales email and login help address |
+| `LEAD_NOTIFY_EMAIL` | — | Where setup requests are emailed (e.g. `hello@polarbeam.dev`) |
+| `LEAD_FROM_EMAIL` | `hello@polarbeam.dev` | Verified Brevo sender for lead notifications |
+| `BREVO_API_KEY` | — | Optional Brevo transactional key; leads are stored even without it |
 
 Secrets are never required for the demo. `.env` and `.env.local` are git-ignored.
 
@@ -418,10 +456,14 @@ Set `AI_PROVIDER=openai` (or `anthropic`) and the matching key. The provider rec
 
 ---
 
-## Onboard a client in 10 minutes
+## Onboard a client
+
+Each paying client gets a **dedicated paid Render deployment** (web service, Postgres, cron, domain) with `SITE_MODE=client`. Follow the full checklist in [`docs/CLIENT_ONBOARDING.md`](docs/CLIENT_ONBOARDING.md); use [`docs/QUOTE_TEMPLATE.md`](docs/QUOTE_TEMPLATE.md) and [`docs/DPA_TEMPLATE.md`](docs/DPA_TEMPLATE.md) for paperwork.
+
+Once the client database exists, create its tenant and owner login:
 
 ```bash
-pnpm tenant:create -- \
+DATABASE_URL="<client-database-url>" pnpm tenant:create -- \
   --name "Indiranagar Skin Clinic" \
   --slug indiranagar-skin \
   --email owner@indiranagarskin.in \
@@ -435,10 +477,11 @@ The command prints the booking URL, owner email and a generated password. Then, 
 2. **Services** — add treatments with duration, buffers and price (2 min).
 3. **Team & hours** — add staff, assign services and weekly hours (2 min).
 4. **Time off** — add upcoming holidays.
-5. Open `/b/<slug>` on a phone, make a test booking, pay the mock deposit, and confirm it appears on Today with a risk badge.
-6. Share the booking link and add the WhatsApp number when the client is ready.
+5. **Settings → Security** — change the temporary password; all other sessions are signed out.
+6. Open `/b/<slug>` on a phone, make a test booking, pay the deposit (mock or Razorpay test), and confirm it appears on Today with a risk badge.
+7. Run `pnpm verify:deployment -- --url https://<domain> --mode client --slug <slug>` and share the booking link.
 
-No code changes, no new deployment and no per-client database.
+No code changes are needed per client, but every paying client gets isolated infrastructure and credentials. Never run `pnpm db:seed` on a client database (the seed refuses when `SITE_MODE=client`).
 
 ---
 
@@ -457,13 +500,22 @@ The brief asked for sensible defaults rather than questions. These are deliberat
 - **Rate limiting:** in-process sliding window, suitable for a single instance. Replace with Redis/Upstash for horizontal scaling.
 - **Tenant isolation:** enforced in the repository/service layer and tested; Postgres RLS is a production hardening step, not a v1 dependency.
 - **Styling:** Tailwind + shadcn-style primitives, local Fraunces/Manrope fonts so builds work offline.
-- **Seed data:** deterministic and idempotent; re-running `pnpm db:seed` deletes and rebuilds only `demo-salon` and `demo-clinic`. Never run it against production data.
+- **Seed data:** deterministic and idempotent; re-running `pnpm db:seed` deletes and rebuilds only `demo-salon` and `demo-clinic`. It refuses to run when `SITE_MODE=client`. Never run it against production data.
+- **Sales and clients:** done-for-you, dedicated deployment per paying client, one tenant per client deployment in v1. No self-serve signup or subscription billing.
 
 ---
 
 ## Production notes
 
-Before charging real customers at scale:
+See [`docs/OPERATIONS.md`](docs/OPERATIONS.md) for backups/restore, monitoring, key rotation, incident response, upgrades, and offboarding. Known v1 gaps:
+
+- No strict CSP yet (Next.js inline bootstrap scripts and Razorpay Checkout need nonce work).
+- In-process rate limiting is per instance; fine for a single Render instance.
+- No admin UI for leads (CLI + email).
+- No automated off-site backup chain beyond the demo nightly encrypted dump and client Render PITR.
+- No RLS, audit logs, or team roles beyond owner/staff.
+
+Planned after paying-client feedback:
 
 - Replace the in-process rate limiter with Redis or an edge limiter.
 - Add PostgreSQL RLS policies or a dedicated schema-per-tenant strategy for defence in depth.

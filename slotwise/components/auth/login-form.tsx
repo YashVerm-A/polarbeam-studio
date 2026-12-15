@@ -13,10 +13,20 @@ const demoAccounts = [
   { label: "Clinic demo", email: "owner@demo-clinic.test", password: "demo1234" },
 ];
 
-export function LoginForm({ callbackUrl }: { callbackUrl: string }) {
+export function LoginForm({
+  callbackUrl,
+  demoMode,
+  supportEmail,
+  passwordChanged,
+}: {
+  callbackUrl: string;
+  demoMode: boolean;
+  supportEmail: string;
+  passwordChanged: boolean;
+}) {
   const router = useRouter();
-  const [email, setEmail] = useState("owner@demo-salon.test");
-  const [password, setPassword] = useState("demo1234");
+  const [email, setEmail] = useState(demoMode ? "owner@demo-salon.test" : "");
+  const [password, setPassword] = useState(demoMode ? "demo1234" : "");
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
 
@@ -32,7 +42,11 @@ export function LoginForm({ callbackUrl }: { callbackUrl: string }) {
         callbackUrl,
       });
       if (!result || result.error) {
-        setError("That email and password did not match. Try a demo account below.");
+        setError(
+          demoMode
+            ? "That email and password did not match. Try a demo account below."
+            : "That email and password did not match.",
+        );
         setLoading(false);
         return;
       }
@@ -53,23 +67,34 @@ export function LoginForm({ callbackUrl }: { callbackUrl: string }) {
         </p>
       </div>
 
-      <div className="mb-5 grid grid-cols-2 gap-2">
-        {demoAccounts.map((account) => (
-          <Button
-            key={account.email}
-            type="button"
-            variant="outline"
-            size="sm"
-            onClick={() => {
-              setEmail(account.email);
-              setPassword(account.password);
-              setError(null);
-            }}
-          >
-            {account.label}
-          </Button>
-        ))}
-      </div>
+      {passwordChanged && (
+        <p
+          role="status"
+          className="mb-5 rounded-xl border border-teal/25 bg-teal/[0.06] px-3 py-2 text-xs font-medium text-teal"
+        >
+          Password changed. Sign in again with your new password.
+        </p>
+      )}
+
+      {demoMode && (
+        <div className="mb-5 grid grid-cols-2 gap-2">
+          {demoAccounts.map((account) => (
+            <Button
+              key={account.email}
+              type="button"
+              variant="outline"
+              size="sm"
+              onClick={() => {
+                setEmail(account.email);
+                setPassword(account.password);
+                setError(null);
+              }}
+            >
+              {account.label}
+            </Button>
+          ))}
+        </div>
+      )}
 
       <form onSubmit={submit} className="space-y-4">
         <div className="space-y-1.5">
@@ -91,7 +116,7 @@ export function LoginForm({ callbackUrl }: { callbackUrl: string }) {
         <div className="space-y-1.5">
           <div className="flex items-center justify-between">
             <Label htmlFor="password">Password</Label>
-            <span className="text-[11px] text-muted-foreground">Demo: demo1234</span>
+            {demoMode && <span className="text-[11px] text-muted-foreground">Demo: demo1234</span>}
           </div>
           <div className="relative">
             <LockKeyhole className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
@@ -120,7 +145,16 @@ export function LoginForm({ callbackUrl }: { callbackUrl: string }) {
       </form>
 
       <p className="mt-6 text-center text-[11px] leading-relaxed text-muted-foreground">
-        Credentials are seeded for the demo. There is no self-serve signup in this build.
+        {demoMode ? (
+          "Credentials are seeded for the demo. There is no self-serve signup in this build."
+        ) : (
+          <>
+            Access is created during onboarding. Forgot your password?{" "}
+            <a href={`mailto:${supportEmail}`} className="font-medium text-foreground hover:underline">
+              {supportEmail}
+            </a>
+          </>
+        )}
       </p>
     </div>
   );

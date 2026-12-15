@@ -70,44 +70,45 @@ if (!parsed.success) {
 const input = parsed.data;
 const password = input.password ?? randomBytes(9).toString("base64url");
 
-try {
-  const existing = await prisma.tenant.findUnique({ where: { slug: input.slug } });
-  if (existing) {
-    console.error(`Slug "${input.slug}" is already taken.`);
-    process.exit(1);
-  }
+async function main() {
+  try {
+    const existing = await prisma.tenant.findUnique({ where: { slug: input.slug } });
+    if (existing) {
+      console.error(`Slug "${input.slug}" is already taken.`);
+      process.exit(1);
+    }
 
-  const tenant = await prisma.$transaction(async (tx) => {
-    const created = await tx.tenant.create({
-      data: {
-        slug: input.slug,
-        name: input.name,
-        tagline: "Book your appointment online.",
-        description: `${input.name} accepts appointments online with instant confirmation and WhatsApp reminders.`,
-        phone: input.phone,
-        email: input.email,
-        city: input.city ?? null,
-        timezone: input.timezone,
-        depositPercent: 0,
-        cancellationWindowHours: 24,
-      },
+    const tenant = await prisma.$transaction(async (tx) => {
+      const created = await tx.tenant.create({
+        data: {
+          slug: input.slug,
+          name: input.name,
+          tagline: "Book your appointment online.",
+          description: `${input.name} accepts appointments online with instant confirmation and WhatsApp reminders.`,
+          phone: input.phone,
+          email: input.email,
+          city: input.city ?? null,
+          timezone: input.timezone,
+          depositPercent: 0,
+          cancellationWindowHours: 24,
+        },
+      });
+
+      await tx.user.create({
+        data: {
+          tenantId: created.id,
+          email: input.email,
+          name: `${input.name} owner`,
+          passwordHash: await hash(password, 12),
+          role: "OWNER",
+        },
+      });
+
+      return created;
     });
 
-    await tx.user.create({
-      data: {
-        tenantId: created.id,
-        email: input.email,
-        name: `${input.name} owner`,
-        passwordHash: await hash(password, 12),
-        role: "OWNER",
-      },
-    });
-
-    return created;
-  });
-
-  const appUrl = process.env.APP_URL ?? "http://localhost:3100";
-  console.log(`
+    const appUrl = (process.env.APP_URL ?? "http://localhost:3100").replace(/\/+$/, "");
+    console.log(`
 Created ${tenant.name}
 
   Booking page   ${appUrl}/b/${tenant.slug}
@@ -121,6 +122,12 @@ Next:
   3. Add staff and weekly hours under Team & hours.
   4. Share the booking page.
 `);
-} finally {
-  await prisma.$disconnect();
+  } finally {
+    await prisma.$disconnect();
+  }
 }
+
+main().catch((error) => {
+  console.error("Could not create tenant:", error instanceof Error ? error.message : error);
+  process.exitCode = 1;
+});

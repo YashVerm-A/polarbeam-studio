@@ -20,6 +20,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { ensurePaymentOrder } from "@/lib/payments/service";
+import { paymentsMode } from "@/lib/payments/razorpay";
 import { getBookingByToken } from "@/lib/repositories";
 import { formatInr, initials } from "@/lib/utils";
 
@@ -241,9 +242,11 @@ export default async function ConfirmBookingPage({
           ))}
         </div>
 
-        <p className="mt-6 text-center text-[10px] text-muted-foreground">
-          Demo booking · No real payment was taken. SlotWise mock mode.
-        </p>
+        {paymentsMode() !== "live" && (
+          <p className="mt-6 text-center text-[10px] text-muted-foreground">
+            Test booking · No real payment was taken.
+          </p>
+        )}
       </div>
 
       <ChatWidget slug={business.slug} businessName={business.name} brandColor={business.brandColor} />

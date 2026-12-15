@@ -1364,6 +1364,11 @@ async function seedTenant(def: TenantDef, passwordHash: string, today: string, n
 }
 
 async function main() {
+  if (process.env.SITE_MODE?.trim().toLowerCase() === "client" && process.env.ALLOW_DEMO_SEED !== "true") {
+    console.error("Refusing to seed demo tenants when SITE_MODE=client. Create the client tenant with `pnpm tenant:create`.");
+    process.exitCode = 1;
+    return;
+  }
   const started = Date.now();
   console.log("Seeding SlotWise demo data...");
   const now = new Date();

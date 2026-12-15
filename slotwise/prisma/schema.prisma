@@ -130,10 +130,11 @@ model User {
   tenantId     String
   email        String   @unique
   name         String
-  passwordHash String
-  role         UserRole @default(OWNER)
-  createdAt    DateTime @default(now())
-  tenant       Tenant   @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  passwordHash   String
+  role           UserRole @default(OWNER)
+  sessionVersion Int      @default(0)
+  createdAt      DateTime @default(now())
+  tenant         Tenant   @relation(fields: [tenantId], references: [id], onDelete: Cascade)
 
   @@index([tenantId])
 }
@@ -361,4 +362,26 @@ model WebhookEvent {
   tenant    Tenant?  @relation(fields: [tenantId], references: [id], onDelete: SetNull)
 
   @@unique([provider, eventId])
+}
+
+/// Setup requests from the public sales site. Platform-level, not tenant-scoped.
+model Lead {
+  id           String    @id @default(cuid())
+  name         String
+  businessName String
+  email        String?
+  phone        String
+  city         String?
+  businessType String?
+  locations    Int       @default(1)
+  plan         String?
+  message      String?
+  source       String    @default("website")
+  status       String    @default("NEW")
+  consentAt    DateTime
+  notifiedAt   DateTime?
+  createdAt    DateTime  @default(now())
+
+  @@index([createdAt])
+  @@index([status])
 }

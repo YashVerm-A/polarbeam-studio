@@ -1,0 +1,53 @@
+name: SlotWise keepalive & cron
+
+on:
+  schedule:
+    # Ping every 10 minutes (offset from the top of the hour to avoid overlap).
+    - cron: "5-59/10 * * * *"
+    # Ping plus due-message cron every 30 minutes.
+    - cron: "*/30 * * * *"
+  workflow_dispatch:
+    inputs:
+      run_cron:
+        description: "Also run /api/cron/messages"
+        type: boolean
+        default: true
+
+permissions: {}
+
+concurrency:
+  group: slotwise-keepalive
+  cancel-in-progress: false
+
+jobs:
+  keepalive:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Ping Render web service without touching the database
+        env:
+          URL: ${{ vars.SLOTWISE_URL || 'https://slotwise.polarbeam.dev' }}
+        run: |
+          set -euo pipefail
+          echo "Pinging $URL/api/ping"
+          curl --fail-with-body --silent --show-error \
+            --max-time 90 --retry 2 --retry-delay 10 --retry-all-errors \
+            "$URL/api/ping"
+          echo
+
+      - name: Run due-message cron every 30 minutes
+        if: github.event_name == 'workflow_dispatch' && inputs.run_cron || github.event.schedule == '*/30 * * * *'
+        env:
+          URL: ${{ vars.SLOTWISE_URL || 'https://slotwise.polarbeam.dev' }}
+          CRON_SECRET: ${{ secrets.SLOTWISE_CRON_SECRET }}
+        run: |
+          set -euo pipefail
+          if [ -z "${CRON_SECRET:-}" ]; then
+            echo "::error::Repository secret SLOTWISE_CRON_SECRET is not set."
+            exit 1
+          fi
+          curl --fail-with-body --silent --show-error \
+            --max-time 120 --retry 2 --retry-delay 10 --retry-all-errors \
+            -X POST "$URL/api/cron/messages" \
+            -H "Authorization: Bearer $CRON_SECRET"
+          echo
