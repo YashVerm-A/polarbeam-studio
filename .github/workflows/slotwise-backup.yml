@@ -33,7 +33,7 @@ jobs:
           fi
           stamp="$(date -u +%Y-%m-%d)"
           file="slotwise-demo-${stamp}.dump.enc"
-          docker run --rm postgres:16-alpine pg_dump --no-owner --no-privileges --format=custom "$DATABASE_URL" \
+          docker run --rm postgres:18-alpine pg_dump --no-owner --no-privileges --format=custom "$DATABASE_URL" \
             | openssl enc -aes-256-cbc -pbkdf2 -salt -pass env:BACKUP_PASSPHRASE -out "$file"
           test -s "$file"
           echo "Created $file ($(wc -c < "$file") bytes)"

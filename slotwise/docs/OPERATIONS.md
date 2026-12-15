@@ -94,7 +94,8 @@ pg_dump --no-owner --no-privileges "$DATABASE_URL" > slotwise-$(date +%F).sql
 If `pg_dump` is not installed locally, use Docker matching the server major version:
 
 ```bash
-docker run --rm postgres:16-alpine pg_dump --format=custom --no-owner --no-privileges "$DATABASE_URL" > slotwise-$(date +%F).dump
+# Neon currently runs Postgres 18; match pg_dump to the server major version.
+docker run --rm postgres:18-alpine pg_dump --format=custom --no-owner --no-privileges "$DATABASE_URL" > slotwise-$(date +%F).dump
 ```
 
 Store backups encrypted outside the public repo (password manager attachment or private storage). The GitHub backup artifact is encrypted with `SLOTWISE_BACKUP_PASSPHRASE`; without the passphrase it cannot be read.
@@ -109,14 +110,14 @@ Store backups encrypted outside the public repo (password manager attachment or 
    ```
 3. Create a scratch Postgres database (local Docker is fine):
    ```bash
-   docker run --rm -d --name slotwise-restore -e POSTGRES_PASSWORD=restore -e POSTGRES_DB=restore -p 5435:5432 postgres:16-alpine
+   docker run --rm -d --name slotwise-restore -e POSTGRES_PASSWORD=restore -e POSTGRES_DB=restore -p 5435:5432 postgres:18-alpine
    ```
 4. Restore (connect as the database owner and ensure the `btree_gist` extension can be created):
    ```bash
    pg_restore --no-owner --no-privileges --clean --if-exists \
      -d "postgresql://postgres:restore@localhost:5435/restore" restore.dump
    ```
-   If `pg_restore` is not installed locally, run it via `docker run --rm -i --network host postgres:16-alpine pg_restore ...`.
+   If `pg_restore` is not installed locally, run it via `docker run --rm -i --network host postgres:18-alpine pg_restore ...`.
 5. Verify counts:
    ```bash
    psql "postgresql://postgres:restore@localhost:5435/restore" -c \
