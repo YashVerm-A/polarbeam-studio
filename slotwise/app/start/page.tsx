@@ -1,10 +1,10 @@
 import Link from "next/link";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { ArrowLeft, CheckCircle2, Clock3, Phone } from "lucide-react";
+import { ArrowLeft, CheckCircle2, Clock3 } from "lucide-react";
 import { LeadForm } from "@/components/public/lead-form";
 import { BUSINESS_TYPES, PLANS, planByKey } from "@/lib/pricing";
-import { isClientMode, phoneDisplay, phoneLink, salesEmail, salesPhone } from "@/lib/site";
+import { isClientMode, salesEmail } from "@/lib/site";
 
 export const dynamic = "force-dynamic";
 
@@ -22,10 +22,7 @@ export default function StartPage({
   if (isClientMode()) notFound();
 
   const requested = planByKey(searchParams.plan);
-  const phone = salesPhone();
-  const phoneLabel = phoneDisplay(phone);
   const email = salesEmail();
-  const callLink = phoneLink(phone);
 
   return (
     <main className="min-h-screen bg-cream">
@@ -61,7 +58,7 @@ export default function StartPage({
             {[
               {
                 title: "We reply within one business day",
-                body: "By phone or email, to schedule a 15-minute scoping call.",
+                body: "By email, to schedule a 15-minute scoping call.",
               },
               {
                 title: "You get a fixed quote",
@@ -85,16 +82,11 @@ export default function StartPage({
           </ol>
 
           <div className="mt-8 rounded-2xl border bg-card p-5">
-            <p className="flex items-center gap-2 text-sm font-semibold">
-              <Phone className="h-4 w-4 text-teal" /> Prefer to talk first?
-            </p>
+            <p className="text-sm font-semibold">Have a question first?</p>
             <p className="mt-1.5 text-xs leading-relaxed text-muted-foreground">
-              Call or email with a question — no pressure, no signup.
+              Email with a question — no pressure, no signup.
             </p>
             <div className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-xs font-medium">
-              <a href={callLink} className="text-foreground underline underline-offset-2">
-                {phoneLabel}
-              </a>
               <a href={`mailto:${email}`} className="text-foreground underline underline-offset-2">
                 {email}
               </a>
@@ -124,8 +116,6 @@ export default function StartPage({
             }))}
             businessTypes={BUSINESS_TYPES.map((type) => ({ value: type.value, label: type.label }))}
             defaultPlan={requested?.key}
-            phoneLink={callLink}
-            phone={phoneLabel}
             email={email}
           />
           <p className="mt-4 text-center text-[10px] leading-relaxed text-muted-foreground">

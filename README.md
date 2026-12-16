@@ -29,16 +29,15 @@ The demos live at `projects/<slug>/`; the six static case studies live at
 
 - **Stack:** Node 22, npm, Vite (dev server only), plain HTML/CSS/JS for the
   static site, Next.js + Prisma + PostgreSQL for SlotWise.
-- **Identity:** `Polarbeam Studio`, `https://polarbeam.dev`,
-  `hello@polarbeam.dev`, phone `+91 81276 79906`. All of these live in one
-  place: `site.config.mjs`.
+- **Identity:** `Polarbeam Studio`, `https://polarbeam.dev`, and
+  `hello@polarbeam.dev`. All of these live in one place: `site.config.mjs`.
 - **Deployment:** Cloudflare Pages Direct Upload through GitHub Actions and
   Wrangler. CI runs first; a successful `main` build deploys `dist/` plus the
   `functions/` directory. No analytics or ad trackers.
 - **Contact:** the enquiry form posts to `/api/contact`, a Cloudflare Pages
-  Function that sends the enquiry through Brevo. Email and phone remain
-  available as fallbacks. The only required secret is `BREVO_API_KEY`; an
-  optional `CONTACT_TO_EMAIL` overrides the default recipient.
+  Function that sends the enquiry through Brevo. Email remains available as a
+  fallback. The only required secret is `BREVO_API_KEY`; an optional
+  `CONTACT_TO_EMAIL` overrides the default recipient.
   `BREVO_FORM_API_KEY` is preferred when a transactional-only key exists.
 - **License:** Copyright © 2026 Yash Verma. All rights reserved. No open-source
   licence is granted; do not reuse the code or brand assets without permission.
@@ -96,9 +95,9 @@ polarbeam-studio/
 ├── styles.css              # Shared styles
 ├── services.css            # Services page styles
 ├── app.js                  # Navigation + year
-├── contact.js              # Enquiry form submit + email/phone fallback
+├── contact.js              # Enquiry form submit + email fallback
 ├── functions/api/contact.js # Pages Function: validates and sends via Brevo
-├── site.config.mjs         # ONE source of truth: name, domain, email, phone
+├── site.config.mjs         # ONE source of truth: name, domain, email
 ├── vite.config.mjs         # Vite dev server
 ├── .github/workflows/      # CI, secret scan, Lighthouse, deploy
 ├── scripts/                # Build, token replacement, checks
@@ -118,7 +117,7 @@ polarbeam-studio/
 
 ## Editing content
 
-- **Studio name, domain, email, phone, founder, repo URL:** edit
+- **Studio name, domain, email, founder, repo URL:** edit
   `site.config.mjs`, then `npm run build`.
 - **Page copy:** edit the HTML files directly. The build replaces `{{TOKEN}}`
   placeholders from `site.config.mjs`.
@@ -157,9 +156,9 @@ DMARC tightening, Brevo key rotation, and the optional Search Console setup.
 ## Changing the studio identity
 
 All public identity values are in `site.config.mjs`. Change them there, run
-`npm run build`, and the new name, domain, email, and phone number appear
-everywhere — page titles, canonical URLs, Open Graph tags, JSON-LD, the enquiry
-form, footers, and case-study links. Nothing else needs editing.
+`npm run build`, and the new name, domain, and email appear everywhere — page
+titles, canonical URLs, Open Graph tags, JSON-LD, the enquiry form, footers,
+and case-study links. Nothing else needs editing.
 
 ## Troubleshooting
 

@@ -394,7 +394,6 @@ The data is computed from real bookings and payments — not hard-coded demo num
 | `SITE_MODE` | `demo` | `demo` (sales site + demos) or `client` (single tenant) |
 | `SINGLE_TENANT_SLUG` | — | Required when `SITE_MODE=client`; `/` redirects to `/b/<slug>` |
 | `SITE_NAME` | `SlotWise` | Brand name in metadata and client-mode UI |
-| `SALES_PHONE` | `918127679906` | Public sales phone number (digits only) |
 | `SALES_EMAIL` | `hello@polarbeam.dev` | Public sales email and login help address |
 | `LEAD_NOTIFY_EMAIL` | — | Where setup requests are emailed (e.g. `hello@polarbeam.dev`) |
 | `LEAD_FROM_EMAIL` | `hello@polarbeam.dev` | Verified Brevo sender for lead notifications |

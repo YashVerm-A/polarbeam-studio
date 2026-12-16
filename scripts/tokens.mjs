@@ -8,8 +8,6 @@ export const tokenMap = Object.freeze({
   "{{DOMAIN}}": config.domain,
   "{{SITE_URL}}": config.siteUrl,
   "{{EMAIL}}": config.email,
-  "{{PHONE_DISPLAY}}": config.phoneDisplay,
-  "{{PHONE_DIGITS}}": config.phoneDigits,
   "{{FOUNDER}}": config.founder,
   "{{LOCATION}}": config.location,
   "{{REPO_URL}}": config.repoUrl,

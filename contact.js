@@ -6,6 +6,7 @@
   const resultKicker = form.querySelector("[data-result-kicker]");
   const resultText = form.querySelector("[data-result-text]");
   const mailLink = form.querySelector("[data-mail]");
+  const resultActions = form.querySelector(".result-actions");
   const status = form.querySelector("[data-enquiry-status]");
   const submitButton = form.querySelector('button[type="submit"]');
 
@@ -86,13 +87,15 @@
       resultText.textContent =
         "Thanks — your enquiry is in. I’ll reply by email within one business day.";
       mailLink.hidden = true;
+      if (resultActions) resultActions.hidden = true;
       revealResult();
     } catch {
       resultKicker.textContent = "Could not send";
       resultText.textContent =
-        "The form could not reach the server. Email {{EMAIL}} or call {{PHONE_DISPLAY}} directly — or use the button below to open your email app with your enquiry filled in.";
+        "The form could not reach the server. Email {{EMAIL}} directly — or use the button below to open your email app with your enquiry filled in.";
       mailLink.hidden = false;
-      status.textContent = "Sending failed. Please use email or phone instead.";
+      if (resultActions) resultActions.hidden = false;
+      status.textContent = "Sending failed. Please use email instead.";
       revealResult();
     } finally {
       setBusy(false);

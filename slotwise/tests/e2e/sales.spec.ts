@@ -16,13 +16,19 @@ test.describe("sales site and setup requests", () => {
     try {
       await page.goto("/");
       await expect(page.locator("body")).not.toContainText(/whatsapp|wa\.me/i);
+      await expect(page.locator('a[href^="tel:"]')).toHaveCount(0);
+      await expect(page.getByRole("link", { name: /^Call\b/i })).toHaveCount(0);
       await expect(page.getByRole("link", { name: /start setup/i }).first()).toBeVisible();
+      await expect(page.getByRole("link", { name: "hello@polarbeam.dev" }).first()).toBeVisible();
       await expect(page.getByText("₹1,499").first()).toBeVisible();
       await expect(page.getByText("₹2,999").first()).toBeVisible();
       await expect(page.getByText("₹4,999").first()).toBeVisible();
 
       await page.goto("/start?plan=growth");
       await expect(page.locator("body")).not.toContainText(/whatsapp|wa\.me/i);
+      await expect(page.locator('a[href^="tel:"]')).toHaveCount(0);
+      await expect(page.getByRole("link", { name: /^Call\b/i })).toHaveCount(0);
+      await expect(page.getByRole("link", { name: "hello@polarbeam.dev" }).first()).toBeVisible();
       await expect(page.getByRole("heading", { level: 1 })).toContainText("Tell us about your business.");
       await expect(page.locator('input[name="plan"][value="growth"]')).toBeChecked();
 
@@ -41,6 +47,8 @@ test.describe("sales site and setup requests", () => {
 
       await expect(page.getByRole("heading", { name: "Request received." })).toBeVisible();
       await expect(page.getByText(`E2E Salon ${suffix}`)).toBeVisible();
+      await expect(page.locator('a[href^="tel:"]')).toHaveCount(0);
+      await expect(page.locator('a[href="mailto:hello@polarbeam.dev"]').last()).toBeVisible();
 
       await expect
         .poll(async () => {
@@ -72,8 +80,10 @@ test.describe("sales site and setup requests", () => {
 
     await page.goto("/terms");
     await expect(page.getByRole("heading", { level: 1 })).toHaveText("Terms of service");
+    await expect(page.locator('a[href^="tel:"]')).toHaveCount(0);
 
     await page.goto("/refund-policy");
     await expect(page.getByRole("heading", { level: 1 })).toHaveText("Refund policy");
+    await expect(page.locator('a[href^="tel:"]')).toHaveCount(0);
   });
 });

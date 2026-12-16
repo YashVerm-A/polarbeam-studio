@@ -6,6 +6,7 @@ import config from "../site.config.mjs";
 const root = path.resolve(fileURLToPath(new URL("..", import.meta.url)));
 const dist = path.join(root, "dist");
 const siteOrigin = new URL(config.siteUrl).origin;
+const publicPhonePattern = /href\s*=\s*["']tel:|["']telephone["']\s*:/i;
 const externalHosts = new Set();
 const problems = [];
 let checked = 0;
@@ -107,6 +108,9 @@ const htmlFiles = (await walk(dist)).filter((file) => file.endsWith(".html"));
 
 for (const file of htmlFiles) {
   const html = await readFile(file, "utf8");
+  if (publicPhonePattern.test(html)) {
+    problems.push(`${path.relative(dist, file)} still contains a public phone link`);
+  }
   for (const rawValue of extractAttributes(html)) {
     const value = rawValue.trim();
     if (!value || value === "#" || /^(?:mailto|tel|javascript|data|blob|about):/i.test(value)) {

@@ -37,8 +37,6 @@ services:
         value: demo
       - key: SITE_NAME
         value: SlotWise
-      - key: SALES_PHONE
-        value: "918127679906"
       - key: SALES_EMAIL
         value: hello@polarbeam.dev
       - key: LEAD_NOTIFY_EMAIL

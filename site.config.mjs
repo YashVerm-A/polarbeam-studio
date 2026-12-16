@@ -10,8 +10,6 @@ export default Object.freeze({
   domain: "polarbeam.dev",
   siteUrl: "https://polarbeam.dev",
   email: "hello@polarbeam.dev",
-  phoneDisplay: "+91 81276 79906",
-  phoneDigits: "918127679906",
   founder: "Yash Verma",
   location: "India",
   repoUrl: "https://github.com/YashVerm-A/polarbeam-studio",

@@ -33,22 +33,6 @@ export function appUrl() {
   return raw.replace(/\/+$/, "");
 }
 
-export function salesPhone() {
-  const digits = (process.env.SALES_PHONE ?? "").replace(/\D/g, "");
-  return digits || "918127679906";
-}
-
-export function phoneDisplay(phone: string) {
-  const digits = phone.replace(/\D/g, "");
-  return digits.startsWith("91") && digits.length === 12
-    ? `+91 ${digits.slice(2, 7)} ${digits.slice(7)}`
-    : `+${digits}`;
-}
-
-export function phoneLink(phone: string) {
-  return `tel:+${phone.replace(/\D/g, "")}`;
-}
-
 export function salesEmail() {
   return process.env.SALES_EMAIL?.trim() || "hello@polarbeam.dev";
 }

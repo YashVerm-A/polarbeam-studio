@@ -6,7 +6,6 @@ import {
   ArrowRight,
   CheckCircle2,
   Loader2,
-  Phone,
   ShieldCheck,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -25,15 +24,11 @@ export function LeadForm({
   plans,
   businessTypes,
   defaultPlan,
-  phoneLink,
-  phone,
   email,
 }: {
   plans: PlanOption[];
   businessTypes: Option[];
   defaultPlan?: string;
-  phoneLink: string;
-  phone: string;
   email: string;
 }) {
   const router = useRouter();
@@ -94,7 +89,7 @@ export function LeadForm({
         setErrors(nextErrors);
         setFormError(
           data.error ??
-            "We could not save your request. Please check the form and try again, or call us.",
+            `We could not save your request. Please check the form and try again, or email ${email}.`,
         );
         setSaving(false);
         return;
@@ -104,7 +99,9 @@ export function LeadForm({
       setSaving(false);
       router.refresh();
     } catch {
-      setFormError("Network error. Please check your connection and try again, or call us.");
+      setFormError(
+        `Network error. Please check your connection and try again, or email ${email}.`,
+      );
       setSaving(false);
     }
   }
@@ -118,16 +115,11 @@ export function LeadForm({
         <h2 className="display mt-5 text-3xl">Request received.</h2>
         <p className="mt-3 text-sm leading-relaxed text-foreground/70">
           Thanks, {form.name.split(" ")[0] || "there"}. We have your setup request for{" "}
-          <strong>{form.businessName}</strong> and will reply by phone or email within one
+          <strong>{form.businessName}</strong> and will reply by email within one
           business day to schedule a 15-minute scoping call.
         </p>
         <div className="mt-6 flex flex-wrap gap-3">
           <Button asChild>
-            <a href={phoneLink}>
-              <Phone className="h-4 w-4" /> Call {phone}
-            </a>
-          </Button>
-          <Button asChild variant="outline">
             <a href={`mailto:${email}`}>{email}</a>
           </Button>
         </div>

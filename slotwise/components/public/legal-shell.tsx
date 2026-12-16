@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { ArrowLeft, Clock3 } from "lucide-react";
-import { isClientMode, phoneDisplay, phoneLink, salesEmail, salesPhone, siteName } from "@/lib/site";
+import { isClientMode, salesEmail, siteName } from "@/lib/site";
 
 export function LegalShell({
   title,
@@ -14,7 +14,6 @@ export function LegalShell({
   const client = isClientMode();
   const name = siteName();
   const email = salesEmail();
-  const phone = salesPhone();
 
   return (
     <main className="min-h-screen bg-cream">
@@ -49,14 +48,16 @@ export function LegalShell({
             Contact Polarbeam Studio (freelance practice of Yash Verma, India) at{" "}
             <a href={`mailto:${email}`} className="font-medium text-foreground underline underline-offset-2">
               {email}
-            </a>{" "}
-            or call{" "}
-            <a
-              href={phoneLink(phone)}
-              className="font-medium text-foreground underline underline-offset-2"
-            >
-              {phoneDisplay(phone)}
             </a>
+            {!client && (
+              <>
+                {" "}
+                or through the{" "}
+                <Link href="/start" className="font-medium text-foreground underline underline-offset-2">
+                  setup form
+                </Link>
+              </>
+            )}
             .
           </p>
           <div className="mt-3 flex flex-wrap gap-x-4 gap-y-1">

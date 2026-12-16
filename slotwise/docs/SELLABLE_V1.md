@@ -75,7 +75,7 @@ Proposed terms to publish:
 - Monthly fee is billed in advance; cancel with 30 days' notice.
 - Razorpay transaction fees are passed through at cost.
 - One custom domain and one round of content changes are included in setup.
-- Support by phone or email, next business day.
+- Support by email, next business day.
 
 > Margin check: a dedicated Render stack costs roughly **$14/month** before AI usage. The launch prices above are introductory to win the first clients; revisit them after the first cohort while keeping setup fees covered.
 
@@ -319,7 +319,6 @@ New docs:
 | `SITE_MODE` | All | `demo` or `client`; default `demo` |
 | `SINGLE_TENANT_SLUG` | Client | Required when `SITE_MODE=client` |
 | `SITE_NAME` | All | Metadata/branding; defaults to SlotWise |
-| `SALES_PHONE` | Demo/sales | Digits only, e.g. `918127679906` |
 | `SALES_EMAIL` | Demo/sales | e.g. `hello@polarbeam.dev` |
 | `LEAD_NOTIFY_EMAIL` | Demo/sales | Where setup requests are emailed |
 | `BREVO_API_KEY` | Demo/sales | Optional; leads are stored even without it |
@@ -413,7 +412,7 @@ Resolved (December 2026):
 | Sales model | Done-for-you |
 | Tenancy | Dedicated deployment per paying client |
 | Launch pricing | ₹1,499 / ₹2,999 / ₹4,999 monthly + ₹4,999 / ₹9,999 / ₹19,999 setup; GST extra; Razorpay fees passed through at cost |
-| Sales contact | `hello@polarbeam.dev`, `+91 81276 79906` |
+| Sales contact | `hello@polarbeam.dev` (setup form or email) |
 | Legal wording | Polarbeam Studio, freelance practice of Yash Verma, India; add registered address/GSTIN when supplied |
 | Demo domain | `slotwise.polarbeam.dev` |
 | Demo hosting | Free Render web + Neon free Postgres + GitHub Actions keepalive/cron for now |

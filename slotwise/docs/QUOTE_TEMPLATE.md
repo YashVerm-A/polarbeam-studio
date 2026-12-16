@@ -4,7 +4,7 @@ Copy into email or PDF. Replace bracketed text. Keep figures aligned with `lib/p
 
 ---
 
-**From:** Polarbeam Studio (freelance practice of Yash Verma, India) · hello@polarbeam.dev · +91 81276 79906
+**From:** Polarbeam Studio (freelance practice of Yash Verma, India) · hello@polarbeam.dev
 
 **To:** [Client legal name], [City]
 **Date:** [DD Month YYYY] · **Quote valid for:** 14 days
@@ -43,7 +43,7 @@ Copy into email or PDF. Replace bracketed text. Keep figures aligned with `lib/p
 ## Monthly service
 
 - Hosting, database, security updates, and deployment maintenance on the client's dedicated stack.
-- Support by phone or email, next business day (priority support on Multi-site).
+- Support by email, next business day (priority support on Multi-site).
 - Backups per the chosen hosting tier (Render PITR; see backup policy).
 - Monthly invoice raised in advance; 30 days' written notice to cancel.
 

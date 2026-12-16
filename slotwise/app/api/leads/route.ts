@@ -4,7 +4,7 @@ import { clientIp } from "@/lib/auth-guard";
 import { createLead } from "@/lib/leads";
 import { sendLeadNotification } from "@/lib/notifications/email";
 import { rateLimit, rateLimitResponse } from "@/lib/rate-limit";
-import { isClientMode } from "@/lib/site";
+import { isClientMode, salesEmail } from "@/lib/site";
 import { leadSchema } from "@/lib/validation/leads";
 
 export const dynamic = "force-dynamic";
@@ -53,6 +53,9 @@ export async function POST(request: NextRequest) {
       );
     }
     console.error("[leads] failed to store setup request");
-    return Response.json({ error: "Could not save your request. Please try again or call us." }, { status: 500 });
+    return Response.json(
+      { error: `Could not save your request. Please try again or email ${salesEmail()}.` },
+      { status: 500 },
+    );
   }
 }

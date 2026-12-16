@@ -61,13 +61,6 @@ export default function RefundPolicyPage() {
           <a href="mailto:hello@polarbeam.dev" className="font-medium text-foreground underline underline-offset-2">
             hello@polarbeam.dev
           </a>{" "}
-          or call{" "}
-          <a
-            href="tel:+918127679906"
-            className="font-medium text-foreground underline underline-offset-2"
-          >
-            +91 81276 79906
-          </a>{" "}
           with your business name, invoice number, and the reason. Approved refunds are returned to
           the original payment method within 7–10 business days. Bank or gateway processing times
           may add to that.

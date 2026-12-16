@@ -47,7 +47,6 @@ services:
       SITE_MODE: "${SITE_MODE:-demo}"
       SINGLE_TENANT_SLUG: "${SINGLE_TENANT_SLUG:-}"
       SITE_NAME: "${SITE_NAME:-SlotWise}"
-      SALES_PHONE: "${SALES_PHONE:-918127679906}"
       SALES_EMAIL: "${SALES_EMAIL:-hello@polarbeam.dev}"
       LEAD_NOTIFY_EMAIL: "${LEAD_NOTIFY_EMAIL:-hello@polarbeam.dev}"
       BREVO_API_KEY: "${BREVO_API_KEY:-}"

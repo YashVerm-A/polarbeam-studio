@@ -9,7 +9,6 @@ import {
   CheckCircle2,
   Clock3,
   IndianRupee,
-  Phone,
   ShieldCheck,
   Sparkles,
   Star,
@@ -20,7 +19,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { PLANS, PRICING_NOTE } from "@/lib/pricing";
-import { isClientMode, phoneDisplay, phoneLink, salesEmail, salesPhone, singleTenantSlug } from "@/lib/site";
+import { isClientMode, salesEmail, singleTenantSlug } from "@/lib/site";
 import { formatInr } from "@/lib/utils";
 
 export const dynamic = "force-dynamic";
@@ -67,7 +66,7 @@ const chat = [
 const setupSteps = [
   {
     title: "Send a setup request",
-    body: "Tell us your business, city, and plan. We reply by phone or email within one business day.",
+    body: "Tell us your business, city, and plan. We reply by email within one business day.",
   },
   {
     title: "15-minute scoping call",
@@ -128,8 +127,6 @@ export default function LandingPage() {
     redirect(`/b/${slug}`);
   }
 
-  const phone = salesPhone();
-  const phoneLabel = phoneDisplay(phone);
   const email = salesEmail();
 
   return (
@@ -450,7 +447,7 @@ export default function LandingPage() {
           <div className="mx-auto max-w-3xl">
             <div className="max-w-2xl">
               <p className="eyebrow">Questions, answered</p>
-              <h2 className="display mt-3 text-3xl sm:text-4xl">Before you book the call.</h2>
+              <h2 className="display mt-3 text-3xl sm:text-4xl">Before you send a setup request.</h2>
             </div>
             <div className="mt-8 divide-y rounded-2xl border bg-card">
               {faqs.map((item) => (
@@ -473,16 +470,16 @@ export default function LandingPage() {
           <div className="relative flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
             <div className="max-w-xl">
               <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-cream/50">Not sure what you need?</p>
-              <h2 className="display mt-2 text-3xl sm:text-4xl">Ask a question by phone or email.</h2>
+              <h2 className="display mt-2 text-3xl sm:text-4xl">Send a request or email a question.</h2>
               <p className="mt-3 text-sm leading-relaxed text-cream/65">
                 Tell us about your business and we&apos;ll suggest the right plan. No pressure, no signup.
               </p>
             </div>
             <div className="flex flex-wrap gap-3">
               <Button asChild>
-                <a href={phoneLink(phone)}>
-                  <Phone className="h-4 w-4" /> Call {phoneLabel}
-                </a>
+                <Link href="/start">
+                  Start setup <ArrowRight className="h-4 w-4" />
+                </Link>
               </Button>
               <Button asChild variant="outline" className="border-cream/25 bg-transparent text-cream hover:bg-cream/10 hover:text-cream">
                 <a href={`mailto:${email}`}>{email}</a>
@@ -518,7 +515,6 @@ export default function LandingPage() {
               <Link href="/privacy" className="hover:text-foreground">Privacy</Link>
               <Link href="/terms" className="hover:text-foreground">Terms</Link>
               <Link href="/refund-policy" className="hover:text-foreground">Refund policy</Link>
-              <a href={phoneLink(phone)} className="hover:text-foreground">{phoneLabel}</a>
               <a href={`mailto:${email}`} className="hover:text-foreground">{email}</a>
             </div>
           </div>

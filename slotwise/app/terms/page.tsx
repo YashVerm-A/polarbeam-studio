@@ -90,7 +90,7 @@ export default function TermsPage() {
         <p className="mt-2">
           We aim to keep each deployment available and secure, but we do not promise uninterrupted
           service. Supported plans include setup, maintenance, security updates, and reasonable
-          support by phone or email during normal business hours. We may schedule maintenance
+          support by email during normal business hours. We may schedule maintenance
           and will give notice where practical.
         </p>
       </section>
@@ -98,7 +98,7 @@ export default function TermsPage() {
       <section>
         <h2 className="display text-xl text-foreground">8. Cancellation and refunds</h2>
         <p className="mt-2">
-          Monthly plans can be cancelled with 30 days&apos; written notice by email or phone.
+          Monthly plans can be cancelled with 30 days&apos; written notice by email.
           The setup fee is non-refundable once configuration has started. Monthly fees for a period
           already used are not refunded. Our refund policy sets out the details.
         </p>

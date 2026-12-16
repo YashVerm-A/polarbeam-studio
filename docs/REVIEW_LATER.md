@@ -16,6 +16,8 @@ provider) are already made and recorded in `docs/DEPLOYMENT_LOG.md`.
   origin check, honeypot, and a best-effort per-IP rate limit.
 - **Analytics:** Cloudflare Web Analytics automatic setup is disabled. The
   site serves no analytics or ad beacon.
+- **Public contact:** phone number removed everywhere; contact is through the
+  enquiry form and email only.
 - **Asset caching:** zone Browser Cache TTL is 0 and page-owned CSS/JS
   revalidate, so a deploy is visible immediately while files remain unhashed.
 - **Old repository:** `YashVerm-A/northbeam-studio` does not exist. No cleanup
@@ -25,9 +27,6 @@ provider) are already made and recorded in `docs/DEPLOYMENT_LOG.md`.
 
 ## Decisions needed from you
 
-- **Public phone number:** the number in `site.config.mjs` is rendered as a
-  call link on the live site and in the enquiry form. Confirm it is the number
-  you want public, or remove it and keep email-only contact.
 - **Brevo key scope:** the Pages secret currently uses the account-wide
   `BREVO_API_KEY` because a transactional-only key was not available. Create a
   transactional key and add it as `BREVO_FORM_API_KEY` when convenient.
