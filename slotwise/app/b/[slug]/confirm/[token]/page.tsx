@@ -188,7 +188,7 @@ export default async function ConfirmBookingPage({
                 <div>
                   <p className="text-sm font-semibold">You're on the calendar.</p>
                   <p className="mt-1 text-xs leading-relaxed text-muted-foreground">
-                    A confirmation is queued on WhatsApp, with reminders 24 hours and 2 hours before. Need to change it? Ask the assistant.
+                    A confirmation is ready with your booking reference and calendar invite. Need to change it? Ask the assistant.
                   </p>
                 </div>
               </div>

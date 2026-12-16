@@ -84,7 +84,7 @@ async function main() {
           slug: input.slug,
           name: input.name,
           tagline: "Book your appointment online.",
-          description: `${input.name} accepts appointments online with instant confirmation and WhatsApp reminders.`,
+          description: `${input.name} accepts appointments online with instant confirmation and calendar invites.`,
           phone: input.phone,
           email: input.email,
           city: input.city ?? null,

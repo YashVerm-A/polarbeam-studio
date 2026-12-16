@@ -63,7 +63,7 @@ export function LoginForm({
       <div className="mb-7">
         <h1 className="display text-3xl">Welcome back.</h1>
         <p className="mt-2 text-sm text-muted-foreground">
-          Sign in to see today's calendar, messages, and numbers.
+          Sign in to see today's calendar, customers, and numbers.
         </p>
       </div>
 

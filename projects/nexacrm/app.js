@@ -258,7 +258,7 @@
         createdAt: daysAgo(18),
         updatedAt: daysAgo(1),
         notes: [
-          note("Sent the proposal for lead routing and WhatsApp alerts. Follow up Thursday.", 1),
+          note("Sent the proposal for lead routing and email alerts. Follow up Thursday.", 1),
           note("Walked through the current IndiaMART enquiry flow.", 4),
         ],
       },
@@ -351,7 +351,7 @@
         source: "Instagram",
         createdAt: daysAgo(8),
         updatedAt: daysAgo(2),
-        notes: [note("Interested in WhatsApp ordering and a repeat-customer list.", 2)],
+        notes: [note("Interested in a simple ordering page and a repeat-customer list.", 2)],
       },
       {
         id: uid(),

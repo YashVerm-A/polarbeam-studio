@@ -33,7 +33,7 @@ export const createBookingSchema = z.object({
   phone: phoneSchema,
   email: z.string().email().optional().or(z.literal("")),
   notes: z.string().trim().max(500).optional().or(z.literal("")),
-  source: z.enum(["PUBLIC", "AI", "WHATSAPP", "DASHBOARD"]).optional(),
+  source: z.enum(["PUBLIC", "AI", "DASHBOARD"]).optional(),
 });
 
 export const chatSchema = z.object({
@@ -95,7 +95,6 @@ export const settingsSchema = z.object({
   depositPercent: z.coerce.number().int().min(0).max(100),
   cancellationWindowHours: z.coerce.number().int().min(0).max(168),
   refundPolicy: z.string().trim().min(10).max(800),
-  whatsappDisplayPhone: z.string().trim().max(20).optional().or(z.literal("")),
   faqs: z
     .array(z.object({ question: z.string().trim().min(2).max(200), answer: z.string().trim().min(2).max(500) }))
     .max(20)
@@ -105,15 +104,6 @@ export const settingsSchema = z.object({
 export const bookingStatusSchema = z.object({
   status: z.enum(["CONFIRMED", "COMPLETED", "NO_SHOW", "CANCELLED"]),
   reason: z.string().trim().max(300).optional(),
-});
-
-export const whatsappSimulateSchema = z.object({
-  phone: phoneSchema,
-  message: z.string().trim().min(1).max(1200),
-});
-
-export const messageRunSchema = z.object({
-  kind: z.enum(["due", "winback"]).default("due"),
 });
 
 export const analyticsQuerySchema = z.object({

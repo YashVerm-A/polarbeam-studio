@@ -3,13 +3,7 @@ import { Prisma, type BookingStatus } from "@prisma/client";
 import { ApiError } from "@/lib/auth-guard";
 import { prisma } from "@/lib/db";
 import { getAvailability } from "@/lib/booking/availability";
-import {
-  cancelQueuedMessages,
-  expirePendingBookings,
-  queueBookingMessages,
-  queueReviewMessage,
-  refreshReminderMessages,
-} from "@/lib/jobs/messages";
+import { expirePendingBookings } from "@/lib/jobs/holds";
 import { refundDeposit, recordCashPayment } from "@/lib/payments/service";
 import {
   getCustomer,
@@ -30,7 +24,7 @@ export type CreateBookingInput = {
   phone: string;
   email?: string;
   notes?: string;
-  source?: "PUBLIC" | "AI" | "WHATSAPP" | "DASHBOARD";
+  source?: "PUBLIC" | "AI" | "DASHBOARD";
 };
 
 export type CreatedBooking = Awaited<ReturnType<typeof createBookingRecord>>;
@@ -177,10 +171,6 @@ export async function createBooking(input: CreateBookingInput, options: { now?: 
     return created;
   });
 
-  if (!requiresPayment) {
-    await queueBookingMessages(booking.id);
-  }
-
   return {
     ...booking,
     tenant,
@@ -233,7 +223,6 @@ export async function cancelBooking(input: {
     },
   });
 
-  await cancelQueuedMessages(booking.id);
   return { booking: updated, refundAmount, refund, eligible };
 }
 
@@ -290,7 +279,6 @@ export async function rescheduleBooking(input: {
     });
   });
 
-  await refreshReminderMessages(booking.id);
   return updated;
 }
 
@@ -316,7 +304,6 @@ export async function setBookingStatus(input: {
       where: { id: booking.id },
       data: { status: "COMPLETED" },
     });
-    await queueReviewMessage(booking.id);
     return { booking: updated };
   }
 
@@ -325,7 +312,6 @@ export async function setBookingStatus(input: {
       where: { id: booking.id },
       data: { status: "NO_SHOW" },
     });
-    await cancelQueuedMessages(booking.id);
     return { booking: updated };
   }
 
@@ -333,9 +319,6 @@ export async function setBookingStatus(input: {
     where: { id: booking.id },
     data: { status: "CONFIRMED", paymentDueAt: null },
   });
-  if (booking.status === "PENDING_PAYMENT") {
-    await queueBookingMessages(booking.id);
-  }
   return { booking: updated };
 }
 

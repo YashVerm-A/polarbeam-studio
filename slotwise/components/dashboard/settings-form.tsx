@@ -24,7 +24,6 @@ export type SettingsTenant = {
   depositPercent: number;
   cancellationWindowHours: number;
   refundPolicy: string;
-  whatsappDisplayPhone: string | null;
   timezone: string;
   faqs: { question: string; answer: string }[];
 };
@@ -44,7 +43,6 @@ export function SettingsForm({ tenant }: { tenant: SettingsTenant }) {
     depositPercent: String(tenant.depositPercent),
     cancellationWindowHours: String(tenant.cancellationWindowHours),
     refundPolicy: tenant.refundPolicy,
-    whatsappDisplayPhone: tenant.whatsappDisplayPhone ?? "",
   });
   const [faqs, setFaqs] = useState(tenant.faqs.length > 0 ? tenant.faqs : [{ question: "", answer: "" }]);
   const [saving, setSaving] = useState(false);
@@ -108,7 +106,7 @@ export function SettingsForm({ tenant }: { tenant: SettingsTenant }) {
         <div className="space-y-5">
           <Card className="p-5">
             <h2 className="text-sm font-semibold">Business profile</h2>
-            <p className="text-[10px] text-muted-foreground">Shown on the public booking page, receipts, and WhatsApp templates.</p>
+            <p className="text-[10px] text-muted-foreground">Shown on the public booking page and receipts.</p>
             <div className="mt-4 grid gap-3 sm:grid-cols-2">
               <div className="space-y-1.5">
                 <Label htmlFor="settings-name">Business name</Label>
@@ -150,10 +148,6 @@ export function SettingsForm({ tenant }: { tenant: SettingsTenant }) {
                   />
                   <Input value={form.brandColor} onChange={(event) => set("brandColor", event.target.value)} className="flex-1 font-mono text-xs" />
                 </div>
-              </div>
-              <div className="space-y-1.5">
-                <Label htmlFor="settings-whatsapp">WhatsApp display number</Label>
-                <Input id="settings-whatsapp" value={form.whatsappDisplayPhone} onChange={(event) => set("whatsappDisplayPhone", event.target.value)} placeholder="+91 98765 43210" />
               </div>
             </div>
           </Card>
@@ -271,7 +265,6 @@ export function SettingsForm({ tenant }: { tenant: SettingsTenant }) {
             <h2 className="text-sm font-semibold">Integrations</h2>
             <ul className="mt-2.5 space-y-2 text-[10px] leading-relaxed text-muted-foreground">
               <li><span className="font-semibold text-foreground">Payments:</span> mock UPI by default; Razorpay when PAYMENTS_MODE=live.</li>
-              <li><span className="font-semibold text-foreground">WhatsApp:</span> mock sender by default; Cloud API when WHATSAPP_MODE=live.</li>
               <li><span className="font-semibold text-foreground">AI:</span> deterministic assistant by default; OpenAI-compatible or Anthropic when AI_PROVIDER is set.</li>
             </ul>
             <p className="mt-3 text-[10px] text-muted-foreground">See <code className="rounded bg-secondary px-1">.env.example</code> for the full list.</p>

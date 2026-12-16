@@ -133,7 +133,7 @@
               <div class="stack-node">
                 <span class="stack-num">04</span>
                 <div>
-                  <strong>Email + WhatsApp</strong>
+                  <strong>Email alert</strong>
                   <small>owner gets the alert</small>
                 </div>
                 <span class="stack-tag">Alert</span>
@@ -206,10 +206,10 @@
                     <label for="lf-budget">Budget</label>
                     <select id="lf-budget" name="budget" required>
                       <option value="" disabled>Choose a range</option>
-                      <option value="Under ₹50k">Under ₹50k</option>
-                      <option value="₹50k–1L">₹50k–1L</option>
-                      <option value="₹1–3L">₹1–3L</option>
-                      <option value="₹3L+">₹3L+</option>
+                      <option value="Under ₹10k">Under ₹10k</option>
+                      <option value="₹10k–15k">₹10k–15k</option>
+                      <option value="₹15k–20k">₹15k–20k</option>
+                      <option value="₹20k–25k">₹20k–25k</option>
                     </select>
                     <p class="field-error" data-error-for="budget"></p>
                   </div>
@@ -274,7 +274,7 @@
                     <span class="step-state">Wait</span>
                   </div>
                   <h4>Notify</h4>
-                  <p data-default="Email + WhatsApp">Email + WhatsApp</p>
+                  <p data-default="Email the owner">Email the owner</p>
                 </li>
               </ol>
 
@@ -303,18 +303,6 @@
                       tabindex="-1"
                     >
                       Email
-                    </button>
-                    <button
-                      class="tab"
-                      id="tab-whatsapp"
-                      type="button"
-                      role="tab"
-                      aria-selected="false"
-                      aria-controls="panel-whatsapp"
-                      data-tab="whatsapp"
-                      tabindex="-1"
-                    >
-                      WhatsApp
                     </button>
                     <button
                       class="tab"
@@ -347,14 +335,6 @@
                     id="panel-email"
                     role="tabpanel"
                     aria-labelledby="tab-email"
-                    tabindex="0"
-                    hidden
-                  ></div>
-                  <div
-                    class="tab-panel"
-                    id="panel-whatsapp"
-                    role="tabpanel"
-                    aria-labelledby="tab-whatsapp"
                     tabindex="0"
                     hidden
                   ></div>
@@ -445,7 +425,7 @@
                     <h3>Paste the script</h3>
                     <p>
                       Open <code>Extensions → Apps Script</code>, paste <code>Code.gs</code>, and
-                      set your notification email. WhatsApp is optional.
+                      set your notification email.
                     </p>
                   </div>
                 </li>
@@ -468,9 +448,8 @@
                 <div><span>Hosting</span><strong>₹0</strong></div>
               </div>
               <p class="deploy-note">
-                The core form → sheet → email flow runs inside Google's free quotas. Optional
-                WhatsApp Cloud API has separate Meta pricing and needs an approved template; the
-                demo works without it.
+                The form → sheet → email flow runs inside Google's free quotas. No paid APIs or
+                templates are needed.
               </p>
             </div>
 

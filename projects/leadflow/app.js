@@ -3,7 +3,7 @@
 
   const STORAGE_KEY = "leadflow.runs.v1";
   const MAX_RUNS = 10;
-  const BUDGETS = ["Under ₹50k", "₹50k–1L", "₹1–3L", "₹3L+"];
+  const BUDGETS = ["Under ₹10k", "₹10k–15k", "₹15k–20k", "₹20k–25k"];
   const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
   const $ = (selector, root = document) => root.querySelector(selector);
@@ -53,15 +53,14 @@
   const TAB_NAMES = {
     sheet: "sheet row",
     email: "email",
-    whatsapp: "WhatsApp message",
     webhook: "webhook JSON",
   };
 
   const ROUTES = {
-    "₹3L+": { queue: "Founder", sla: "15 min" },
-    "₹1–3L": { queue: "Studio", sla: "1 hour" },
-    "₹50k–1L": { queue: "Sales", sla: "4 hours" },
-    "Under ₹50k": { queue: "Nurture", sla: "48 hours" },
+    "₹20k–25k": { queue: "Founder", sla: "15 min" },
+    "₹15k–20k": { queue: "Studio", sla: "1 hour" },
+    "₹10k–15k": { queue: "Sales", sla: "4 hours" },
+    "Under ₹10k": { queue: "Nurture", sla: "48 hours" },
   };
 
   /* ---------- utilities ---------- */
@@ -77,7 +76,7 @@
   const delay = (ms) => new Promise((resolve) => setTimeout(resolve, reduceMotion() ? 0 : ms));
 
   function routeFor(budget) {
-    return ROUTES[budget] || ROUTES["Under ₹50k"];
+    return ROUTES[budget] || ROUTES["Under ₹10k"];
   }
 
   function relativeTime(value) {
@@ -106,16 +105,6 @@
     });
   }
 
-  function clockTime(value) {
-    const time = new Date(value).getTime();
-    if (Number.isNaN(time)) return "—";
-    return new Date(value).toLocaleTimeString("en-IN", {
-      hour: "2-digit",
-      minute: "2-digit",
-      hour12: false,
-    });
-  }
-
   function sheetTime(value) {
     return fullTime(value).replace(",", " ·");
   }
@@ -139,7 +128,7 @@
         name: "Ananya Rao",
         email: "ananya@raoarchitects.example",
         company: "Rao Architects",
-        budget: "₹1–3L",
+        budget: "₹20k–25k",
         message: "Need a portfolio site plus enquiry tracking for Instagram DMs.",
         at: at(8),
         status: "success",
@@ -149,7 +138,7 @@
         name: "Imran Qureshi",
         email: "hello@qureshimotors.example",
         company: "Qureshi Motors",
-        budget: "Under ₹50k",
+        budget: "Under ₹10k",
         message: "Want a simple service booking form that emails the workshop.",
         at: at(194),
         status: "success",
@@ -159,7 +148,7 @@
         name: "Neha Kulkarni",
         email: "neha@kulkarniclinics.example",
         company: "Kulkarni Clinics",
-        budget: "₹50k–1L",
+        budget: "₹15k–20k",
         message: "Two clinics, one phone. Need enquiries routed to the right front desk.",
         at: at(1520),
         status: "success",
@@ -174,7 +163,7 @@
       name: String(raw.name).trim(),
       email: String(raw.email).trim(),
       company: String(raw.company || "").trim(),
-      budget: BUDGETS.includes(raw.budget) ? raw.budget : "Under ₹50k",
+      budget: BUDGETS.includes(raw.budget) ? raw.budget : "Under ₹10k",
       message: String(raw.message || "").trim(),
       at: raw.at || nowIso(),
       status: "success",
@@ -244,17 +233,6 @@
       "Source: LeadFlow demo",
     ].join("\n");
 
-    const whatsappText = [
-      `New lead → ${route.queue} queue`,
-      `${lead.name}${lead.company ? ` · ${lead.company}` : ""}`,
-      `Budget: ${lead.budget}`,
-      `Email: ${lead.email}`,
-      "",
-      `“${lead.message}”`,
-      "",
-      `Sheet row added. Reply within ${route.sla}.`,
-    ].join("\n");
-
     const payload = {
       ok: true,
       event: "lead.created",
@@ -267,7 +245,7 @@
         message: lead.message,
       },
       routing: { queue: route.queue, sla: route.sla },
-      notifications: ["email", "whatsapp"],
+      notifications: ["email"],
     };
 
     const tsvCell = (value) => String(value).replace(/\t/g, " ").replace(/\r?\n/g, " ");
@@ -277,14 +255,12 @@
       route,
       emailSubject,
       emailBody,
-      whatsappText,
       payload,
       sheetHeaders,
       sheetValues,
       raw: {
         sheet: [sheetHeaders, sheetValues].map((row) => row.map(tsvCell).join("\t")).join("\n"),
         email: `From: LeadFlow <leadflow@polarbeam.example>\nTo: hello@qureshimotors.example\nSubject: ${emailSubject}\n\n${emailBody}`,
-        whatsapp: whatsappText,
         webhook: JSON.stringify(payload, null, 2),
       },
     };
@@ -319,17 +295,6 @@
         <div class="email-row"><span>To</span><strong>hello@qureshimotors.example</strong></div>
         <div class="email-row"><span>Subject</span><strong>${esc(output.emailSubject)}</strong></div>
         <div class="email-body">${esc(output.emailBody)}</div>
-      </div>
-    `;
-
-    $("#panel-whatsapp").innerHTML = `
-      <div class="wa-mock">
-        <p class="wa-to">To: +91 99999 99999 · owner alert</p>
-        <div class="wa-bubble">
-          ${esc(output.whatsappText)}
-          <div class="wa-time"><span>${esc(clockTime(output.at))}</span><b aria-hidden="true">✓✓</b></div>
-        </div>
-        <p class="wa-label">Simulated message · WhatsApp Cloud API optional</p>
       </div>
     `;
 
@@ -536,8 +501,8 @@
       },
       {
         name: "notify",
-        active: "Preparing email + WhatsApp…",
-        done: "Email + WhatsApp prepared",
+        active: "Preparing email…",
+        done: "Email prepared",
         wait: 320,
       },
     ];

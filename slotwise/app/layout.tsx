@@ -10,10 +10,10 @@ export function generateMetadata(): Metadata {
   const client = isClientMode();
   const title = client
     ? `${name} — Book an appointment`
-    : "SlotWise — bookings, reminders, and an AI front desk";
+    : "SlotWise — bookings, payments, and an AI front desk";
   const description = client
     ? `Book an appointment online at ${name}. Pick a service, choose a time, and get instant confirmation.`
-    : "SlotWise is an AI-powered booking and customer-support platform for salons, clinics, gyms, tutors, and studios in India. Live slots, UPI deposits, WhatsApp reminders, and no-show protection.";
+    : "SlotWise is an AI-powered booking and customer-support platform for salons, clinics, gyms, tutors, and studios in India. Live slots, UPI deposits, and no-show protection.";
 
   return {
     title: {

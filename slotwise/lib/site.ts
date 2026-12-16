@@ -33,9 +33,20 @@ export function appUrl() {
   return raw.replace(/\/+$/, "");
 }
 
-export function salesWhatsapp() {
-  const digits = (process.env.SALES_WHATSAPP ?? "").replace(/\D/g, "");
+export function salesPhone() {
+  const digits = (process.env.SALES_PHONE ?? "").replace(/\D/g, "");
   return digits || "918127679906";
+}
+
+export function phoneDisplay(phone: string) {
+  const digits = phone.replace(/\D/g, "");
+  return digits.startsWith("91") && digits.length === 12
+    ? `+91 ${digits.slice(2, 7)} ${digits.slice(7)}`
+    : `+${digits}`;
+}
+
+export function phoneLink(phone: string) {
+  return `tel:+${phone.replace(/\D/g, "")}`;
 }
 
 export function salesEmail() {
@@ -48,8 +59,4 @@ export function publicBookingPath() {
     return slug ? `/b/${slug}` : "/login";
   }
   return "/b/demo-salon";
-}
-
-export function whatsappLink(phoneDigits: string, message: string) {
-  return `https://wa.me/${phoneDigits}?text=${encodeURIComponent(message)}`;
 }

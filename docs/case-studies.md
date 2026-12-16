@@ -5,7 +5,7 @@
 
 Seven self-initiated demos, not client work. Each one exists to answer a single question a prospect is already asking: _can this person build the thing I need?_ Six are zero-cost static demos that run without a backend and keep their data in the visitor's browser. The seventh, SlotWise, is a full-stack SaaS with its own database, Docker setup and test suite. Where the production version needs infrastructure, the repo ships that code too.
 
-The six static demos are live on GitHub Pages from the links above. Each one also has a full case-study page with a screenshot, feature breakdown, stack, and a launch button: [NexaCRM](../projects/nexacrm/overview.html), [Aster Dental](../projects/aster-dental/overview.html), [LeadFlow](../projects/leadflow/overview.html), [ReplyIQ](../projects/replyiq/overview.html), [PixelPress](../projects/pixelpress/overview.html) and [CutOut](../projects/cutout/overview.html). SlotWise cannot run on Pages — it needs PostgreSQL, a Node server and webhooks — so it ships with a one-click Render blueprint in the repository root. Until that is deployed, the SlotWise case study and Docker setup are the proof.
+The six static demos are live on the studio site from the links above. Each one also has a full case-study page with a screenshot, feature breakdown, stack, and a launch button: [NexaCRM](../projects/nexacrm/overview.html), [Aster Dental](../projects/aster-dental/overview.html), [LeadFlow](../projects/leadflow/overview.html), [ReplyIQ](../projects/replyiq/overview.html), [PixelPress](../projects/pixelpress/overview.html) and [CutOut](../projects/cutout/overview.html). SlotWise cannot run as a static page — it needs PostgreSQL, a Node server and webhooks — so it ships with a Render blueprint in the repository root, a Neon Postgres path and a live demo at <https://slotwise.polarbeam.dev>. The browser demos and the SlotWise demo are the proof.
 
 ---
 
@@ -27,13 +27,13 @@ The six static demos are live on GitHub Pages from the links above. Each one als
 
 **Problem.** Most clinic sites describe the clinic but don't book anyone. Patients decide on a phone, often at night, and the path from "I need a dentist" to "appointment requested" is a contact form that disappears into an inbox.
 
-**Build.** A conversion-focused one-page site: a booking card in the hero, six treatments, transparent plan pricing, doctor profiles, a visit process, testimonials, location, FAQ, and Dentist structured data. The booking form validates name, treatment, preferred day, and time, then builds a `wa.me` deep link with a prefilled message so the request lands in WhatsApp immediately. If the browser blocks the link, the same message can be copied. No backend, no form service, no monthly fee.
+**Build.** A conversion-focused one-page site: a booking card in the hero, six treatments, transparent plan pricing, doctor profiles, a visit process, testimonials, location, FAQ, and Dentist structured data. The booking form validates name, treatment, preferred day, and time, then builds a `mailto:` draft with a prefilled message so the request opens in the patient's email app ready to send. If the browser blocks the link, the same message can be copied. No backend, no form service, no monthly fee.
 
 **Result.** A site that looks like a real clinic and books like one. It loads fast, works on a 360px phone, exposes the right local-business metadata, and has one obvious next action on every screen.
 
 **Pitch.** Business websites, landing pages, and local SEO for clinics, salons, and local services. The demo shows the difference between a brochure and a booking path.
 
-**Try it.** Fill the booking card → submit → the WhatsApp message is prefilled and ready to send.
+**Try it.** Fill the booking card → submit → the appointment email is prefilled and ready to send.
 
 ---
 
@@ -41,13 +41,13 @@ The six static demos are live on GitHub Pages from the links above. Each one als
 
 **Problem.** Owners are told to "automate lead follow-up" but can't see what that means. A form-to-CRM pipeline is invisible until it's built, so buying one is an act of faith.
 
-**Build.** A lead form wired to a visible four-step pipeline: capture, validate, route, notify. When a lead is submitted, each node lights up in sequence, then four output tabs show the exact artifacts: the Google Sheet row, the notification email, the WhatsApp message, and the webhook JSON. Recent runs persist locally (capped at ten), repeated clicks are ignored while a run is in flight, and reset is two-step.
+**Build.** A lead form wired to a visible four-step pipeline: capture, validate, route, notify. When a lead is submitted, each node lights up in sequence, then three output tabs show the exact artifacts: the Google Sheet row, the notification email, and the webhook JSON. Recent runs persist locally (capped at ten), repeated clicks are ignored while a run is in flight, and reset is two-step.
 
 The repo also includes a ready-to-deploy Google Apps Script backend (`projects/leadflow/apps-script/Code.gs`) and a setup guide. That is the zero-cost production version: a Google Form or web form posts to Apps Script, which writes a Sheet row, emails the owner, and can call a webhook.
 
 **Result.** A prospect can watch the automation before buying it. The demo doubles as the specification: fields, validation rules, routing logic, and message templates are all visible.
 
-**Pitch.** Lead automation, form-to-CRM pipelines, and WhatsApp/email workflows. The deploy guide proves it can run on free infrastructure, not just in a slide.
+**Pitch.** Lead automation, form-to-CRM pipelines, and email/webhook workflows. The deploy guide proves it can run on free infrastructure, not just in a slide.
 
 **Try it.** Submit a lead → watch all four steps → open each output tab → check the run history after reload.
 
@@ -103,26 +103,26 @@ The offline path is the default and needs no key or network. A visitor can conne
 
 ## 07 · SlotWise
 
-**Problem.** An appointment business loses money in three places: customers who do not show up, staff time spent confirming and re-confirming, and a WhatsApp inbox nobody answers after hours. The usual fix is five disconnected tools — a booking page, a payment link, a reminder app, a spreadsheet and a chat bot — none of which share the same slot or customer. Owners do not need another dashboard; they need the booking, the money and the follow-up to agree with each other.
+**Problem.** An appointment business loses money in three places: customers who do not show up, staff time spent confirming and re-confirming, and booking enquiries that arrive after hours with nobody to answer them. The usual fix is five disconnected tools — a booking page, a payment link, a spreadsheet, a chat widget and an analytics dashboard — none of which share the same slot or customer. Owners do not need another dashboard; they need the booking, the money and the follow-up to agree with each other.
 
 **Build.** A multi-tenant SaaS for salons, clinics, gyms, tutors and studios. Customers book from a branded page: service → staff or "any available" → date → time → name and phone → deposit or full payment → receipt and calendar file. The slot engine respects service duration, before/after buffers, each staff member's weekly hours, staff holidays, business holidays, lead time and existing bookings. Unpaid bookings hold the slot for 15 minutes.
 
 The hard parts are deliberately not hand-waved:
 
 - **Double-booking.** Create and reschedule run in a serializable transaction with bounded retry, and a PostgreSQL exclusion constraint on `staffId` plus the padded time range is the final arbiter. Two simultaneous requests produce one booking; a direct SQL insert that overlaps is rejected by the database. Both paths are tested.
-- **AI that cannot invent facts.** The assistant runs on the public page and over WhatsApp, in English, Hindi and Hinglish. Availability, booking, reschedule, cancel and FAQs are tool calls against tenant data. Prices come from the service table; slots come from the availability engine. Mock mode is a deterministic state machine using the same tools as the OpenAI and Anthropic adapters, so the zero-key demo and the tests exercise the real flow. Handoff stops automation until the customer types `MENU`.
-- **No-show risk.** A transparent weighted score uses first visit, lead time, day and hour, prior no-shows, cancellations and completed visits, and returns human-readable reasons. High risk forces at least a 20% deposit and an extra reminder. The score is calculated before payment; a deposit is mitigation, not proof of attendance.
-- **WhatsApp automation.** Confirmation, 24-hour and 2-hour reminders, review request and 45-day win-back are queued from booking events and dispatched by a cron route. Opt-out keywords cancel queued messages. Every send is logged as mocked or sent, and the webhook verifies signatures and deduplicates provider message ids.
+- **AI that cannot invent facts.** The assistant runs on the public page in English, Hindi and Hinglish. Availability, booking, reschedule, cancel and FAQs are tool calls against tenant data. Prices come from the service table; slots come from the availability engine. Mock mode is a deterministic state machine using the same tools as the OpenAI and Anthropic adapters, so the zero-key demo and the tests exercise the real flow. Handoff preserves the chat until the customer types `MENU` to restart the assistant.
+- **No-show risk.** A transparent weighted score uses first visit, lead time, day and hour, prior no-shows, cancellations and completed visits, and returns human-readable reasons. High risk forces at least a 20% deposit. The score is calculated before payment; a deposit is mitigation, not proof of attendance.
+- **Payment holds.** Unpaid bookings hold the slot for 15 minutes. A maintenance cron route expires stale `PENDING_PAYMENT` bookings under a Postgres advisory lock, so an abandoned checkout releases the slot without overlapping runs racing.
 - **Payments and policy.** Mock UPI checkout for the demo; Razorpay Orders, HMAC signature verification and webhook reconciliation in live mode. Cancellation and refunds use the tenant's own window and free-text policy — the same policy the assistant quotes.
 - **Tenancy.** Every owner query is scoped by `tenantId`; dashboard routes derive the tenant only from the session. Tests prove that cross-tenant service, staff, booking and AI-session ids are rejected or ignored.
 
-**Result.** Two seeded businesses — Glow & Co. salon and Twine Health clinic — share one deployment and one database, with six weeks of realistic bookings, payments, customers and a populated message log. A visitor can book with a mock deposit, see the booking on the owner dashboard with a risk badge, ask the Hinglish assistant for a slot, and run the reminder cron. The suite has 27 unit tests, 19 database/integration tests and 2 Playwright journeys. Everything external runs in mock mode by default, so the full product can be reviewed with no Razorpay, Meta or LLM account.
+**Result.** Two seeded businesses — Glow & Co. salon and Twine Health clinic — share one deployment and one database, with six weeks of realistic bookings, payments and customers. A visitor can book with a mock deposit, see the booking on the owner dashboard with a risk badge, ask the Hinglish assistant for a slot, and run the maintenance cron. The suite has 39 unit tests, 35 database/integration tests and 5 Playwright journeys. Everything external runs in mock mode by default, so the full product can be reviewed with no Razorpay or LLM account.
 
-**Production path.** `slotwise/` ships the Dockerfile, compose file, Prisma migration and seed, environment template, and separate guides for Razorpay, WhatsApp Cloud API and real LLM providers. The entrypoint waits for Postgres, applies migrations and seeds only an empty database. A tenant-provisioning command creates a client and owner login without a code change.
+**Production path.** `slotwise/` ships the Dockerfile, compose file, Prisma migrations and seed, environment template, deployment/operations guides and documented Razorpay and real LLM provider setup. The entrypoint waits for Postgres, applies migrations and seeds only an empty database. A tenant-provisioning command creates a client and owner login without a code change.
 
-**Pitch.** Booking platforms, multi-tenant SaaS, payments, WhatsApp automation and AI support for service businesses. The demo is the scoping conversation: which services, which staff hours, what deposit, which reminders, and which questions the assistant must answer from the client's own data.
+**Pitch.** Booking platforms, multi-tenant SaaS, payments and AI support for service businesses. The demo is the scoping conversation: which services, which staff hours, what deposit, and which questions the assistant must answer from the client's own data.
 
-**Try it.** `cd slotwise && cp .env.example .env && docker compose up --build` → open `/b/demo-salon` → book and pay a mock deposit → sign in as `owner@demo-salon.test / demo1234` → find the booking on **Today** and the High-risk example in **Bookings** → open **Analytics** and the **WhatsApp simulator**.
+**Try it.** `cd slotwise && cp .env.example .env && docker compose up --build` → open `/b/demo-salon` → book and pay a mock deposit → sign in as `owner@demo-salon.test / demo1234` → find the booking on **Today** and the High-risk example in **Bookings** → open **Analytics** and **Settings**.
 
 ---
 
@@ -139,8 +139,8 @@ The hard parts are deliberately not hand-waved:
 | "We need image processing without a server bill."                         | PixelPress + the SAM stack    |
 | "Every product photo needs its background removed."                       | CutOut                        |
 | "Can background removal run without uploading customer photos?"           | CutOut + the FastAPI example  |
-| "No-shows are killing us and reminders are manual."                       | SlotWise                      |
-| "We need online booking, UPI deposits and WhatsApp in one place."         | SlotWise                      |
+| "No-shows are killing us and bookings still come by phone."               | SlotWise                      |
+| "We need online booking, UPI deposits and an AI front desk in one place." | SlotWise                      |
 | "Can an AI answer prices and book appointments without making things up?" | SlotWise                      |
 
 The sequence that works: send the one demo closest to their problem, ask them to try the specific workflow, then ask which parts they'd change for their business. That conversation is the scope.

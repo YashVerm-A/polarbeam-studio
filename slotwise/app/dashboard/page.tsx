@@ -4,7 +4,6 @@ import {
   Banknote,
   CalendarDays,
   Clock3,
-  MessageSquareText,
   ShieldAlert,
   Sparkles,
   TrendingUp,
@@ -16,7 +15,7 @@ import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { getTodaySnapshot } from "@/lib/analytics";
 import { requireOwner } from "@/lib/auth-guard";
-import { listMessages, getTenantById } from "@/lib/repositories";
+import { getTenantById } from "@/lib/repositories";
 import { dateLabel, longDateLabel, timeLabel } from "@/lib/time";
 import { formatInr } from "@/lib/utils";
 
@@ -30,10 +29,7 @@ export default async function TodayPage() {
   const tenant = await getTenantById(session.user.tenantId);
   if (!tenant) return null;
 
-  const [snapshot, messages] = await Promise.all([
-    getTodaySnapshot(tenant.id, tenant.timezone),
-    listMessages(tenant.id, { take: 6 }),
-  ]);
+  const snapshot = await getTodaySnapshot(tenant.id, tenant.timezone);
 
   const active = snapshot.bookings.filter((booking) => booking.status !== "CANCELLED");
   const highRisk = active.filter((booking) => booking.riskLevel === "HIGH");
@@ -71,7 +67,7 @@ export default async function TodayPage() {
     {
       label: "High-risk visits",
       value: String(highRisk.length),
-      hint: highRisk.length > 0 ? "Extra reminder queued" : "All looking steady",
+      hint: highRisk.length > 0 ? "Deposit policy applied" : "All looking steady",
       icon: ShieldAlert,
     },
   ];
@@ -93,7 +89,7 @@ export default async function TodayPage() {
             <Link href={`/dashboard/bookings?date=${snapshot.today}`}>All bookings <ArrowRight className="h-4 w-4" /></Link>
           </Button>
           <Button asChild>
-            <Link href="/dashboard/whatsapp"><MessageSquareText className="h-4 w-4" /> Test assistant</Link>
+            <Link href={`/b/${tenant.slug}`} target="_blank"><ArrowRight className="h-4 w-4" /> Open booking page</Link>
           </Button>
         </div>
       </div>
@@ -132,14 +128,11 @@ export default async function TodayPage() {
               </span>
               <p className="mt-3 text-sm font-semibold">No appointments today</p>
               <p className="mx-auto mt-1 max-w-xs text-xs text-muted-foreground">
-                Try the WhatsApp simulator to create one, or book through the public page.
+                Share the public booking page to fill the calendar.
               </p>
-              <div className="mt-4 flex justify-center gap-2">
-                <Button asChild size="sm" variant="outline">
-                  <Link href={`/b/${tenant.slug}`} target="_blank">Open booking page</Link>
-                </Button>
+              <div className="mt-4 flex justify-center">
                 <Button asChild size="sm">
-                  <Link href="/dashboard/whatsapp">Use simulator</Link>
+                  <Link href={`/b/${tenant.slug}`} target="_blank">Open booking page</Link>
                 </Button>
               </div>
             </div>
@@ -257,40 +250,11 @@ export default async function TodayPage() {
               </div>
             ) : (
               <p className="mt-3 rounded-xl border border-dashed bg-background/50 px-3 py-4 text-xs text-muted-foreground">
-                Nothing left today. Tomorrow's reminders are already queued.
+                Nothing left today. Check back tomorrow.
               </p>
             )}
           </Card>
 
-          <Card className="p-5">
-            <div className="flex items-center justify-between">
-              <h2 className="flex items-center gap-1.5 text-sm font-semibold">
-                <MessageSquareText className="h-3.5 w-3.5" /> Message log
-              </h2>
-              <Link href="/dashboard/messages" className="text-[10px] font-medium text-muted-foreground hover:text-foreground">Open</Link>
-            </div>
-            {messages.length === 0 ? (
-              <p className="mt-3 rounded-xl border border-dashed bg-background/50 px-3 py-4 text-xs text-muted-foreground">
-                No messages yet. Confirm a booking to queue the lifecycle.
-              </p>
-            ) : (
-              <ul className="mt-3 space-y-2">
-                {messages.slice(0, 5).map((message) => (
-                  <li key={message.id} className="border-b pb-2 last:border-0 last:pb-0">
-                    <div className="flex items-center justify-between gap-2">
-                      <p className="truncate text-[11px] font-semibold">
-                        {message.customer?.name ?? "Unknown customer"}
-                      </p>
-                      <Badge variant={message.status === "FAILED" ? "danger" : message.status === "QUEUED" ? "warning" : "muted"} className="text-[8px]">
-                        {message.status.toLowerCase()}
-                      </Badge>
-                    </div>
-                    <p className="mt-0.5 line-clamp-1 text-[10px] text-muted-foreground">{message.body}</p>
-                  </li>
-                ))}
-              </ul>
-            )}
-          </Card>
         </div>
       </div>
     </div>

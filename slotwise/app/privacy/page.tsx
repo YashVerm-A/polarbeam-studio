@@ -37,7 +37,7 @@ export default function PrivacyPage() {
           </li>
           <li>
             <strong>Business data:</strong> services, staff, working hours, bookings, customers,
-            payments, and message logs stored for each business in its own dedicated deployment.
+            and payment records stored for each business in its own dedicated deployment.
           </li>
           <li>
             <strong>Technical data:</strong> IP address and request metadata used briefly in memory
@@ -51,7 +51,7 @@ export default function PrivacyPage() {
         <ul className="mt-2 list-disc space-y-1.5 pl-5">
           <li>To reply to setup requests and prepare quotes.</li>
           <li>To configure, operate, secure, and support a business&apos;s SlotWise deployment.</li>
-          <li>To send booking confirmations, reminders, and service messages on behalf of a business.</li>
+          <li>To show booking confirmations, receipts, and appointment details to customers.</li>
           <li>To process deposits and payments through the business&apos;s own payment gateway account.</li>
           <li>To meet legal, tax, and accounting obligations.</li>
         </ul>
@@ -71,7 +71,6 @@ export default function PrivacyPage() {
           <li><strong>Neon</strong> — managed PostgreSQL database hosting.</li>
           <li><strong>Brevo</strong> — email delivery for setup-request notifications.</li>
           <li><strong>Razorpay</strong> — payment processing in the business&apos;s own account, when enabled.</li>
-          <li><strong>Meta WhatsApp Cloud API</strong> — WhatsApp messages, when enabled.</li>
           <li><strong>OpenAI or Anthropic</strong> — AI assistant replies, only when enabled by the business.</li>
           <li><strong>Cloudflare</strong> — DNS for custom domains.</li>
         </ul>

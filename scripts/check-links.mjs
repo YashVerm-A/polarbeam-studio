@@ -109,11 +109,7 @@ for (const file of htmlFiles) {
   const html = await readFile(file, "utf8");
   for (const rawValue of extractAttributes(html)) {
     const value = rawValue.trim();
-    if (
-      !value ||
-      value === "#" ||
-      /^(?:mailto|tel|javascript|data|blob|about|whatsapp):/i.test(value)
-    ) {
+    if (!value || value === "#" || /^(?:mailto|tel|javascript|data|blob|about):/i.test(value)) {
       continue;
     }
 

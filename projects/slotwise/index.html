@@ -4,11 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>SlotWise — Appointments, payments and follow-ups | {{STUDIO_SHORT}} Studio</title>
-  <meta name="description" content="SlotWise is a multi-tenant booking platform for Indian salons, clinics, gyms and studios. Branded booking page, Hinglish AI assistant, UPI deposits, no-show risk, WhatsApp reminders and analytics. Runs with zero API keys.">
+  <meta name="description" content="SlotWise is a multi-tenant booking platform for Indian salons, clinics, gyms and studios. Branded booking page, Hinglish AI assistant, UPI deposits, no-show risk and analytics. Done-for-you launch plans from ₹4,999 setup + ₹1,499/month.">
   <meta name="author" content="{{FOUNDER}}">
   <link rel="canonical" href="{{SITE_URL}}/projects/slotwise/">
-  <meta property="og:title" content="SlotWise — Appointments, payments and follow-ups | {{STUDIO_SHORT}} Studio">
-  <meta property="og:description" content="SlotWise is a multi-tenant booking platform for Indian salons, clinics, gyms and studios. Branded booking page, Hinglish AI assistant, UPI deposits, no-show risk, WhatsApp reminders and analytics. Runs with zero API keys.">
+  <meta property="og:title" content="SlotWise — Appointments, payments and an AI front desk | {{STUDIO_SHORT}} Studio">
+  <meta property="og:description" content="SlotWise is a multi-tenant booking platform for Indian salons, clinics, gyms and studios. Branded booking page, Hinglish AI assistant, UPI deposits, no-show risk and analytics. Done-for-you launch plans from ₹4,999 setup + ₹1,499/month.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="{{SITE_URL}}/projects/slotwise/">
   <meta property="og:image" content="{{SITE_URL}}/assets/og-polarbeam.jpg">
@@ -224,9 +224,9 @@
       <p class="eyebrow"><span class="num">07</span> Full-stack SaaS · Self-hosted demo</p>
       <h1 id="title">Slot<span>Wise</span></h1>
       <p class="hero-lede">
-        Appointments, payments and follow-ups for Indian service businesses.
+        Appointments, payments and an AI front desk for Indian service businesses.
         A branded booking page, a <strong>Hinglish-speaking AI receptionist</strong>,
-        UPI deposits, no-show risk and WhatsApp reminders — in one multi-tenant app.
+        UPI deposits, no-show risk and owner analytics — in one multi-tenant app.
       </p>
       <div class="chips" aria-label="Technology">
         <span class="chip">Next.js 14</span>
@@ -234,7 +234,7 @@
         <span class="chip">PostgreSQL + Prisma</span>
         <span class="chip">Auth.js</span>
         <span class="chip">Razorpay / UPI</span>
-        <span class="chip">WhatsApp Cloud API</span>
+        <span class="chip">OpenAI / Anthropic</span>
         <span class="chip">Tool-calling AI</span>
       </div>
       <div class="hero-actions">
@@ -252,7 +252,7 @@
       <div class="stats-inner" aria-label="Project facts">
         <div class="stat"><b>2</b><span>demo tenants</span></div>
         <div class="stat"><b>6 wks</b><span>seeded history</span></div>
-        <div class="stat"><b>48</b><span>automated tests</span></div>
+        <div class="stat"><b>79</b><span>automated tests</span></div>
         <div class="stat"><b>0</b><span>API keys needed</span></div>
       </div>
     </div>
@@ -261,8 +261,8 @@
       <div class="section-head">
         <h2 id="build-title">A booking page is the easy part.</h2>
         <div>
-          <p>A salon loses money in three places: no-shows, staff time spent confirming appointments, and a WhatsApp inbox nobody answers. SlotWise fixes all three from one booking page — then shows the owner what happened.</p>
-          <p>Every external service has a mock path, so the whole product can be reviewed offline. Razorpay, WhatsApp and real LLM providers switch on with environment variables; the business logic is the same in both modes.</p>
+          <p>A salon loses money in three places: no-shows, staff time spent confirming appointments, and booking enquiries nobody answers after hours. SlotWise fixes all three from one booking page — then shows the owner what happened.</p>
+          <p>Every external service has a mock path, so the whole product can be reviewed offline. Razorpay and real LLM providers switch on with environment variables; the business logic is the same in both modes.</p>
         </div>
       </div>
 
@@ -280,12 +280,12 @@
         <article class="feature">
           <p class="feature-num">03 / NO-SHOW RISK</p>
           <h3>Explainable, not a black box.</h3>
-          <p>First visit, short notice, evening slot, Monday, prior no-shows and completed visits produce a score with human-readable reasons. High risk forces at least a 20% deposit and an extra reminder. The interface can be swapped for a trained model later.</p>
+          <p>First visit, short notice, evening slot, Monday, prior no-shows and completed visits produce a score with human-readable reasons. High risk forces at least a 20% deposit. The interface can be swapped for a trained model later.</p>
         </article>
         <article class="feature">
-          <p class="feature-num">04 / WHATSAPP</p>
-          <h3>Follow-up that runs itself.</h3>
-          <p>Confirmation, 24-hour and 2-hour reminders, review request and 45-day win-back are queued from booking events and dispatched by a cron route. Opt-out keywords cancel queued messages. Every send lands in one log — mocked or live.</p>
+          <p class="feature-num">04 / HOLD EXPIRY</p>
+          <h3>Abandoned checkouts release the slot.</h3>
+          <p>Unpaid bookings hold the slot for 15 minutes. A scheduled maintenance route expires stale holds under a Postgres advisory lock, so overlapping runs skip instead of racing and the calendar stays accurate.</p>
         </article>
         <article class="feature">
           <p class="feature-num">05 / PAYMENTS</p>
@@ -311,7 +311,7 @@
           <a href="../../assets/slotwise/confirmation.webp" aria-label="Open full booking confirmation screenshot">
             <img src="../../assets/slotwise/confirmation.webp" width="1440" height="1000" loading="lazy" alt="Booking confirmation page showing the captured mock deposit, appointment summary and cancellation policy">
           </a>
-          <figcaption><b>Confirmation.</b> The deposit is captured, the WhatsApp confirmation is queued, and the receipt, calendar file and policy are all on one page.</figcaption>
+          <figcaption><b>Confirmation.</b> The deposit is captured, the confirmation page and booking reference are ready, and the receipt, calendar file and policy are all on one page.</figcaption>
         </figure>
         <figure>
           <a href="../../assets/slotwise/assistant-hinglish.webp" aria-label="Open full Hinglish assistant screenshot">
@@ -329,25 +329,19 @@
           <a href="../../assets/slotwise/dashboard-today.webp" aria-label="Open full owner dashboard screenshot">
             <img src="../../assets/slotwise/dashboard-today.webp" width="1440" height="1000" loading="lazy" alt="Owner dashboard showing today's calendar, revenue, bookings and risk badges">
           </a>
-          <figcaption><b>Owner, today.</b> Calendar, money, next appointments and the message queue on one screen — built for a phone at the front desk.</figcaption>
+          <figcaption><b>Owner, today.</b> Calendar, money and next appointments on one screen — built for a phone at the front desk.</figcaption>
         </figure>
         <figure>
           <a href="../../assets/slotwise/bookings-risk.webp" aria-label="Open full bookings and risk screenshot">
             <img src="../../assets/slotwise/bookings-risk.webp" width="1440" height="1000" loading="lazy" alt="Bookings table filtered to a customer with a High risk badge and risk reasons">
           </a>
-          <figcaption><b>Risk badge.</b> The score and reasons are visible on the booking; high risk changes the deposit and reminder behaviour.</figcaption>
+          <figcaption><b>Risk badge.</b> The score and reasons are visible on the booking; high risk changes the deposit requirement.</figcaption>
         </figure>
         <figure>
           <a href="../../assets/slotwise/analytics.webp" aria-label="Open full analytics screenshot">
             <img src="../../assets/slotwise/analytics.webp" width="1440" height="1000" loading="lazy" alt="Analytics charts for revenue, bookings per day, top services and peak hours">
           </a>
           <figcaption><b>Analytics.</b> Revenue, bookings per day, top services, repeat rate, no-show rate and peak hours from real bookings.</figcaption>
-        </figure>
-        <figure class="wide">
-          <a href="../../assets/slotwise/whatsapp.webp" aria-label="Open full WhatsApp log screenshot">
-            <img src="../../assets/slotwise/whatsapp.webp" width="1440" height="1000" loading="lazy" alt="WhatsApp message log and simulator showing queued and mocked reminders">
-          </a>
-          <figcaption><b>WhatsApp log.</b> Confirmations, reminders, reviews and win-backs queued automatically; the simulator answers without a Meta account.</figcaption>
         </figure>
       </div>
 
@@ -364,7 +358,7 @@
     <section class="block wrap" id="run" aria-labelledby="run-title">
       <div class="section-head">
         <h2 id="run-title">Run it in five commands.</h2>
-        <p>Requires Docker Desktop. No Node, database, Razorpay account or WhatsApp credentials are needed. On first boot the container migrates, seeds both demo businesses and starts Next.js.</p>
+        <p>Requires Docker Desktop. No Node, database, Razorpay account or AI provider keys are needed. On first boot the container migrates, seeds both demo businesses and starts Next.js.</p>
       </div>
 
       <div class="run-panel">
@@ -400,10 +394,10 @@ open http://localhost:3100/login</pre>
 
       <div class="deploy-band">
         <div>
-          <h3>Want it hosted?</h3>
-          <p>The repo includes a <code>render.yaml</code> blueprint: one Docker web service plus Postgres. Free tier sleeps after 15 minutes and the free database expires after 30 days; point it at Neon or upgrade for a permanent demo.</p>
+          <h3>Done-for-you setup, from ₹4,999.</h3>
+          <p>Starter ₹1,499/mo + ₹4,999 setup, Growth ₹2,999/mo + ₹9,999 setup, Multi-site ₹4,999/mo + ₹19,999 setup. GST extra; Razorpay fees at cost. The public demo runs free on Render + Neon; every paying client gets a dedicated paid deployment and onboarding.</p>
         </div>
-        <a class="btn btn-solid" href="https://render.com/deploy?repo={{REPO_URL}}" target="_blank" rel="noopener">Deploy on Render <span aria-hidden="true">↗</span></a>
+        <a class="btn btn-solid" href="mailto:{{EMAIL}}?subject=SlotWise%20setup">Book a setup call <span aria-hidden="true">→</span></a>
       </div>
     </section>
 
@@ -419,7 +413,7 @@ open http://localhost:3100/login</pre>
         </div>
         <div class="layer">
           <h3>Assistant + automation</h3>
-          <p><code>lib/ai</code> shares one tool schema across the mock, OpenAI and Anthropic providers. <code>lib/jobs</code> queues reminders, reviews and win-backs; <code>lib/whatsapp</code> owns templates and inbound parsing.</p>
+          <p><code>lib/ai</code> shares one tool schema across the mock, OpenAI and Anthropic providers. <code>lib/jobs</code> expires unpaid holds under an advisory lock; <code>/api/cron/maintenance</code> runs it on a schedule.</p>
         </div>
         <div class="layer">
           <h3>Risk + money</h3>
@@ -427,15 +421,15 @@ open http://localhost:3100/login</pre>
         </div>
         <div class="layer">
           <h3>Data</h3>
-          <p>PostgreSQL 16 via Prisma. Tenant, customer, booking, payment, message and AI tables are indexed; the exclusion constraint guards staff time at the database level.</p>
+          <p>PostgreSQL 16 via Prisma. Tenant, customer, booking, payment and AI tables are indexed; the exclusion constraint guards staff time at the database level.</p>
         </div>
         <div class="layer">
           <h3>Tests</h3>
-          <p>27 unit tests for slots, risk, time and opt-out rules. 19 integration tests for tenant isolation, the double-booking race, WhatsApp lifecycle and the mock assistant. 2 Playwright journeys.</p>
+          <p>39 unit tests for slots, risk, time and pricing rules. 35 integration tests for tenant isolation, the double-booking race, hold expiry and the mock assistant. 5 Playwright journeys.</p>
         </div>
         <div class="layer">
           <h3>Ops</h3>
-          <p>Dockerfile, compose with a Postgres healthcheck, entrypoint migration and conditional seed. A cron route dispatches due messages and expires unpaid holds.</p>
+          <p>Dockerfile, compose with a Postgres healthcheck, entrypoint migration and conditional seed. A maintenance cron route expires unpaid holds and skips overlapping runs with a Postgres advisory lock.</p>
         </div>
       </div>
     </section>
@@ -444,7 +438,7 @@ open http://localhost:3100/login</pre>
       <div class="close-inner">
         <div>
           <h2 id="close-title">Your booking page, receptionist and no-show insurance.</h2>
-          <p>Setup is done for the client: services, staff, hours, deposit policy, WhatsApp templates, one test booking and training. Monthly keeps the reminders and analytics running.</p>
+          <p>Setup is done for the client: services, staff, hours, deposit policy, dashboard configuration, one test booking and training. Monthly keeps the platform, updates and analytics running.</p>
         </div>
         <a class="btn btn-solid" href="mailto:{{EMAIL}}?subject=SlotWise%20for%20my%20business">Talk about your business <span aria-hidden="true">→</span></a>
       </div>

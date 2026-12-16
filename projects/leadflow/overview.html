@@ -6,7 +6,7 @@
     <title>LeadFlow — case study | {{STUDIO_SHORT}} Studio</title>
     <meta
       name="description"
-      content="A visible lead-routing pipeline with four stages, four real output formats and a zero-cost Google Apps Script deployment. Built by {{STUDIO_SHORT}} Studio."
+      content="A visible lead-routing pipeline with four stages, three real output formats and a zero-cost Google Apps Script deployment. Built by {{STUDIO_SHORT}} Studio."
     />
     <meta name="author" content="{{FOUNDER}}" />
     <meta name="robots" content="index,follow" />
@@ -15,7 +15,7 @@
     <meta property="og:title" content="LeadFlow — case study | {{STUDIO_SHORT}} Studio" />
     <meta
       property="og:description"
-      content="A visible lead-routing pipeline with four stages, four real output formats and a zero-cost Google Apps Script deployment. Built by {{STUDIO_SHORT}} Studio."
+      content="A visible lead-routing pipeline with four stages, three real output formats and a zero-cost Google Apps Script deployment. Built by {{STUDIO_SHORT}} Studio."
     />
     <meta property="og:type" content="article" />
     <meta property="og:url" content="{{SITE_URL}}/projects/leadflow/overview.html" />
@@ -42,7 +42,7 @@
         "@type": "CreativeWork",
         "name": "LeadFlow",
         "headline": "LeadFlow — A form-to-notification pipeline with every step visible.",
-        "description": "A visible lead-routing pipeline with four stages, four real output formats and a zero-cost Google Apps Script deployment. Built by {{STUDIO_SHORT}} Studio.",
+        "description": "A visible lead-routing pipeline with four stages, three real output formats and a zero-cost Google Apps Script deployment. Built by {{STUDIO_SHORT}} Studio.",
         "url": "{{SITE_URL}}/projects/leadflow/overview.html",
         "image": "{{SITE_URL}}/assets/shots/leadflow.jpg",
         "datePublished": "2026-12-12",
@@ -103,8 +103,8 @@
             <p class="lede">
               LeadFlow is a working simulation of the automation stack a small business actually
               needs: capture, validate, route, notify. Every lead runs through a visible four-step
-              pipeline, then produces the exact sheet row, email, WhatsApp message and webhook JSON
-              it would send in production.
+              pipeline, then produces the exact sheet row, email and webhook JSON it would send in
+              production.
             </p>
             <div class="hero-actions">
               <a class="btn btn-cobalt" href="./"
@@ -150,7 +150,7 @@
 
         <div class="stat-band" role="list" aria-label="Project at a glance">
           <div role="listitem"><strong>4</strong><span>pipeline stages</span></div>
-          <div role="listitem"><strong>4</strong><span>output formats</span></div>
+          <div role="listitem"><strong>3</strong><span>output formats</span></div>
           <div role="listitem"><strong>₹0</strong><span>monthly stack cost</span></div>
         </div>
       </div>
@@ -229,11 +229,8 @@
             <li class="feature">
               <span class="feature-num" aria-hidden="true">04</span>
               <div>
-                <h3>Four production outputs</h3>
-                <p>
-                  See the exact Sheet row, email, WhatsApp text and webhook JSON before wiring
-                  anything up.
-                </p>
+                <h3>Three production outputs</h3>
+                <p>See the exact Sheet row, email and webhook JSON before wiring anything up.</p>
               </div>
             </li>
             <li class="feature">
@@ -298,8 +295,8 @@
                 <div>
                   <h3>Produce the artefacts</h3>
                   <p>
-                    Build the sheet row, email subject and body, WhatsApp text and webhook JSON from
-                    a single payload.
+                    Build the sheet row, email subject and body, and webhook JSON from a single
+                    payload.
                   </p>
                 </div>
               </li>
@@ -308,8 +305,8 @@
                 <div>
                   <h3>Deploy the same flow</h3>
                   <p>
-                    The included Code.gs writes to Google Sheets, sends MailApp email and optionally
-                    calls the WhatsApp Cloud API.
+                    The included Code.gs writes to Google Sheets and sends MailApp email from the
+                    same payload.
                   </p>
                 </div>
               </li>
@@ -337,10 +334,7 @@
             <li class="stack-item">
               <span>Backend</span><strong>Google Apps Script + Google Sheets</strong>
             </li>
-            <li class="stack-item">
-              <span>Notifications</span
-              ><strong>Gmail via MailApp, optional WhatsApp Cloud API</strong>
-            </li>
+            <li class="stack-item"><span>Notifications</span><strong>Gmail via MailApp</strong></li>
             <li class="stack-item">
               <span>Extras</span><strong>Webhook JSON, localStorage run log, no server</strong>
             </li>
@@ -398,13 +392,7 @@
             <h2>Have a system like this to build?</h2>
           </div>
           <div class="contact-actions">
-            <a
-              class="btn btn-solid"
-              href="https://wa.me/{{WHATSAPP_DIGITS}}?text=Hi%20Yash%2C%20I%20saw%20the%20LeadFlow%20case%20study%20and%20want%20to%20talk%20about%20a%20project."
-              target="_blank"
-              rel="noopener"
-              >WhatsApp Yash</a
-            >
+            <a class="btn btn-solid" href="tel:+{{PHONE_DIGITS}}">Call Yash</a>
             <a class="btn btn-line" href="mailto:{{EMAIL}}?subject=Project%20enquiry">Email Yash</a>
           </div>
         </div>
@@ -440,9 +428,7 @@
           <p>© 2026 {{STUDIO_SHORT}} Studio · Freelance practice of {{FOUNDER}}</p>
           <p>
             <a href="mailto:{{EMAIL}}">{{EMAIL}}</a> ·
-            <a href="https://wa.me/{{WHATSAPP_DIGITS}}" target="_blank" rel="noopener"
-              >{{WHATSAPP_DISPLAY}}</a
-            >
+            <a href="tel:+{{PHONE_DIGITS}}">{{PHONE_DISPLAY}}</a>
             · India, working worldwide
           </p>
         </div>

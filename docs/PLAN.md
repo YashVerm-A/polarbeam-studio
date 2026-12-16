@@ -39,10 +39,10 @@ Working tree clean. No remote yet — the new `polarbeam-studio` repository must
 
 1. **The site is static, not a Vite SPA.** I will keep the existing design and pages. I will add a deterministic static build that writes `dist/`, use Vite only as the local development server, and use the Cloudflare Pages “Vite” preset with the custom build command. This avoids rewriting working demos.
 2. **Display name:** `Polarbeam Studio` (the spelling in the latest brief). The short wordmark name is `Polarbeam`.
-3. **Public identity:** `https://polarbeam.dev`, `hello@polarbeam.dev`, and the existing public WhatsApp number. The number will be flagged for a final decision because it is personal contact data.
-4. **One source of truth:** `site.config.mjs` holds the studio name, domain, email, WhatsApp details, founder, location, and repository URL. Public pages use `{{TOKEN}}` placeholders replaced by the build and the dev server.
+3. **Public identity:** `https://polarbeam.dev`, `hello@polarbeam.dev`, and the existing public phone number. The number was flagged for a final decision because it is personal contact data.
+4. **One source of truth:** `site.config.mjs` holds the studio name, domain, email, phone details, founder, location, and repository URL. Public pages use `{{TOKEN}}` placeholders replaced by the build and the dev server.
 5. **SlotWise stays a real subproject.** Its source remains under `slotwise/` with generated dependencies, build output, local databases, and env files removed. The static site build does not include it. It keeps its own pnpm lockfile because it is a separate application.
-6. **No third-party contact form.** The existing form composes a WhatsApp or email message in the browser. No endpoint, tracker, cookie, or analytics will be added. The “zero servers and zero trackers” claim remains true for the static site.
+6. **Contact form:** originally planned as a browser-only composer; production now uses a Cloudflare Pages Function at `/api/contact` backed by Brevo, with email and phone fallbacks. No tracker, cookie, or analytics was added.
 7. **No license is chosen.** The repository will say “All rights reserved.” A license remains a user decision.
 8. **No remote push.** The new GitHub repository does not exist yet. I will not create it, push to the old repository, or call destructive APIs. I will print the exact commands.
 9. **Node/npm:** Node 22 and npm. Cloudflare Pages will use `NODE_VERSION=22`.

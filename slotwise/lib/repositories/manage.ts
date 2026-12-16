@@ -38,7 +38,6 @@ type SettingsInput = {
   depositPercent: number;
   cancellationWindowHours: number;
   refundPolicy: string;
-  whatsappDisplayPhone?: string;
   faqs: { question: string; answer: string }[];
 };
 
@@ -188,7 +187,6 @@ export async function updateSettings(tenantId: string, input: SettingsInput) {
       depositPercent: input.depositPercent,
       cancellationWindowHours: input.cancellationWindowHours,
       refundPolicy: input.refundPolicy,
-      whatsappDisplayPhone: input.whatsappDisplayPhone || null,
       faqs: input.faqs as Prisma.InputJsonValue,
     },
   });

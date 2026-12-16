@@ -56,7 +56,7 @@ export async function GET(request: NextRequest) {
 
 export async function POST() {
   return Response.json(
-    { error: "Manual booking creation from the dashboard is not enabled in this build. Use the public page or the WhatsApp simulator." },
+    { error: "Manual booking creation from the dashboard is not enabled in this build. Use the public booking page." },
     { status: 405 },
   );
 }

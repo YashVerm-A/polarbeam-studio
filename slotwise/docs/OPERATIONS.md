@@ -12,7 +12,7 @@ Audience: Polarbeam Studio operator. Covers the free demo/sales deployment and p
 | --- | --- |
 | Web | Render free Docker service (`slotwise/`), health `/api/health`, region Singapore |
 | Database | Neon free Postgres (permanent, 1 GB, 100 CU-hours/project/month, 6-hour restore history) |
-| Keepalive | GitHub Actions `slotwise-keepalive.yml`: `/api/ping` every 10 min (does **not** touch the DB), `/api/cron/messages` every 30 min |
+| Keepalive | GitHub Actions `slotwise-keepalive.yml`: `/api/ping` every 10 min (does **not** touch the DB), `/api/cron/maintenance` every 30 min |
 | Backup | GitHub Actions `slotwise-backup.yml`: nightly encrypted `pg_dump` artifact (7-day retention) |
 | DNS | Cloudflare `slotwise` CNAME → Render hostname, DNS-only (grey cloud) |
 
@@ -58,14 +58,14 @@ Render web `0.5c-512mb` (~$7), Render Postgres `0.1c-256mb` (~$6), Render cron (
 
 - `/api/health` — DB check; used by Render, Docker, and uptime monitors. Returns 503 on DB failure.
 - `/api/ping` — DB-free liveness; used by the 10-minute keepalive.
-- `/api/cron/messages` — requires `Authorization: Bearer $CRON_SECRET`; returns 401 without it. Concurrent runs are skipped via Postgres advisory lock (`{ ok: true, skipped: true }`).
+- `/api/cron/maintenance` — requires `Authorization: Bearer $CRON_SECRET`; returns 401 without it. Concurrent runs are skipped via Postgres advisory lock (`{ ok: true, skipped: true }`).
 - GitHub Actions failure emails for keepalive/cron and backup.
 - Client stacks: add UptimeRobot (free) HTTP(s) monitor on `https://<domain>/api/health` every 5 minutes, alert to `hello@polarbeam.dev`; enable Render deploy-failure and service-unhealthy notifications.
 - Demo relies on Actions failure emails plus a daily check (the backup workflow fails if the dump fails).
 
 Weekly operator check:
 
-- [ ] Any failed messages in the dashboard or backup/cron failures in Actions.
+- [ ] Backup/cron failures in Actions and failed deployments.
 - [ ] Pending payments or expired holds behaving correctly.
 - [ ] Neon usage (storage < 1 GB, compute < 100 CU-hours); Render instance hours.
 - [ ] Leads received and replied to (`pnpm leads:list`).
@@ -136,7 +136,7 @@ Store backups encrypted outside the public repo (password manager attachment or 
 
 1. **Acknowledge** — note time, affected stack, symptom, and whether customer data or payments are involved.
 2. **Contain** — if credentials are suspected leaked, rotate them immediately (section 7); if abuse, disable the affected route/user or suspend the deployment.
-3. **Diagnose** — check Render events/logs, `/api/health`, Neon/Render metrics, recent deploys, failed messages, webhook logs.
+3. **Diagnose** — check Render events/logs, `/api/health`, Neon/Render metrics, recent deploys, webhook logs.
 4. **Recover** — roll back to the previous Render deploy or restore from backup (section 5). Prefer restoring to a new DB and switching `DATABASE_URL`.
 5. **Communicate** — tell affected client(s) within 24 hours with facts, impact, and next update time. For personal-data breaches, follow applicable Indian legal notification requirements with the client.
 6. **Review** — write a short post-incident note (no secrets/PII) with root cause and follow-up actions.
@@ -147,8 +147,7 @@ Common issues:
 - **`/api/health` 503** — DB unreachable; check Neon/Render status, connection limit, `DATABASE_URL` (direct vs pooled), suspended DB.
 - **Cron 401** — `SLOTWISE_CRON_SECRET` does not match Render `CRON_SECRET`; update both together.
 - **Cron returns `skipped: true`** — another run holds the advisory lock; normal, check again in 10 minutes.
-- **Messages queued but not sent** — dashboard Messages page shows `FAILED` with reason; check WhatsApp mode/token/template approval.
-- **Lead email missing** — lead is in DB: `pnpm leads:list`; check Brevo key, sender verification, and `LEAD_NOTIFY_EMAIL`.
+- **Lead email missing** — lead is in DB: `pnpm leads:list`; check Brevo key, sender verification, and `LEAD_NOTIFY_EMAIL` (stored leads remain safe in Postgres).
 
 ## 7. Key rotation
 
@@ -159,7 +158,6 @@ Rotate without code changes:
 - `BREVO_API_KEY`: create a new transactional-only key in Brevo → update Render env → redeploy → revoke old key.
 - `DATABASE_URL` / DB password: rotate in Neon/Render → update Render env → redeploy.
 - Razorpay keys/webhook secret: rotate in Razorpay dashboard → update Render env → update webhook secret → redeploy; verify with a small test payment/refund.
-- WhatsApp tokens: generate new system-user token in Meta → update Render env → redeploy; rotate app secret if webhook signature failures are suspected.
 - `SLOTWISE_BACKUP_PASSPHRASE`: update GitHub secret; take a fresh backup and test decrypt before relying on it.
 
 Never commit secrets. If a secret is ever committed or shared in plain text, rotate it immediately and remove it from the repo (assume it is compromised even after history rewrite).
@@ -175,7 +173,7 @@ Never commit secrets. If a secret is ever committed or shared in plain text, rot
 
 1. Confirm cancellation in writing (30 days' notice) and final invoice.
 2. Export the client's data: `pg_dump` custom/plain format + CSV exports as agreed in the quote; deliver via secure link to the owner.
-3. Ask the client to remove any Polarbeam webhook endpoints/keys from their Razorpay/Meta/AI accounts and revoke our access.
+3. Ask the client to remove any Polarbeam webhook endpoints/keys from their Razorpay/AI accounts and revoke our access.
 4. Suspend the Render web service and cron job (stops billing and traffic).
 5. Keep the database and final backup for the agreed retention window (default 30 days unless the contract says otherwise).
 6. After the retention window and written confirmation, delete the Render service, database, cron job, DNS records, and any local backups. Document deletion dates.

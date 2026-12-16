@@ -15,7 +15,7 @@ import type { AssistantLanguage, AssistantSessionState } from "@/lib/ai/types";
 
 export type MockTurnInput = {
   tenant: Tenant;
-  channel: "WEB" | "WHATSAPP";
+  channel: "WEB";
   message: string;
   state: AssistantSessionState;
   handedOff: boolean;
@@ -43,7 +43,7 @@ type Ctx = {
   text: string;
   lower: string;
   now: Date;
-  channel: "WEB" | "WHATSAPP";
+  channel: "WEB";
 };
 
 type OfferedSlot = { startAt: string; staffId: string; label: string };
@@ -550,9 +550,9 @@ function askNameReply(lang: AssistantLanguage) {
 function askPhoneReply(lang: AssistantLanguage) {
   return t(
     lang,
-    "Share your 10-digit mobile number for the confirmation and reminders.",
-    "कन्फर्मेशन और रिमाइंडर के लिए अपना 10 अंकों का मोबाइल नंबर दें।",
-    "Confirmation aur reminders ke liye apna 10-digit mobile number share karein.",
+    "Share your 10-digit mobile number to complete the booking.",
+    "बुकिंग पूरी करने के लिए अपना 10 अंकों का मोबाइल नंबर दें।",
+    "Booking poori karne ke liye apna 10-digit mobile number share karein.",
   );
 }
 
@@ -1012,7 +1012,7 @@ export async function runMockAssistant(input: MockTurnInput): Promise<MockTurnRe
           startAt: ctx.state.pendingStartAt,
           name: ctx.state.name,
           phone: ctx.state.phone,
-          source: input.channel === "WHATSAPP" ? "WHATSAPP" : "AI",
+          source: "AI",
         });
 
         const when = slotDateTime(booking.startAt.toISOString(), ctx.tenant);
@@ -1033,9 +1033,9 @@ export async function runMockAssistant(input: MockTurnInput): Promise<MockTurnRe
             )
           : t(
               language,
-              `Confirmed! ${booking.service.name} with ${booking.staff.name} on ${when}. A WhatsApp confirmation is on its way.`,
-              `कन्फर्म! ${booking.service.name}, ${when}. WhatsApp पर कन्फर्मेशन भेजा जा रहा है।`,
-              `Confirm! ${booking.service.name}, ${when}. WhatsApp par confirmation bheja ja raha hai.`,
+              `Confirmed! ${booking.service.name} with ${booking.staff.name} on ${when}. Your booking is saved.`,
+              `कन्फर्म! ${booking.service.name}, ${when}. आपकी बुकिंग सेव हो गई है।`,
+              `Confirm! ${booking.service.name}, ${when}. Aapki booking save ho gayi hai.`,
             );
 
         const savedPhone = ctx.state.phone;
@@ -1361,9 +1361,9 @@ export async function runMockAssistant(input: MockTurnInput): Promise<MockTurnRe
           ctx,
           t(
             language,
-            `Done — moved to ${slotDateTime(booking.startAt.toISOString(), ctx.tenant)}. A fresh reminder will be sent on WhatsApp.`,
-            `हो गया — ${slotDateTime(booking.startAt.toISOString(), ctx.tenant)} पर बदल दिया। WhatsApp पर नया रिमाइंडर आएगा।`,
-            `Ho gaya — ${slotDateTime(booking.startAt.toISOString(), ctx.tenant)} par move kar diya. WhatsApp par naya reminder aayega.`,
+            `Done — moved to ${slotDateTime(booking.startAt.toISOString(), ctx.tenant)}. Your booking is updated.`,
+            `हो गया — ${slotDateTime(booking.startAt.toISOString(), ctx.tenant)} पर बदल दिया। आपकी बुकिंग अपडेट हो गई है।`,
+            `Ho gaya — ${slotDateTime(booking.startAt.toISOString(), ctx.tenant)} par move kar diya. Aapki booking update ho gayi hai.`,
           ),
           [t(language, "Done", "ठीक है", "Done")],
         );

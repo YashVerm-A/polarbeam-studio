@@ -1,4 +1,4 @@
-import type { BookingStatus, MessageStatus, Prisma } from "@prisma/client";
+import type { BookingStatus, Prisma } from "@prisma/client";
 import { prisma } from "@/lib/db";
 
 const bookingInclude = {
@@ -216,22 +216,6 @@ export async function listBookingsForStaffRange(tenantId: string, staffIds: stri
       status: true,
       paymentDueAt: true,
     },
-  });
-}
-
-export async function listMessages(
-  tenantId: string,
-  filters: { status?: MessageStatus[]; kind?: string; take?: number } = {},
-) {
-  return prisma.message.findMany({
-    where: {
-      tenantId,
-      ...(filters.status?.length ? { status: { in: filters.status } } : {}),
-      ...(filters.kind ? { kind: filters.kind as never } : {}),
-    },
-    include: { customer: true, booking: { include: { service: true } } },
-    orderBy: [{ createdAt: "desc" }],
-    take: filters.take ?? 100,
   });
 }
 

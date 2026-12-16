@@ -15,25 +15,27 @@ test.describe("sales site and setup requests", () => {
 
     try {
       await page.goto("/");
+      await expect(page.locator("body")).not.toContainText(/whatsapp|wa\.me/i);
       await expect(page.getByRole("link", { name: /start setup/i }).first()).toBeVisible();
-      await expect(page.getByText("₹2,499").first()).toBeVisible();
+      await expect(page.getByText("₹1,499").first()).toBeVisible();
+      await expect(page.getByText("₹2,999").first()).toBeVisible();
       await expect(page.getByText("₹4,999").first()).toBeVisible();
-      await expect(page.getByText("₹9,999").first()).toBeVisible();
 
       await page.goto("/start?plan=growth");
+      await expect(page.locator("body")).not.toContainText(/whatsapp|wa\.me/i);
       await expect(page.getByRole("heading", { level: 1 })).toContainText("Tell us about your business.");
       await expect(page.locator('input[name="plan"][value="growth"]')).toBeChecked();
 
       await page.getByLabel("Your name").fill("E2E Lead");
       await page.getByLabel("Business name").fill(`E2E Salon ${suffix}`);
-      await page.getByLabel("WhatsApp phone number").fill(phone);
+      await page.getByLabel("Phone number").fill(phone);
       await page.getByLabel(/^Email/).fill(email);
       await page.getByLabel(/^City/).fill("Pune");
       await page.getByLabel("Business type").selectOption("salon");
       await page.getByLabel("Locations").fill("2");
       await page
         .getByLabel(/Anything we should know/)
-        .fill("Two chairs. Looking for WhatsApp reminders and UPI deposits.");
+        .fill("Two chairs. Looking for online booking and UPI deposits.");
       await page.getByRole("checkbox", { name: /privacy policy/i }).check();
       await page.getByTestId("lead-submit").click();
 

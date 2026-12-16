@@ -1,11 +1,11 @@
 /**
  * LeadFlow — zero-cost lead routing backend
- * Google Apps Script + Google Sheets + email (WhatsApp optional)
+ * Google Apps Script + Google Sheets + email
  *
  * Setup:
  * 1. Create a Google Sheet. Add a tab named "Leads" (or change SHEET_NAME below).
  * 2. Extensions → Apps Script. Replace the default file with this code.
- * 3. Set NOTIFY_EMAIL. Leave WhatsApp blank to run email-only.
+ * 3. Set NOTIFY_EMAIL to the inbox that should receive lead alerts.
  * 4. Deploy → New deployment → Web app.
  *    Execute as: Me. Who has access: Anyone.
  * 5. Copy the web app URL into your form handler.
@@ -18,14 +18,6 @@
 const CONFIG = {
   SHEET_NAME: "Leads",
   NOTIFY_EMAIL: "hello@polarbeam.dev",
-
-  // Optional WhatsApp Cloud API alert. Leave all three blank to skip.
-  // Text alerts only work inside an open 24-hour conversation window.
-  // For business-initiated messages, use an approved template instead.
-  WHATSAPP_TO: "", // e.g. '919999999999'
-  META_TOKEN: "", // Meta developer app access token
-  META_PHONE_ID: "", // WhatsApp sender phone number ID
-  META_VERSION: "v23.0", // update to the current Graph API version
 };
 
 const HEADERS = ["received_at", "name", "email", "company", "budget", "message", "owner", "status"];
@@ -82,21 +74,7 @@ function doPost(e) {
       ].join("\n"),
     });
 
-    let whatsapp = "skipped";
-    if (CONFIG.WHATSAPP_TO && CONFIG.META_TOKEN && CONFIG.META_PHONE_ID) {
-      try {
-        sendWhatsApp(
-          `New ${route.owner} lead: ${lead.name} (${lead.budget || "budget not set"}). ` +
-            `Check the sheet.`,
-        );
-        whatsapp = "sent";
-      } catch (error) {
-        whatsapp = "failed";
-        console.error("WhatsApp alert failed", error);
-      }
-    }
-
-    return json({ ok: true, owner: route.owner, whatsapp });
+    return json({ ok: true, owner: route.owner });
   } catch (error) {
     console.error(error);
     return json({ ok: false, error: String(error) });
@@ -139,12 +117,13 @@ function isEmail(value) {
 }
 
 function routeFor(budget) {
-  if (budget.indexOf("3L+") !== -1) return { owner: "Founder", sla: "15 min" };
-  if (budget.indexOf("1–3L") !== -1 || budget.indexOf("1-3L") !== -1) {
-    return { owner: "Studio", sla: "1 hour" };
-  }
-  if (budget.indexOf("50k") !== -1) return { owner: "Sales", sla: "4 hours" };
-  return { owner: "Nurture", sla: "48 hours" };
+  const routes = {
+    "₹20k–25k": { owner: "Founder", sla: "15 min" },
+    "₹15k–20k": { owner: "Studio", sla: "1 hour" },
+    "₹10k–15k": { owner: "Sales", sla: "4 hours" },
+    "Under ₹10k": { owner: "Nurture", sla: "48 hours" },
+  };
+  return routes[budget] || routes["Under ₹10k"];
 }
 
 /* ---------- sheet ---------- */
@@ -162,30 +141,6 @@ function getSheet() {
   }
 
   return sheet;
-}
-
-/* ---------- optional WhatsApp Cloud API ---------- */
-
-function sendWhatsApp(message) {
-  const url =
-    "https://graph.facebook.com/" + CONFIG.META_VERSION + "/" + CONFIG.META_PHONE_ID + "/messages";
-
-  const response = UrlFetchApp.fetch(url, {
-    method: "post",
-    contentType: "application/json",
-    headers: { Authorization: "Bearer " + CONFIG.META_TOKEN },
-    muteHttpExceptions: true,
-    payload: JSON.stringify({
-      messaging_product: "whatsapp",
-      to: CONFIG.WHATSAPP_TO,
-      type: "text",
-      text: { body: message },
-    }),
-  });
-
-  if (response.getResponseCode() >= 300) {
-    throw new Error("WhatsApp API error: " + response.getContentText());
-  }
 }
 
 /* ---------- response ---------- */

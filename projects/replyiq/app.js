@@ -283,8 +283,8 @@
       Brief: () => "We're reviewing it with the kitchen.",
     },
     booking: {
-      Warm: () => "We're reviewing our confirmation and reminder process.",
-      Professional: () => "We are reviewing our confirmation and reminder process.",
+      Warm: () => "We're reviewing our booking confirmation and check-in process.",
+      Professional: () => "We are reviewing our booking confirmation and check-in process.",
       Brief: () => "We're fixing the booking process.",
     },
     delivery: {

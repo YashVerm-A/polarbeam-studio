@@ -53,6 +53,6 @@ export async function POST(request: NextRequest) {
       );
     }
     console.error("[leads] failed to store setup request");
-    return Response.json({ error: "Could not save your request. Please try again or WhatsApp us." }, { status: 500 });
+    return Response.json({ error: "Could not save your request. Please try again or call us." }, { status: 500 });
   }
 }

@@ -16,7 +16,7 @@ import {
   Download,
   Loader2,
   Lock,
-  MessageCircle,
+  Phone,
   ShieldCheck,
   Sparkles,
   UserRound,
@@ -622,7 +622,7 @@ export function BookingWizard({
               <ArrowLeft className="h-3.5 w-3.5" /> Change time
             </button>
             <h2 className="display text-2xl sm:text-[26px]">Almost there.</h2>
-            <p className="mt-1.5 text-sm text-muted-foreground">We'll send the confirmation and reminders on WhatsApp.</p>
+            <p className="mt-1.5 text-sm text-muted-foreground">We'll hold your slot and show your confirmation right after you book.</p>
 
             <div className="mt-5 rounded-2xl border bg-secondary/30 p-4">
               <div className="flex items-start justify-between gap-3">
@@ -779,7 +779,7 @@ export function BookingWizard({
               </span>
               <h2 className="display mt-3 text-3xl">You're booked.</h2>
               <p className="mx-auto mt-2 max-w-sm text-sm text-muted-foreground">
-                A confirmation has been queued on WhatsApp. {booking.paymentStatus !== "UNPAID" ? "Your payment is recorded." : "Pay at the counter."}
+                Your booking is confirmed. {booking.paymentStatus !== "UNPAID" ? "Your payment is recorded." : "Pay at the counter."}
               </p>
             </div>
 
@@ -824,12 +824,8 @@ export function BookingWizard({
                   <a href={`/api/public/bookings/${booking.token}/ics`}><Download className="h-3.5 w-3.5" /> Add to calendar</a>
                 </Button>
                 <Button asChild variant="ghost" size="sm">
-                  <a
-                    href={`https://wa.me/${business.phone.replace(/[^\d]/g, "").replace(/^0+/, "")}`}
-                    target="_blank"
-                    rel="noreferrer"
-                  >
-                    <MessageCircle className="h-3.5 w-3.5" /> WhatsApp us
+                  <a href={`tel:${business.phone.replace(/[^\d+]/g, "")}`}>
+                    <Phone className="h-3.5 w-3.5" /> Call us
                   </a>
                 </Button>
               </div>

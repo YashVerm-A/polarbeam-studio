@@ -50,41 +50,11 @@ enum RiskLevel {
 enum BookingSource {
   PUBLIC
   AI
-  WHATSAPP
   DASHBOARD
-}
-
-enum MessageChannel {
-  WHATSAPP
-}
-
-enum MessageDirection {
-  INBOUND
-  OUTBOUND
-}
-
-enum MessageStatus {
-  QUEUED
-  SENT
-  MOCKED
-  FAILED
-  CANCELLED
-}
-
-enum MessageKind {
-  CONFIRMATION
-  REMINDER_24H
-  REMINDER_2H
-  REMINDER_EXTRA
-  REVIEW_REQUEST
-  WINBACK
-  AUTO_REPLY
-  MANUAL
 }
 
 enum AiChannel {
   WEB
-  WHATSAPP
 }
 
 model Tenant {
@@ -105,8 +75,6 @@ model Tenant {
   depositPercent          Int      @default(20)
   cancellationWindowHours Int      @default(24)
   refundPolicy            String   @default("Cancel at least 24 hours before your appointment for a full refund of the deposit. Later cancellations are non-refundable.")
-  whatsappPhoneNumberId   String?
-  whatsappDisplayPhone    String?
   faqs                    Json     @default("[]")
   createdAt               DateTime @default(now())
   updatedAt               DateTime @updatedAt
@@ -119,7 +87,6 @@ model Tenant {
   customers    Customer[]
   bookings     Booking[]
   payments     Payment[]
-  messages     Message[]
   aiSessions   AiSession[]
   aiMessages   AiMessage[]
   webhookEvents WebhookEvent[]
@@ -224,13 +191,11 @@ model Customer {
   phone     String
   email     String?
   notes     String?
-  optOut    Boolean  @default(false)
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 
   tenant   Tenant    @relation(fields: [tenantId], references: [id], onDelete: Cascade)
   bookings Booking[]
-  messages Message[]
 
   @@unique([tenantId, phone])
   @@index([tenantId, name])
@@ -266,7 +231,6 @@ model Booking {
   service  Service  @relation(fields: [serviceId], references: [id], onDelete: Restrict)
   staff    Staff    @relation(fields: [staffId], references: [id], onDelete: Restrict)
   payments Payment[]
-  messages Message[]
 
   @@index([tenantId, startAt])
   @@index([tenantId, status])
@@ -292,32 +256,6 @@ model Payment {
 
   @@index([tenantId, bookingId])
   @@index([providerOrderId])
-}
-
-model Message {
-  id           String          @id @default(cuid())
-  tenantId     String
-  customerId   String?
-  bookingId    String?
-  kind         MessageKind
-  channel      MessageChannel  @default(WHATSAPP)
-  direction    MessageDirection @default(OUTBOUND)
-  status       MessageStatus   @default(QUEUED)
-  templateName String?
-  body         String
-  scheduledAt  DateTime?       @db.Timestamptz(3)
-  sentAt       DateTime?       @db.Timestamptz(3)
-  error        String?
-  meta         Json?
-  createdAt    DateTime        @default(now())
-
-  tenant   Tenant    @relation(fields: [tenantId], references: [id], onDelete: Cascade)
-  customer Customer? @relation(fields: [customerId], references: [id], onDelete: SetNull)
-  booking  Booking?  @relation(fields: [bookingId], references: [id], onDelete: SetNull)
-
-  @@index([tenantId, scheduledAt])
-  @@index([tenantId, createdAt])
-  @@index([bookingId])
 }
 
 model AiSession {

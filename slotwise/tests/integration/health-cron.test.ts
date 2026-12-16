@@ -3,15 +3,13 @@ import { NextRequest } from "next/server";
 
 const jobs = vi.hoisted(() => ({
   expirePendingBookings: vi.fn(async () => 2),
-  dispatchDueMessages: vi.fn(async () => 3),
-  queueWinbackMessages: vi.fn(async () => 4),
 }));
 
-vi.mock("@/lib/jobs/messages", () => jobs);
+vi.mock("@/lib/jobs/holds", () => jobs);
 
 import { GET as health } from "@/app/api/health/route";
 import { GET as ping } from "@/app/api/ping/route";
-import { GET as cron, POST as cronPost } from "@/app/api/cron/messages/route";
+import { GET as cron, POST as cronPost } from "@/app/api/cron/maintenance/route";
 import { withCronLock } from "@/lib/jobs/cron-lock";
 
 const originalSecret = process.env.CRON_SECRET;
@@ -38,8 +36,6 @@ describe("health and liveness endpoints", () => {
 describe("cron route auth and locking", () => {
   afterEach(() => {
     jobs.expirePendingBookings.mockClear();
-    jobs.dispatchDueMessages.mockClear();
-    jobs.queueWinbackMessages.mockClear();
   });
 
   afterAll(() => {
@@ -56,35 +52,36 @@ describe("cron route auth and locking", () => {
 
   it("returns 503 when CRON_SECRET is not configured", async () => {
     delete process.env.CRON_SECRET;
-    const response = await cron(request("http://localhost:3100/api/cron/messages", "anything"));
+    const response = await cron(request("http://localhost:3100/api/cron/maintenance", "anything"));
     expect(response.status).toBe(503);
-    expect(jobs.dispatchDueMessages).not.toHaveBeenCalled();
+    expect(jobs.expirePendingBookings).not.toHaveBeenCalled();
   });
 
   it("returns 401 without the bearer secret or with a wrong one", async () => {
     process.env.CRON_SECRET = "test-cron-secret";
 
-    const missing = await cron(request("http://localhost:3100/api/cron/messages"));
+    const missing = await cron(request("http://localhost:3100/api/cron/maintenance"));
     expect(missing.status).toBe(401);
 
-    const wrong = await cron(request("http://localhost:3100/api/cron/messages", "wrong-secret"));
+    const wrong = await cron(request("http://localhost:3100/api/cron/maintenance", "wrong-secret"));
     expect(wrong.status).toBe(401);
-    expect(jobs.dispatchDueMessages).not.toHaveBeenCalled();
+    expect(jobs.expirePendingBookings).not.toHaveBeenCalled();
   });
 
-  it("runs the jobs with the right secret and supports the winback flag", async () => {
+  it("runs hold expiry with the right secret via GET and POST", async () => {
     process.env.CRON_SECRET = "test-cron-secret";
 
-    const response = await cron(request("http://localhost:3100/api/cron/messages", "test-cron-secret"));
+    const response = await cron(request("http://localhost:3100/api/cron/maintenance", "test-cron-secret"));
     expect(response.status).toBe(200);
-    expect(await response.json()).toMatchObject({ ok: true, expired: 2, dispatched: 3, winback: null });
+    expect(await response.json()).toMatchObject({ ok: true, expired: 2 });
+    expect(jobs.expirePendingBookings).toHaveBeenCalledTimes(1);
 
-    const winback = await cronPost(
-      request("http://localhost:3100/api/cron/messages?winback=1", "test-cron-secret"),
+    const post = await cronPost(
+      request("http://localhost:3100/api/cron/maintenance", "test-cron-secret"),
     );
-    expect(winback.status).toBe(200);
-    expect(await winback.json()).toMatchObject({ ok: true, winback: 4 });
-    expect(jobs.queueWinbackMessages).toHaveBeenCalledOnce();
+    expect(post.status).toBe(200);
+    expect(await post.json()).toMatchObject({ ok: true, expired: 2 });
+    expect(jobs.expirePendingBookings).toHaveBeenCalledTimes(2);
   });
 
   it("skips overlapping runs while the advisory lock is held", async () => {

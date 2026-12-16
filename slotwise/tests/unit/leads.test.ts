@@ -10,7 +10,7 @@ const validLead = {
   businessType: "salon",
   locations: 2,
   plan: "growth",
-  message: "Two chairs, need WhatsApp reminders.",
+  message: "Two chairs, need online booking and UPI deposits.",
   consent: true,
 };
 

@@ -47,8 +47,8 @@ export default function LoginPage({
           <div className="mt-8 space-y-3">
             {[
               { icon: CalendarCheck2, text: "Today's schedule by staff, with risk badges." },
-              { icon: Bot, text: "Every AI and WhatsApp conversation, in one log." },
-              { icon: ShieldCheck, text: "Deposits and reminders that follow your policy." },
+              { icon: Bot, text: "Every AI conversation, in one transcript." },
+              { icon: ShieldCheck, text: "Deposits and cancellation policies that follow your rules." },
             ].map((item) => (
               <div key={item.text} className="flex items-center gap-3 text-sm text-cream/75">
                 <span className="grid h-8 w-8 shrink-0 place-items-center rounded-lg border border-cream/15 bg-cream/[0.04]">
@@ -62,7 +62,7 @@ export default function LoginPage({
 
         <p className="relative text-[11px] text-cream/40">
           {demoMode
-            ? "Demo data only. Payments, WhatsApp, and AI run in mock mode unless configured."
+            ? "Demo data only. Payments and AI run in mock mode unless configured."
             : `Owner access for ${name}.`}
         </p>
       </section>

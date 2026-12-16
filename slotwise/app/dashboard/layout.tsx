@@ -5,7 +5,6 @@ import { requireOwner } from "@/lib/auth-guard";
 import { getTenantById } from "@/lib/repositories";
 import { isClientMode, siteName } from "@/lib/site";
 import { paymentsMode } from "@/lib/payments/razorpay";
-import { whatsappMode } from "@/lib/whatsapp/client";
 import { aiProvider } from "@/lib/ai/providers";
 
 export const dynamic = "force-dynamic";
@@ -34,7 +33,6 @@ export default async function DashboardLayout({ children }: { children: React.Re
       siteName={siteName()}
       modes={{
         paymentsLive: paymentsMode() === "live",
-        whatsappLive: whatsappMode() === "live",
         aiLive: aiProvider() !== "mock",
       }}
     >

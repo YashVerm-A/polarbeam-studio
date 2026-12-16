@@ -16,8 +16,8 @@ Copy into email or PDF. Replace bracketed text. Keep figures aligned with `lib/p
 | --- | --- |
 | Plan | [Starter / Growth / Multi-site] |
 | Locations covered | [1 / 1 / up to 5] |
-| Setup fee (one-time) | ₹[14,999 / 24,999 / 49,999] + GST |
-| Monthly fee | ₹[2,499 / 4,999 / 9,999] + GST |
+| Setup fee (one-time) | ₹[4,999 / 9,999 / 19,999] + GST |
+| Monthly fee | ₹[1,499 / 2,999 / 4,999] + GST |
 | Billing starts | On go-live: [date] |
 | Payment terms | Setup fee before configuration starts; monthly in advance from go-live |
 | Domain | [Client domain / <slug>.polarbeam.dev interim] |
@@ -29,47 +29,46 @@ Copy into email or PDF. Replace bracketed text. Keep figures aligned with `lib/p
 - Configuration of up to [N] services with prices, durations and buffers.
 - Up to [N] staff members, weekly working hours, holidays/time off.
 - Deposit percentage, cancellation window, refund policy text, FAQs.
-- Booking page, owner dashboard, confirmations and standard reminder messages.
+- Booking page, owner dashboard, booking confirmations, receipts, and calendar files.
 - One test booking and payment walkthrough with the owner.
 - Owner handover call (up to 45 minutes) and written operator guide.
 - One round of content corrections after review.
 
 **Plan-specific inclusions:**
 
-- Starter: booking page, reminders, deposits, dashboard, analytics basics.
-- Growth: everything in Starter plus AI assistant, WhatsApp automation, risk scoring, and full analytics.
-- Multi-site: everything in Growth for up to five locations, consolidated reporting, priority support, custom policies.
+- Starter: booking page, deposits, dashboard, and customer records.
+- Growth: everything in Starter plus AI assistant, risk scoring, and full analytics.
+- Multi-site: everything in Growth for up to five locations, consolidated reporting, priority support, and custom policies.
 
 ## Monthly service
 
 - Hosting, database, security updates, and deployment maintenance on the client's dedicated stack.
-- Support by WhatsApp/email, next business day (priority support on Multi-site).
+- Support by phone or email, next business day (priority support on Multi-site).
 - Backups per the chosen hosting tier (Render PITR; see backup policy).
 - Monthly invoice raised in advance; 30 days' written notice to cancel.
 
 ## Not included / passed through at cost
 
 - **GST** and any other applicable taxes (charged extra).
-- **WhatsApp/Meta conversation charges** from the client's Meta WhatsApp Business account.
 - **Razorpay payment fees** and charges, deducted by Razorpay from the client's account.
 - Domain registration/renewal fees.
 - AI provider usage beyond the included key/allowance (Growth, if applicable): [describe].
-- Custom integrations, native mobile apps, data migration from another system, extra locations beyond the plan, SMS/email campaigns beyond transactional messages.
+- Custom integrations, native mobile apps, data migration from another system, and extra locations beyond the plan.
 - Content writing, photography, logo design.
 
 ## Client responsibilities
 
 - Provide accurate business details, services, prices, staff hours, policies, and FAQs in a timely manner.
-- Own and maintain the domains, Razorpay account, Meta WhatsApp Business account (and AI key, if applicable); grant Polarbeam the access needed to configure them.
+- Own and maintain the domains, Razorpay account (and AI key, if applicable); grant Polarbeam the access needed to configure them.
 - Ensure they have the right to use all supplied content and phone numbers.
 - Keep owner credentials secure; change the temporary password on first sign-in.
 - Comply with applicable consumer, tax, and data-protection laws for their business and customer data.
-- Respond to approval requests (templates, domain DNS, test payments) within 3 business days to keep the timeline.
+- Respond to approval requests (domain DNS, test payments) within 3 business days to keep the timeline.
 
 ## Timeline
 
 - Setup starts after signed acceptance, setup fee payment, and receipt of complete business details.
-- Target go-live: [within 5–7 business days] after those are received, subject to third-party approvals (Razorpay KYC, Meta template approval, DNS propagation).
+- Target go-live: [within 5–7 business days] after those are received, subject to third-party approvals (Razorpay KYC, DNS propagation).
 
 ## Assumptions and terms
 

@@ -13,31 +13,31 @@ export const PLANS: Plan[] = [
   {
     key: "starter",
     name: "Starter",
-    monthly: 2499,
-    setup: 14999,
-    body: "One location, booking page, reminders, deposits, dashboard.",
+    monthly: 1499,
+    setup: 4999,
+    body: "One location, booking page, deposits, owner dashboard, and customer records.",
     accent: false,
   },
   {
     key: "growth",
     name: "Growth",
-    monthly: 4999,
-    setup: 24999,
-    body: "Everything in Starter plus the AI assistant, WhatsApp automation, risk scoring, and analytics.",
+    monthly: 2999,
+    setup: 9999,
+    body: "Everything in Starter plus the AI assistant, risk scoring, and analytics.",
     accent: true,
   },
   {
     key: "multi",
     name: "Multi-site",
-    monthly: 9999,
-    setup: 49999,
+    monthly: 4999,
+    setup: 19999,
     body: "Up to five locations, consolidated reporting, priority support, and custom policies.",
     accent: false,
   },
 ];
 
 export const PRICING_NOTE =
-  "Prices exclude GST. WhatsApp/Meta conversation charges and Razorpay fees are passed through at cost. Final scope is confirmed on the setup call.";
+  "Prices exclude GST. Razorpay payment fees are passed through at cost. Final scope is confirmed on the setup call.";
 
 export function planByKey(key: string | undefined | null): Plan | undefined {
   if (!key) return undefined;

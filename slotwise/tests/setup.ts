@@ -12,5 +12,4 @@ if (!process.env.DATABASE_URL) {
 }
 
 process.env.PAYMENTS_MODE = process.env.PAYMENTS_MODE ?? "mock";
-process.env.WHATSAPP_MODE = process.env.WHATSAPP_MODE ?? "mock";
 process.env.AI_PROVIDER = process.env.AI_PROVIDER ?? "mock";

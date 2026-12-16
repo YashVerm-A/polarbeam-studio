@@ -6,7 +6,7 @@ import {
   ArrowRight,
   CheckCircle2,
   Loader2,
-  MessageCircle,
+  Phone,
   ShieldCheck,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -25,13 +25,15 @@ export function LeadForm({
   plans,
   businessTypes,
   defaultPlan,
-  whatsappLink,
+  phoneLink,
+  phone,
   email,
 }: {
   plans: PlanOption[];
   businessTypes: Option[];
   defaultPlan?: string;
-  whatsappLink: string;
+  phoneLink: string;
+  phone: string;
   email: string;
 }) {
   const router = useRouter();
@@ -92,7 +94,7 @@ export function LeadForm({
         setErrors(nextErrors);
         setFormError(
           data.error ??
-            "We could not save your request. Please check the form and try again, or WhatsApp us.",
+            "We could not save your request. Please check the form and try again, or call us.",
         );
         setSaving(false);
         return;
@@ -102,7 +104,7 @@ export function LeadForm({
       setSaving(false);
       router.refresh();
     } catch {
-      setFormError("Network error. Please check your connection and try again, or WhatsApp us.");
+      setFormError("Network error. Please check your connection and try again, or call us.");
       setSaving(false);
     }
   }
@@ -116,13 +118,13 @@ export function LeadForm({
         <h2 className="display mt-5 text-3xl">Request received.</h2>
         <p className="mt-3 text-sm leading-relaxed text-foreground/70">
           Thanks, {form.name.split(" ")[0] || "there"}. We have your setup request for{" "}
-          <strong>{form.businessName}</strong> and will reply on WhatsApp or email within one
+          <strong>{form.businessName}</strong> and will reply by phone or email within one
           business day to schedule a 15-minute scoping call.
         </p>
         <div className="mt-6 flex flex-wrap gap-3">
           <Button asChild>
-            <a href={whatsappLink} target="_blank" rel="noreferrer">
-              <MessageCircle className="h-4 w-4" /> Message us on WhatsApp
+            <a href={phoneLink}>
+              <Phone className="h-4 w-4" /> Call {phone}
             </a>
           </Button>
           <Button asChild variant="outline">
@@ -183,7 +185,7 @@ export function LeadForm({
 
         <div className="grid gap-4 sm:grid-cols-2">
           <div className="space-y-1.5">
-            <Label htmlFor="lead-phone">WhatsApp phone number</Label>
+            <Label htmlFor="lead-phone">Phone number</Label>
             <Input
               id="lead-phone"
               name="phone"
@@ -321,7 +323,7 @@ export function LeadForm({
             id="lead-message"
             name="message"
             maxLength={1000}
-            placeholder="Services, staff count, current booking tool, WhatsApp/Razorpay needs…"
+            placeholder="Services, staff count, current booking tool, Razorpay or domain needs…"
             value={form.message}
             onChange={(event) => update("message", event.target.value)}
             className={fieldClass("message")}

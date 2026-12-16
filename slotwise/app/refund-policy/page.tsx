@@ -17,8 +17,8 @@ export default function RefundPolicyPage() {
         <h2 className="display text-xl text-foreground">Setup fees</h2>
         <p className="mt-2">
           The setup fee covers configuration work — branding, your services, staff hours, policies,
-          WhatsApp templates, integration setup, a test booking, and handover. Once configuration
-          has started, the setup fee is non-refundable.
+          integration setup, a test booking, and handover. Once configuration has started, the
+          setup fee is non-refundable.
         </p>
         <p className="mt-2">
           If you cancel before we begin configuration, the setup fee is refunded in full. If we
@@ -40,9 +40,8 @@ export default function RefundPolicyPage() {
       <section>
         <h2 className="display text-xl text-foreground">Third-party charges</h2>
         <p className="mt-2">
-          Charges paid to third parties on your behalf or from your own accounts — for example Meta
-          WhatsApp conversation fees, Razorpay payment fees, or domain registration — are not
-          refundable by us. Where we have not yet incurred them, we will not pass them on.
+          Charges paid to third parties on your behalf or from your own accounts — for example
+          Razorpay payment fees or domain registration — are not refundable by us. Where we have not yet incurred them, we will not pass them on.
         </p>
       </section>
 
@@ -62,11 +61,9 @@ export default function RefundPolicyPage() {
           <a href="mailto:hello@polarbeam.dev" className="font-medium text-foreground underline underline-offset-2">
             hello@polarbeam.dev
           </a>{" "}
-          or WhatsApp{" "}
+          or call{" "}
           <a
-            href="https://wa.me/918127679906"
-            target="_blank"
-            rel="noreferrer"
+            href="tel:+918127679906"
             className="font-medium text-foreground underline underline-offset-2"
           >
             +91 81276 79906

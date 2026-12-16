@@ -2,7 +2,7 @@
  * SlotWise demo seed.
  *
  * Two tenants, six weeks of appointments around today, realistic Indian
- * customers, payments, and a WhatsApp message log. The seed is deterministic
+ * customers, and payments. The seed is deterministic
  * (seeded PRNG) and idempotent: re-running it removes and rebuilds the two demo
  * businesses without touching anything else.
  *
@@ -12,7 +12,6 @@ import { Prisma, PrismaClient } from "@prisma/client";
 import type {
   BookingSource,
   BookingStatus,
-  MessageKind,
   PaymentProvider,
   PaymentStatus,
   RiskLevel,
@@ -20,7 +19,7 @@ import type {
 import { hash } from "bcryptjs";
 import { randomUUID } from "node:crypto";
 import { loadEnvFile } from "node:process";
-import { addDaysToKey, dateLabel, endOfDayUtc, localDateTimeToUtc, startOfDayUtc, timeLabel, todayKey, weekdayOfKey } from "../lib/time";
+import { addDaysToKey, endOfDayUtc, localDateTimeToUtc, startOfDayUtc, todayKey, weekdayOfKey } from "../lib/time";
 import { HIGH_RISK_MIN_DEPOSIT_PERCENT, scoreBookingRisk } from "../lib/risk/score";
 
 // `prisma db seed` injects env vars, but `pnpm db:seed` runs tsx directly.
@@ -35,7 +34,6 @@ const prisma = new PrismaClient();
 const DAY_MS = 24 * 60 * 60 * 1000;
 const MINUTE_MS = 60 * 1000;
 const TZ = "Asia/Kolkata";
-const APP_URL = process.env.APP_URL ?? "http://localhost:3100";
 
 /* -------------------------------------------------------------------------- */
 /* Demo definitions                                                           */
@@ -83,7 +81,7 @@ type TenantDef = {
   owner: { name: string; email: string };
   services: ServiceDef[];
   staff: StaffDef[];
-  customers: { name: string; phone: string; email?: string; optOut?: boolean }[];
+  customers: { name: string; phone: string; email?: string }[];
   holidays: { offset: number; staffKey?: string; reason: string }[];
 };
 
@@ -122,7 +120,7 @@ const SALON: TenantDef = {
     },
     {
       question: "Can I bring a reference photo?",
-      answer: "Absolutely. Send it on WhatsApp after booking and your stylist will review it before you arrive.",
+      answer: "Absolutely. Bring it to your appointment and your stylist will review it before you start.",
     },
     {
       question: "Is there a bridal trial?",
@@ -250,7 +248,7 @@ const SALON: TenantDef = {
     { name: "Riya Sen", phone: "9820011017", email: "riya.sen@example.com" },
     { name: "Dev Patel", phone: "9820011018" },
     { name: "Lakshmi Reddy", phone: "9820011019" },
-    { name: "Farhan Ali", phone: "9820011020", optOut: true },
+    { name: "Farhan Ali", phone: "9820011020" },
     { name: "Mira D'Souza", phone: "9820011021" },
     { name: "Nakul Bhatia", phone: "9820011022" },
     { name: "Shruti Kamat", phone: "9820011023" },
@@ -427,7 +425,7 @@ const CLINIC: TenantDef = {
     { name: "Shalini Verma", phone: "9845022012" },
     { name: "Rakesh Patel", phone: "9845022013" },
     { name: "Sunita Joshi", phone: "9845022014" },
-    { name: "Imran Shaikh", phone: "9845022015", optOut: true },
+    { name: "Imran Shaikh", phone: "9845022015" },
     { name: "Aparna Rao", phone: "9845022016" },
     { name: "Gaurav Mehta", phone: "9845022017" },
     { name: "Nandini Iyer", phone: "9845022018" },
@@ -487,54 +485,11 @@ function firstName(name: string) {
   return name.split(" ")[0]!;
 }
 
-function bookingBody(
-  kind: MessageKind,
-  tenantName: string,
-  address: string | null,
-  customerName: string,
-  serviceName: string,
-  startAt: Date,
-  amountInr: number,
-): string {
-  const day = dateLabel(startAt, TZ);
-  const time = timeLabel(startAt, TZ);
-  switch (kind) {
-    case "CONFIRMATION":
-      return `Hi ${firstName(customerName)}, your ${serviceName} at ${tenantName} is confirmed for ${day} at ${time}. Amount ${inr(amountInr)}.${address ? ` Address: ${address}.` : ""} Reply STOP to opt out.`;
-    case "REMINDER_24H":
-      return `Reminder: ${firstName(customerName)}, you have ${serviceName} at ${tenantName} tomorrow, ${day} at ${time}. Reply STOP to opt out.`;
-    case "REMINDER_2H":
-      return `See you soon, ${firstName(customerName)}! Your ${serviceName} at ${tenantName} is at ${time} today. Reply STOP to opt out.`;
-    case "REMINDER_EXTRA":
-      return `A quick extra reminder for your ${serviceName} at ${tenantName} on ${day} at ${time}. If you can't make it, please cancel so someone else can take the slot.`;
-    case "REVIEW_REQUEST":
-      return `Thanks for visiting ${tenantName}, ${firstName(customerName)}. How was your ${serviceName}? Reply with a rating or a few words — we read every message.`;
-    case "WINBACK":
-      return `We miss you at ${tenantName}, ${firstName(customerName)}. It's been a while since your last ${serviceName}. Reply BOOK and we'll find you a slot.`;
-    case "AUTO_REPLY":
-      return `Thanks ${firstName(customerName)}, we've received your message.`;
-    default:
-      return "";
-  }
-}
-
-const TEMPLATE_NAME: Record<MessageKind, string> = {
-  CONFIRMATION: "booking_confirmation",
-  REMINDER_24H: "booking_reminder_24h",
-  REMINDER_2H: "booking_reminder_2h",
-  REMINDER_EXTRA: "booking_reminder_extra",
-  REVIEW_REQUEST: "post_visit_review",
-  WINBACK: "winback_offer",
-  AUTO_REPLY: "auto_reply",
-  MANUAL: "manual_message",
-};
-
 type CustomerState = {
   key: string;
   id: string;
   name: string;
   phone: string;
-  optOut: boolean;
   completed: number;
   noShows: number;
   cancellations: number;
@@ -561,7 +516,6 @@ async function resetDemoTenants() {
   if (ids.length === 0) return;
 
   await prisma.$transaction([
-    prisma.message.deleteMany({ where: { tenantId: { in: ids } } }),
     prisma.payment.deleteMany({ where: { tenantId: { in: ids } } }),
     prisma.booking.deleteMany({ where: { tenantId: { in: ids } } }),
     prisma.aiMessage.deleteMany({ where: { tenantId: { in: ids } } }),
@@ -597,7 +551,6 @@ async function seedTenant(def: TenantDef, passwordHash: string, today: string, n
       depositPercent: def.depositPercent,
       cancellationWindowHours: def.cancellationWindowHours,
       refundPolicy: def.refundPolicy,
-      whatsappDisplayPhone: def.phone,
       faqs: def.faqs,
     },
   });
@@ -702,7 +655,6 @@ async function seedTenant(def: TenantDef, passwordHash: string, today: string, n
       name: customer.name,
       phone: customer.phone,
       email: customer.email ?? null,
-      optOut: customer.optOut ?? false,
       createdAt: new Date(now.getTime() - (45 + index * 3) * DAY_MS),
     })),
   });
@@ -715,7 +667,6 @@ async function seedTenant(def: TenantDef, passwordHash: string, today: string, n
     id: customer.id,
     name: customer.name,
     phone: customer.phone,
-    optOut: customer.optOut,
     completed: 0,
     noShows: 0,
     cancellations: 0,
@@ -724,20 +675,6 @@ async function seedTenant(def: TenantDef, passwordHash: string, today: string, n
   }));
 
   // Generated bookings -----------------------------------------------------
-  const messages: {
-    tenantId: string;
-    customerId: string;
-    bookingId: string | null;
-    kind: MessageKind;
-    direction: "INBOUND" | "OUTBOUND";
-    status: "QUEUED" | "SENT" | "MOCKED" | "FAILED" | "CANCELLED";
-    templateName: string | null;
-    body: string;
-    scheduledAt: Date | null;
-    sentAt: Date | null;
-    error: string | null;
-    createdAt: Date;
-  }[] = [];
   const payments: {
     tenantId: string;
     bookingId: string;
@@ -754,45 +691,6 @@ async function seedTenant(def: TenantDef, passwordHash: string, today: string, n
   let bookingCount = 0;
   let revenue = 0;
   let highRiskCount = 0;
-
-  const addMessage = (
-    customer: CustomerState,
-    bookingId: string,
-    kind: MessageKind,
-    body: string,
-    scheduledAt: Date,
-    options: { forceStatus?: "QUEUED" | "MOCKED" | "CANCELLED"; sentAt?: Date; error?: string } = {},
-  ) => {
-    if (!body) return;
-    let status: "QUEUED" | "MOCKED" | "CANCELLED";
-    if (options.forceStatus) {
-      status = options.forceStatus;
-    } else if (customer.optOut && kind !== "CONFIRMATION") {
-      status = "CANCELLED";
-    } else {
-      status = scheduledAt.getTime() <= now.getTime() ? "MOCKED" : "QUEUED";
-    }
-    messages.push({
-      tenantId: tenant.id,
-      customerId: customer.id,
-      bookingId,
-      kind,
-      direction: "OUTBOUND",
-      status,
-      templateName: TEMPLATE_NAME[kind],
-      body:
-        status === "CANCELLED" && customer.optOut
-          ? `${body} [not sent — customer opted out]`
-          : body,
-      scheduledAt,
-      sentAt: status === "MOCKED" ? options.sentAt ?? scheduledAt : null,
-      error:
-        status === "CANCELLED"
-          ? options.error ?? "Customer opted out of WhatsApp messages."
-          : null,
-      createdAt: scheduledAt,
-    });
-  };
 
   for (let offset = -30; offset <= 10; offset += 1) {
     const dayKey = addDaysToKey(today, offset);
@@ -959,7 +857,7 @@ async function seedTenant(def: TenantDef, passwordHash: string, today: string, n
 
         const sourceRoll = rng();
         const source: BookingSource =
-          sourceRoll < 0.42 ? "PUBLIC" : sourceRoll < 0.68 ? "AI" : sourceRoll < 0.9 ? "WHATSAPP" : "DASHBOARD";
+          sourceRoll < 0.42 ? "PUBLIC" : sourceRoll < 0.68 ? "AI" : "DASHBOARD";
 
         const cancellationReason =
           status === "CANCELLED"
@@ -1043,53 +941,6 @@ async function seedTenant(def: TenantDef, passwordHash: string, today: string, n
           });
         }
 
-        // Message lifecycle --------------------------------------------------
-        if (status !== "PENDING_PAYMENT") {
-          addMessage(
-            existingCustomer,
-            booking.id,
-            "CONFIRMATION",
-            bookingBody("CONFIRMATION", def.name, def.address, existingCustomer.name, service.name, startAt, service.priceInr),
-            new Date(createdAt.getTime() + MINUTE_MS),
-            { forceStatus: "MOCKED", sentAt: new Date(createdAt.getTime() + MINUTE_MS) },
-          );
-        }
-
-        if (status !== "CANCELLED" && status !== "PENDING_PAYMENT") {
-          addMessage(
-            existingCustomer,
-            booking.id,
-            "REMINDER_24H",
-            bookingBody("REMINDER_24H", def.name, def.address, existingCustomer.name, service.name, startAt, service.priceInr),
-            new Date(startAt.getTime() - 24 * 60 * MINUTE_MS),
-          );
-          addMessage(
-            existingCustomer,
-            booking.id,
-            "REMINDER_2H",
-            bookingBody("REMINDER_2H", def.name, def.address, existingCustomer.name, service.name, startAt, service.priceInr),
-            new Date(startAt.getTime() - 2 * 60 * MINUTE_MS),
-          );
-          if (riskLevel === "HIGH") {
-            addMessage(
-              existingCustomer,
-              booking.id,
-              "REMINDER_EXTRA",
-              bookingBody("REMINDER_EXTRA", def.name, def.address, existingCustomer.name, service.name, startAt, service.priceInr),
-              new Date(startAt.getTime() - 6 * 60 * MINUTE_MS),
-            );
-          }
-          if (status === "COMPLETED") {
-            addMessage(
-              existingCustomer,
-              booking.id,
-              "REVIEW_REQUEST",
-              bookingBody("REVIEW_REQUEST", def.name, def.address, existingCustomer.name, service.name, startAt, service.priceInr),
-              new Date(endAt.getTime() + 3 * 60 * MINUTE_MS),
-            );
-          }
-        }
-
         // Update lightweight history for the next booking's risk score.
         if (status === "COMPLETED") {
           existingCustomer.completed += 1;
@@ -1108,8 +959,8 @@ async function seedTenant(def: TenantDef, passwordHash: string, today: string, n
 
   // Guaranteed high-risk demo booking -------------------------------------
   // A customer with a poor history books an evening slot. This keeps the
-  // dashboard's High badge and extra-reminder flow visible on every seed.
-  const riskyCustomer = customers.find((customer) => !customer.optOut);
+  // dashboard's High risk badge visible on every seed.
+  const riskyCustomer = customers[0];
   if (riskyCustomer) {
     const highlightCandidates =
       def.slug === "demo-salon"
@@ -1238,8 +1089,8 @@ async function seedTenant(def: TenantDef, passwordHash: string, today: string, n
             paymentStatus: "DEPOSIT_PAID",
             riskScore: preliminary.score,
             riskLevel,
-            source: "WHATSAPP",
-            notes: "Booked on WhatsApp for an evening slot. Previous no-shows on record.",
+            source: "AI",
+            notes: "Booked with the assistant for an evening slot. Previous no-shows on record.",
             createdAt,
           },
         });
@@ -1260,104 +1111,15 @@ async function seedTenant(def: TenantDef, passwordHash: string, today: string, n
           updatedAt: new Date(createdAt.getTime() + 2 * MINUTE_MS),
         });
 
-        addMessage(
-          riskyCustomer,
-          highlight.id,
-          "CONFIRMATION",
-          bookingBody("CONFIRMATION", def.name, def.address, riskyCustomer.name, serviceRow.def.name, startAt, serviceRow.def.priceInr),
-          new Date(createdAt.getTime() + MINUTE_MS),
-          { forceStatus: "MOCKED", sentAt: new Date(createdAt.getTime() + MINUTE_MS) },
-        );
-        addMessage(
-          riskyCustomer,
-          highlight.id,
-          "REMINDER_24H",
-          bookingBody("REMINDER_24H", def.name, def.address, riskyCustomer.name, serviceRow.def.name, startAt, serviceRow.def.priceInr),
-          new Date(startAt.getTime() - 24 * 60 * MINUTE_MS),
-        );
-        addMessage(
-          riskyCustomer,
-          highlight.id,
-          "REMINDER_2H",
-          bookingBody("REMINDER_2H", def.name, def.address, riskyCustomer.name, serviceRow.def.name, startAt, serviceRow.def.priceInr),
-          new Date(startAt.getTime() - 2 * 60 * MINUTE_MS),
-        );
-        addMessage(
-          riskyCustomer,
-          highlight.id,
-          "REMINDER_EXTRA",
-          bookingBody("REMINDER_EXTRA", def.name, def.address, riskyCustomer.name, serviceRow.def.name, startAt, serviceRow.def.priceInr),
-          new Date(startAt.getTime() - 6 * 60 * MINUTE_MS),
-        );
-        addMessage(
-          riskyCustomer,
-          highlight.id,
-          "REVIEW_REQUEST",
-          bookingBody("REVIEW_REQUEST", def.name, def.address, riskyCustomer.name, serviceRow.def.name, startAt, serviceRow.def.priceInr),
-          new Date(endAt.getTime() + 3 * 60 * MINUTE_MS),
-        );
     }
   }
 
-  // Win-back queue for lapsed customers without an upcoming appointment.
-  const lapsed = customers
-    .filter((customer) => !customer.optOut && customer.completed > 0 && !customer.hasFuture)
-    .slice(-3);
-  for (const customer of lapsed) {
-    messages.push({
-      tenantId: tenant.id,
-      customerId: customer.id,
-      bookingId: null,
-      kind: "WINBACK",
-      direction: "OUTBOUND",
-      status: "QUEUED",
-      templateName: TEMPLATE_NAME.WINBACK,
-      body: `We miss you at ${def.name}, ${firstName(customer.name)}. It's been a while since your last ${customer.lastCompletedService ?? "visit"}. Book again this month: ${APP_URL}/b/${def.slug}`,
-      scheduledAt: now,
-      sentAt: null,
-      error: null,
-      createdAt: now,
-    });
-  }
-
-  // A couple of inbound messages so the log shows both directions.
-  for (const customer of customers.slice(0, 2)) {
-    messages.push({
-      tenantId: tenant.id,
-      customerId: customer.id,
-      bookingId: null,
-      kind: "MANUAL",
-      direction: "INBOUND",
-      status: "MOCKED",
-      templateName: null,
-      body:
-        pick(rng, [
-          "Hi, can I move my appointment to Saturday?",
-          "Do you have anything earlier in the evening?",
-          "I'll be 10 minutes late, is that okay?",
-        ]),
-      scheduledAt: new Date(now.getTime() - (2 + rng() * 20) * 60 * MINUTE_MS),
-      sentAt: null,
-      error: null,
-      createdAt: new Date(now.getTime() - (2 + rng() * 20) * 60 * MINUTE_MS),
-    });
-  }
-
-  if (messages.length > 0) {
-    const chunkSize = 500;
-    for (let index = 0; index < messages.length; index += chunkSize) {
-      await prisma.message.createMany({
-        data: messages.slice(index, index + chunkSize),
-      });
-    }
-  }
   if (payments.length > 0) {
     await prisma.payment.createMany({ data: payments });
   }
 
-  const queued = messages.filter((message) => message.status === "QUEUED").length;
   console.log(
-    `  ${def.name.padEnd(16)} ${String(bookingCount).padStart(4)} bookings · ${String(customers.length).padStart(2)} customers · ${String(messages.length).padStart(4)} messages (${queued} queued) · ${String(highRiskCount).padStart(3)} high-risk · ${inr(revenue)} revenue`,
+    `  ${def.name.padEnd(16)} ${String(bookingCount).padStart(4)} bookings · ${String(customers.length).padStart(2)} customers · ${String(highRiskCount).padStart(3)} high-risk · ${inr(revenue)} revenue`,
   );
 
   return { bookings: bookingCount, revenue, highRisk: highRiskCount };

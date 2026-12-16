@@ -37,7 +37,7 @@ services:
         value: demo
       - key: SITE_NAME
         value: SlotWise
-      - key: SALES_WHATSAPP
+      - key: SALES_PHONE
         value: "918127679906"
       - key: SALES_EMAIL
         value: hello@polarbeam.dev
@@ -48,8 +48,6 @@ services:
       - key: BREVO_API_KEY
         sync: false
       - key: PAYMENTS_MODE
-        value: mock
-      - key: WHATSAPP_MODE
         value: mock
       - key: AI_PROVIDER
         value: mock

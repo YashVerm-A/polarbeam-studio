@@ -1,6 +1,5 @@
 import Link from "next/link";
 import { Search, Users } from "lucide-react";
-import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { requireOwner } from "@/lib/auth-guard";
@@ -32,7 +31,7 @@ export default async function CustomersPage({
         <h1 className="display text-3xl">Customers</h1>
         <p className="mt-1 text-sm text-muted-foreground">
           {customers.length} {customers.length === 1 ? "customer" : "customers"}
-          {query ? ` matching “${query}”` : ""} · {withEmail} with email · opt-outs are honoured everywhere.
+          {query ? ` matching “${query}”` : ""} · {withEmail} with email.
         </p>
       </div>
 
@@ -67,7 +66,7 @@ export default async function CustomersPage({
             </span>
             <p className="mt-3 text-sm font-semibold">No customers yet</p>
             <p className="mx-auto mt-1 max-w-sm text-xs text-muted-foreground">
-              Customers are created automatically on the first booking. Try the public booking page or the WhatsApp simulator.
+              Customers are created automatically on the first booking. Share the public booking page to get started.
             </p>
           </div>
         ) : (
@@ -79,7 +78,6 @@ export default async function CustomersPage({
                   <th className="px-3 py-2.5 font-semibold">Contact</th>
                   <th className="px-3 py-2.5 font-semibold">Bookings</th>
                   <th className="px-3 py-2.5 font-semibold">Last visit</th>
-                  <th className="px-3 py-2.5 font-semibold">WhatsApp</th>
                   <th className="px-5 py-2.5 text-right font-semibold">Profile</th>
                 </tr>
               </thead>
@@ -108,11 +106,6 @@ export default async function CustomersPage({
                       <td className="px-3 py-3 text-xs font-semibold tabular">{customer._count.bookings}</td>
                       <td className="px-3 py-3 text-xs text-muted-foreground">
                         {last ? dateLabel(last, tenant.timezone, "d MMM yyyy") : "None"}
-                      </td>
-                      <td className="px-3 py-3">
-                        <Badge variant={customer.optOut ? "danger" : "success"} className="text-[9px]">
-                          {customer.optOut ? "Opted out" : "Subscribed"}
-                        </Badge>
                       </td>
                       <td className="px-5 py-3 text-right">
                         <Button asChild variant="ghost" size="sm">

@@ -1,16 +1,16 @@
 # SlotWise — Sellable v1 design
 
-Status: **approved** · December 2026 · implementation in progress
+Status: **approved** · updated December 2026
 
 ## 1. Decision
 
 SlotWise is sold **done-for-you**, with a **dedicated deployment per paying client**.
 
-- `slotwise.polarbeam.dev` is the public sales site and interactive demo. It runs on sample data with mock payments, WhatsApp, and AI. Launch it at **zero monthly cost**: Render free web service + Neon free Postgres + GitHub Actions keepalive/cron.
-- Every paying client gets their own **paid** Render web service, Postgres database, cron job, domain, and integration credentials, funded by the setup fee. Their deposits land in their Razorpay account and their messages go from their WhatsApp number.
+- `slotwise.polarbeam.dev` is the public sales site and interactive demo. It runs on sample data with mock payments and AI. Launch it at **zero monthly cost**: Render free web service + Neon free Postgres + GitHub Actions keepalive/cron.
+- Every paying client gets their own **paid** Render web service, Postgres database, cron job, domain, and integration credentials, funded by the setup fee. Their deposits land in their Razorpay account and their booking data stays in their own database.
 - We provision and configure the client's tenant, then hand over owner access. No self-serve signup and no shared production tenancy in v1.
 
-This keeps money, messages, and data cleanly separated without building per-tenant credential storage or becoming the payment intermediary.
+This keeps money, customer data, and provider access cleanly separated without building per-tenant credential storage or becoming the payment intermediary.
 
 ## 2. What the buyer gets
 
@@ -19,8 +19,8 @@ A one-location appointment business (salon, clinic, gym, tutor, studio) gets:
 1. A branded booking page on their domain.
 2. Services, staff, working hours, holidays, policies, and FAQs configured.
 3. Deposit collection through their Razorpay account (or mock mode during setup).
-4. WhatsApp confirmations and reminders from their business number.
-5. The owner dashboard: calendar, bookings, customers, messages, analytics, settings.
+4. A confirmation page with booking reference, receipt, and calendar file for every customer.
+5. The owner dashboard: calendar, bookings, customers, analytics, settings.
 6. Optional AI assistant on the Growth plan.
 7. A short handover call and a written operator guide.
 
@@ -47,9 +47,9 @@ Landing page / pricing
                                                 │
                           Provision dedicated Render stack + tenant
                                                 │
-                            Configure services, staff, policies, templates
+                            Configure services, staff, hours, policies, FAQs
                                                 │
-                                  Test booking + test payment + test message
+                                       Test booking + test payment
                                                 │
                                        Handover call + owner login
                                                 │
@@ -60,24 +60,24 @@ No checkout on the site. The setup fee and first month are invoiced after the ca
 
 ## 4. Commercial terms (approved December 2026)
 
-Keep the current published numbers as launch pricing:
+Launch pricing (effective December 2026):
 
 | Plan | Monthly | Setup | Includes |
 | --- | --- | --- | --- |
-| Starter | ₹2,499 | ₹14,999 | One location, booking page, reminders, deposits, dashboard |
-| Growth | ₹4,999 | ₹24,999 | Starter + AI assistant, WhatsApp automation, risk scoring, analytics |
-| Multi-site | ₹9,999 | ₹49,999 | Up to five locations, consolidated reporting, priority support |
+| Starter | ₹1,499 | ₹4,999 | One location, booking page, deposits, dashboard, customer records |
+| Growth | ₹2,999 | ₹9,999 | Starter + AI assistant, risk scoring, analytics |
+| Multi-site | ₹4,999 | ₹19,999 | Up to five locations, consolidated reporting, priority support, custom policies |
 
 Proposed terms to publish:
 
 - Prices exclude GST.
 - Setup fee is payable before configuration starts and is non-refundable once configuration begins.
 - Monthly fee is billed in advance; cancel with 30 days' notice.
-- WhatsApp/Meta conversation charges and Razorpay transaction fees are passed through at cost (or included up to a stated fair-use allowance).
+- Razorpay transaction fees are passed through at cost.
 - One custom domain and one round of content changes are included in setup.
-- Support by email/WhatsApp, next business day.
+- Support by phone or email, next business day.
 
-> Margin check: a dedicated Render stack costs roughly **$14/month** before AI and WhatsApp usage. At ₹2,499/month, Starter is viable only if messaging is passed through at cost and support stays light. Confirm final prices before publishing.
+> Margin check: a dedicated Render stack costs roughly **$14/month** before AI usage. The launch prices above are introductory to win the first clients; revisit them after the first cohort while keeping setup fees covered.
 
 ## 5. Two deployment roles
 
@@ -85,7 +85,7 @@ Proposed terms to publish:
 
 - Root `/` is the SlotWise marketing site.
 - `/b/demo-salon` and `/b/demo-clinic` are seeded demo tenants.
-- Mock payments, WhatsApp, and AI. No real customer data.
+- Mock payments and AI. No real customer data.
 - Pricing CTAs go to `/start`.
 - Owner login is available for the demo, clearly labelled as demo access.
 - Indexable: landing, pricing, legal pages. Demo booking pages get `noindex` to avoid competing with the sales page.
@@ -111,7 +111,7 @@ Files: `app/page.tsx`, new `app/start/page.tsx`, `components/sales/setup-request
 - Pricing cards: **Start setup** → `/start?plan=<plan>`; separate text link to the demo.
 - Remove "Demo pricing for the portfolio build" and replace with real terms: "GST extra · final scope confirmed on the call."
 - Add a four-step "How setup works" section: call → configure → test → go live.
-- Add a short FAQ: timeline, what we need from them, deposits, WhatsApp number, cancellation policy, data ownership.
+- Add a short FAQ: timeline, what we need from them, deposits, cancellation policy, data ownership.
 - Footer: real contact links, legal links, remove "mock integrations" wording from customer-facing copy.
 - Keep the existing design language. No redesign.
 
@@ -200,7 +200,7 @@ New pages: `/privacy`, `/terms`, `/refund-policy`.
 - Plain-language, India-appropriate.
 - Identify the seller as **Polarbeam Studio, freelance practice of Yash Verma** (final legal name/address/GSTIN to be supplied before publish).
 - Explain: the client business is the data controller for its customers' booking data; Polarbeam is the processor.
-- List subprocessors: Render (hosting/DB), Razorpay (payments), Meta (WhatsApp), the selected AI provider, Brevo (transactional email).
+- List subprocessors: Render (hosting/DB), Neon (demo database), Razorpay (payments), the selected AI provider, Brevo (transactional email).
 - Cover refunds of the platform subscription separately from customer deposits (deposits are between the business and its customer).
 - Link the consent checkbox on `/start` to the privacy policy.
 
@@ -212,7 +212,7 @@ Add a `docs/DPA_TEMPLATE.md` for clients who ask for a data-processing agreement
 - Root metadata uses `SITE_NAME` and `APP_URL`; client pages no longer end every title with "SlotWise" if the client sets their own name.
 - Login form accepts a `demoMode` prop; demo buttons, prefill, and "Demo: demo1234" only render in demo mode.
 - Replace demo-only copy in the dashboard:
-  - Messages: "In mock mode, use Send due now..." instead of "In this demo..."
+  - Bookings: "Unpaid holds expire automatically after 15 minutes."
   - Settings: "The slug is fixed after setup" instead of "fixed for the demo."
 - `robots.ts`:
   - Demo: allow `/`, `/start`, legal; disallow `/dashboard`, `/api`, `/login`; demo booking pages `noindex`.
@@ -232,7 +232,7 @@ Add a `docs/DPA_TEMPLATE.md` for clients who ask for a data-processing agreement
 | Web service | Render free Docker service, `slotwise/` context; sleeps after 15 min idle |
 | Postgres | Neon free project (permanent, no 30-day expiry), direct connection string, `btree_gist` extension |
 | Keepalive | GitHub Actions schedule, `GET /api/ping` every 10 min (does not touch the database) |
-| Cron | GitHub Actions schedule, `POST /api/cron/messages` every 30 min with `CRON_SECRET` |
+| Cron | GitHub Actions schedule, `POST /api/cron/maintenance` every 30 min with `CRON_SECRET` |
 | Migrations | Run from GitHub Actions after deploy, or `MIGRATE_ON_START=true` on the free web service |
 | Domain | `slotwise.polarbeam.dev` via Cloudflare DNS-only CNAME |
 | Deploys | Render `autoDeployTrigger: checksPass` (only green CI) |
@@ -252,19 +252,19 @@ Free-tier trade-offs, accepted for launch:
 | --- | --- |
 | Web service | Docker, `slotwise/` context, `0.5c-512mb`, health `/api/health` |
 | Postgres | `0.1c-256mb`, 15 GB disk, same region |
-| Cron | Render cron every 10 minutes, calls `/api/cron/messages` with `CRON_SECRET` |
+| Cron | Render cron every 10 minutes, calls `/api/cron/maintenance` with `CRON_SECRET` |
 | Domain | Client domain (or `<slug>.polarbeam.dev` interim) |
 | Migrations | `preDeployCommand: pnpm prisma migrate deploy`; `MIGRATE_ON_START=false` |
 | Deploys | `autoDeployTrigger: checksPass` |
 
-Per client: `SITE_MODE=client`, `SINGLE_TENANT_SLUG`, `SEED_ON_START=false`, client domain, and the client's Razorpay/WhatsApp/AI credentials.
+Per client: `SITE_MODE=client`, `SINGLE_TENANT_SLUG`, `SEED_ON_START=false`, client domain, and the client's Razorpay/AI credentials.
 
 ### 7.2 Cron and migrations
 
 - `MIGRATE_ON_START` env flag: entrypoint migrates only when true. Docker Compose keeps the current self-migrating behaviour; paid clients use Render pre-deploy.
-- Cron route acquires a Postgres advisory lock (`pg_try_advisory_lock`) before dispatching. Overlapping runs return `{ skipped: true }` instead of double-sending.
-- Cron is idempotent enough to retry: queued messages are marked before/after send; failed sends stay `FAILED` and are visible in the dashboard.
-- Demo cron: `.github/workflows/slotwise-keepalive.yml` handles both `/api/ping` (every 10 min) and `/api/cron/messages` (every 30 min). Requires repository secrets `SLOTWISE_CRON_SECRET` and optionally `SLOTWISE_URL` (defaults to `https://slotwise.polarbeam.dev`).
+- Cron route acquires a Postgres advisory lock (`pg_try_advisory_lock`) before expiring unpaid holds. Overlapping runs return `{ skipped: true }`.
+- Hold expiry is idempotent: it only transitions expired `PENDING_PAYMENT` bookings to `CANCELLED`.
+- Demo cron: `.github/workflows/slotwise-keepalive.yml` handles both `/api/ping` (every 10 min) and `/api/cron/maintenance` (every 30 min). Requires repository secrets `SLOTWISE_CRON_SECRET` and optionally `SLOTWISE_URL` (defaults to `https://slotwise.polarbeam.dev`).
 - Paid client cron: Render cron job runs the Docker image with `node -e "fetch(...)"` (the slim image has Node but no curl).
 
 ### 7.3 Backups and restore
@@ -284,15 +284,15 @@ Per client: `SITE_MODE=client`, `SINGLE_TENANT_SLUG`, `SEED_ON_START=false`, cli
 - Render deploy-failure and service-unhealthy email alerts (client stacks).
 - External uptime check (UptimeRobot free) on `/api/health` every 5 minutes for client stacks; demo relies on the Actions workflow and a daily deep check.
 - Alert to `hello@polarbeam.dev`.
-- Weekly manual check: failed messages, pending payments, disk usage, DB connections, error logs.
+- Weekly manual check: pending payments, disk usage, DB connections, error logs, and backup/cron workflows.
 - Demo-specific: GitHub Actions scheduled workflows are disabled after 60 days without repo activity; any push re-enables, and the workflow includes `workflow_dispatch`.
 
 ### 7.5 Secrets
 
 - All secrets stay in Render environment variables. Never in the repo, docs, logs, or chat.
-- Per client: `DATABASE_URL`, `NEXTAUTH_SECRET`, `CRON_SECRET`, Razorpay keys/webhook secret, WhatsApp tokens/app secret/verify token, AI key if the client brings their own.
+- Per client: `DATABASE_URL`, `NEXTAUTH_SECRET`, `CRON_SECRET`, Razorpay keys/webhook secret, AI key if the client brings their own.
 - Generate `NEXTAUTH_SECRET` and `CRON_SECRET` with `openssl rand -base64 32`.
-- Rotation: rotate `CRON_SECRET` by updating Render and the cron job together; rotate Razorpay/WhatsApp keys in the provider dashboard, then Render.
+- Rotation: rotate `CRON_SECRET` by updating Render and the cron job together; rotate Razorpay keys in the provider dashboard, then Render.
 - Offboarding: export data, revoke provider keys, suspend the Render service, then delete resources only after the retention window and written confirmation.
 
 ### 7.6 Upgrades
@@ -306,7 +306,7 @@ Per client: `SITE_MODE=client`, `SINGLE_TENANT_SLUG`, `SEED_ON_START=false`, cli
 
 New docs:
 
-- `docs/CLIENT_ONBOARDING.md`: signed quote → Render stack → DNS → env vars → migrate → `tenant:create` → configure services/staff/hours/policies/FAQs → Razorpay webhook → WhatsApp templates/webhook → test booking/payment/message → owner password handover → go-live checklist.
+- `docs/CLIENT_ONBOARDING.md`: signed quote → Render stack → DNS → env vars → migrate → `tenant:create` → configure services/staff/hours/policies/FAQs → Razorpay webhook → test booking/payment → owner password handover → go-live checklist.
 - `docs/OPERATIONS.md`: backups, restore, monitoring, incident response, key rotation, upgrade, offboarding.
 - `docs/QUOTE_TEMPLATE.md`: scope, exclusions, payment terms, client responsibilities.
 - `docs/DPA_TEMPLATE.md`: data processing terms.
@@ -319,13 +319,13 @@ New docs:
 | `SITE_MODE` | All | `demo` or `client`; default `demo` |
 | `SINGLE_TENANT_SLUG` | Client | Required when `SITE_MODE=client` |
 | `SITE_NAME` | All | Metadata/branding; defaults to SlotWise |
-| `SALES_WHATSAPP` | Demo/sales | Digits only, e.g. `918127679906` |
+| `SALES_PHONE` | Demo/sales | Digits only, e.g. `918127679906` |
 | `SALES_EMAIL` | Demo/sales | e.g. `hello@polarbeam.dev` |
 | `LEAD_NOTIFY_EMAIL` | Demo/sales | Where setup requests are emailed |
 | `BREVO_API_KEY` | Demo/sales | Optional; leads are stored even without it |
 | `MIGRATE_ON_START` | All | `true` for Docker Compose, `false` on Render |
 
-Existing variables (`DATABASE_URL`, `NEXTAUTH_*`, `CRON_SECRET`, `PAYMENTS_MODE`, `RAZORPAY_*`, `WHATSAPP_*`, `AI_PROVIDER`, `OPENAI_*`, `ANTHROPIC_*`) are unchanged.
+Existing variables (`DATABASE_URL`, `NEXTAUTH_*`, `CRON_SECRET`, `PAYMENTS_MODE`, `RAZORPAY_*`, `AI_PROVIDER`, `OPENAI_*`, `ANTHROPIC_*`) are unchanged.
 
 ## 9. Cost model
 
@@ -343,7 +343,7 @@ Free-tier limits are real: no SLA, cold starts if keepalive fails, 100 CU-hours/
 - Web `0.5c-512mb`: ~$7/month
 - Postgres `0.1c-256mb`: ~$6/month
 - Cron: ~$1/month minimum
-- **Total: ~$14/month** before domain, AI, and WhatsApp usage.
+- **Total: ~$14/month** before domain and AI usage.
 
 Client stacks are never deployed on free tiers: the setup fee pays for the first paid stack, and the monthly fee covers hosting, messaging, AI, and support. Setup fees cover onboarding labour.
 
@@ -381,10 +381,10 @@ These are deliberate. They can be added after paying clients reveal which ones m
 - `/` redirects to `/b/<slug>`; no marketing page or demo links.
 - `/login` has no prefilled credentials and no demo-account buttons.
 - Owner can sign in, change password, and is signed out of all other sessions.
-- A booking can be created, paid (mock or Razorpay test), confirmed, and messaged.
+- A booking can be created, paid (mock or Razorpay test), confirmed, and recorded.
 - Dashboard shows only that tenant's data.
 - `/api/health` returns 200 and `/api/ping` returns 200 without touching the DB.
-- `/api/cron/messages` returns 401 without the secret and 200 with it; overlapping calls are skipped.
+- `/api/cron/maintenance` returns 401 without the secret and 200 with it; overlapping calls are skipped.
 - Security headers are present.
 - `scripts/verify-deployment.ts` passes against the deployed URL.
 - Restore drill succeeds from a Render backup into a scratch database.
@@ -412,7 +412,7 @@ Resolved (December 2026):
 | --- | --- |
 | Sales model | Done-for-you |
 | Tenancy | Dedicated deployment per paying client |
-| Launch pricing | ₹2,499 / ₹4,999 / ₹9,999 monthly + setup fees; GST extra; WhatsApp/Razorpay fees passed through at cost |
+| Launch pricing | ₹1,499 / ₹2,999 / ₹4,999 monthly + ₹4,999 / ₹9,999 / ₹19,999 setup; GST extra; Razorpay fees passed through at cost |
 | Sales contact | `hello@polarbeam.dev`, `+91 81276 79906` |
 | Legal wording | Polarbeam Studio, freelance practice of Yash Verma, India; add registered address/GSTIN when supplied |
 | Demo domain | `slotwise.polarbeam.dev` |
@@ -421,8 +421,7 @@ Resolved (December 2026):
 | Lead notification | Brevo email to `hello@polarbeam.dev`; DB is source of truth |
 | Staging client | Rehearse locally for the first client; add a paid staging stack only if needed |
 
-Before publishing, the owner still needs to supply:
+Before publishing final legal terms, the owner still needs to supply:
 
 - Registered legal name/address and GSTIN, if different from the wording above.
-- Brevo API key (or add it directly to Render).
-- Render, Neon, and Cloudflare access when we deploy.
+- A recovery copy of `SLOTWISE_BACKUP_PASSPHRASE` in the password manager.

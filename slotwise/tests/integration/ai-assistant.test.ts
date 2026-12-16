@@ -191,7 +191,7 @@ describe("assistant session orchestration", () => {
   it("persists the transcript and honours human handoff", async () => {
     const first = await handleAssistantTurn({
       tenant: fixture.tenant,
-      channel: "WHATSAPP",
+      channel: "WEB",
       phone: "+919876540001",
       message: "I want to talk to a human",
     });
@@ -214,7 +214,7 @@ describe("assistant session orchestration", () => {
     const followUp = await handleAssistantTurn({
       tenant: fixture.tenant,
       sessionId: first.sessionId,
-      channel: "WHATSAPP",
+      channel: "WEB",
       phone: "+919876540001",
       message: "hello?",
     });
@@ -224,7 +224,7 @@ describe("assistant session orchestration", () => {
     const reset = await handleAssistantTurn({
       tenant: fixture.tenant,
       sessionId: first.sessionId,
-      channel: "WHATSAPP",
+      channel: "WEB",
       phone: "+919876540001",
       message: "MENU",
     });

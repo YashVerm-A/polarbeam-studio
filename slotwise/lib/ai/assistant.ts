@@ -34,13 +34,6 @@ export async function handleAssistantTurn(input: AssistantTurnInput): Promise<As
         })
       : null;
 
-  if (!session && channel === "WHATSAPP" && input.phone) {
-    session = await prisma.aiSession.findFirst({
-      where: { tenantId: tenant.id, channel: "WHATSAPP", phone: input.phone },
-      orderBy: { updatedAt: "desc" },
-    });
-  }
-
   if (!session) {
     session = await prisma.aiSession.create({
       data: {
@@ -201,22 +194,4 @@ export async function getAiTranscript(tenantId: string, sessionId: string) {
     },
   });
   return session;
-}
-
-export async function listWhatsAppSessions(tenantId: string) {
-  return prisma.aiSession.findMany({
-    where: { tenantId, channel: "WHATSAPP" },
-    orderBy: { updatedAt: "desc" },
-    take: 40,
-    include: {
-      messages: { orderBy: { createdAt: "desc" }, take: 1 },
-    },
-  });
-}
-
-export async function latestWebSessionForPhone(tenantId: string, phone: string) {
-  return prisma.aiSession.findFirst({
-    where: { tenantId, phone, channel: "WEB" },
-    orderBy: { updatedAt: "desc" },
-  });
 }

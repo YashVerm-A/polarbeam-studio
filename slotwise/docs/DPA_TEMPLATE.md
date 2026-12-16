@@ -18,26 +18,25 @@ and
 
 ## 1. Background
 
-The Client uses the SlotWise booking and customer-support service deployed at [domain] (the “Service”) to manage appointments, payments, and customer communications for its business. The Client controls the customer and booking data submitted to the Service. Polarbeam processes that data only to provide, secure, and support the Service.
+The Client uses the SlotWise booking service deployed at [domain] (the “Service”) to manage appointments, customers, and payments for its business. The Client controls the customer and booking data submitted to the Service. Polarbeam processes that data only to provide, secure, and support the Service.
 
 ## 2. Subject matter and duration
 
 - **Subject:** Processing of personal data of the Client’s customers and prospects as necessary to operate the Service.
 - **Duration:** For the term of the Client’s subscription and the wind-down/retention period in section 8.
 - **Categories of data subjects:** The Client’s customers and potential customers; staff members whose names/schedules are entered into the Service.
-- **Categories of personal data:** Name, phone number, optional email, booking details, service/staff preference, notes, message content, opt-out status, payment reference/status (card data is handled by Razorpay, not Polarbeam), IP/request metadata used for security/rate limiting.
-- **Nature of processing:** Hosting, storage, retrieval, transmission (email/WhatsApp/AI assistant where enabled), backup, and support.
+- **Categories of personal data:** Name, phone number, optional email, booking details, service/staff preference, notes, AI chat transcript content, payment reference/status (card data is handled by Razorpay, not Polarbeam), IP/request metadata used for security/rate limiting.
+- **Nature of processing:** Hosting, storage, retrieval, AI assistant processing where enabled, backup, and support.
 
 ## 3. Purpose
 
 Polarbeam processes personal data only on documented instructions of the Client, which are these terms and the Client’s configuration of the Service, to:
 
-1. Provide the booking page, dashboard, reminders, and related features.
+1. Provide the booking page, dashboard, hold expiry, and related features.
 2. Process deposits/payments through the Client’s own Razorpay account and record payment status.
-3. Send messages from the Client’s own WhatsApp Business account when enabled.
-4. Generate AI assistant replies when enabled by the Client.
-5. Secure, troubleshoot, backup, restore, and maintain the Service.
-6. Comply with applicable law.
+3. Generate AI assistant replies when enabled by the Client.
+4. Secure, troubleshoot, backup, restore, and maintain the Service.
+5. Comply with applicable law.
 
 Polarbeam does not sell personal data, use it for advertising, or use it to train general AI models. Polarbeam does not use the Client’s data for any purpose other than providing and supporting the Service without the Client’s written instruction or as required by law.
 
@@ -45,7 +44,7 @@ Polarbeam does not sell personal data, use it for advertising, or use it to trai
 
 The Client is responsible for:
 
-1. Providing clear notices to its customers and obtaining valid consent or other lawful basis for data collection and for receiving messages.
+1. Providing clear notices to its customers and obtaining valid consent or other lawful basis for data collection and, where enabled, AI chat processing.
 2. Configuring the Service accurately (services, policies, FAQs, recipient lists) and maintaining its own integrations/accounts.
 3. Responding to its customers’ requests and providing them with its privacy notice and contact details.
 4. Complying with applicable Indian laws, including the Digital Personal Data Protection Act, 2023, and consumer-protection rules.
@@ -69,7 +68,6 @@ As of the effective date, Polarbeam uses:
 | Cloudflare, Inc. | DNS | Global |
 | Brevo (Sendinblue) | Transactional email notifications | EU/Global |
 | Razorpay Software Private Limited | Payments and refunds, in the Client’s account | India |
-| Meta Platforms, Inc. | WhatsApp Cloud API messages, in the Client’s WhatsApp Business account | Global |
 | OpenAI, L.L.C. or Anthropic, PBC | AI assistant replies, only if enabled by the Client | Global |
 
 Polarbeam will give the Client reasonable advance notice of any material change to subprocessors used for the Client’s data, and the Client may object on reasonable data-protection grounds. The Client authorises the use of the subprocessors listed for the term.
@@ -92,7 +90,7 @@ The Client chooses the hosting region during onboarding (default Singapore). Sub
 
 ## 9. AI assistant data (if enabled)
 
-When the AI assistant is enabled, customer messages and relevant business facts may be sent to the selected AI provider to generate a reply. The Client chooses whether to enable this feature and which provider/key to use. Polarbeam does not use those messages for model training; the provider’s own terms govern its handling. If the Client does not want AI processing, set `AI_PROVIDER=mock` or leave the AI provider disabled.
+When the AI assistant is enabled, customer chat inputs and relevant business facts may be sent to the selected AI provider to generate a reply. The Client chooses whether to enable this feature and which provider/key to use. Polarbeam does not use those inputs for model training; the provider’s own terms govern its handling. If the Client does not want AI processing, set `AI_PROVIDER=mock` or leave the AI provider disabled.
 
 ## 10. Audit and cooperation
 

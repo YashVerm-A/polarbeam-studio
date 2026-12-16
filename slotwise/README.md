@@ -1,12 +1,24 @@
 # SlotWise
 
-**Appointments, payments and follow-ups for Indian service businesses.**
+**Appointments, payments and an AI front desk for Indian service businesses.**
 
-SlotWise is a multi-tenant booking platform for salons, clinics, gyms, tutors and studios. Customers book from a branded page or a Hinglish-speaking AI assistant. Owners get a live calendar, customer history, no-show risk, WhatsApp reminders and revenue analytics — without stitching together five tools.
+SlotWise is a multi-tenant booking platform for salons, clinics, gyms, tutors and studios. Customers book from a branded page or a Hinglish-speaking AI assistant. Owners get a live calendar, customer history, no-show risk, UPI deposits and revenue analytics — without stitching together five tools.
 
-It is sold **done-for-you**: `slotwise.polarbeam.dev` is the sales site and live demo, and each paying client gets a **dedicated deployment** (own Render web service, Postgres, cron, domain, and Razorpay/WhatsApp/AI credentials) provisioned from the setup fee. See [`docs/SELLABLE_V1.md`](docs/SELLABLE_V1.md).
+It is sold **done-for-you**: `slotwise.polarbeam.dev` is the sales site and live demo, and each paying client gets a **dedicated deployment** (own Render web service, Postgres, cron, domain, and Razorpay/AI credentials) provisioned from the setup fee. See [`docs/SELLABLE_V1.md`](docs/SELLABLE_V1.md).
 
-Everything runs in **mock mode with zero API keys**, so the full product can be demoed offline. Razorpay, WhatsApp Cloud API and real LLM providers are implemented and switch on with environment variables.
+Everything runs in **mock mode with zero API keys**, so the full product can be demoed offline. Razorpay and real LLM providers are implemented and switch on with environment variables.
+
+---
+
+## Launch pricing
+
+| Plan | Monthly | Setup | Includes |
+| --- | --- | --- | --- |
+| Starter | ₹1,499 | ₹4,999 | One location, booking page, deposits, owner dashboard, customer records |
+| Growth | ₹2,999 | ₹9,999 | Everything in Starter plus AI assistant, risk scoring, and analytics |
+| Multi-site | ₹4,999 | ₹19,999 | Up to five locations, consolidated reporting, priority support, and custom policies |
+
+Prices exclude GST. Razorpay payment fees are passed through at cost. Final scope is confirmed on the setup call. The source of truth is [`lib/pricing.ts`](lib/pricing.ts).
 
 ---
 
@@ -14,14 +26,14 @@ Everything runs in **mock mode with zero API keys**, so the full product can be 
 
 | Area | Capabilities |
 | --- | --- |
-| Public booking | Branded page at `/b/[slug]`, service → staff/any → date → time → contact → deposit/full payment → receipt and `.ics` download |
+| Public booking | Branded page at `/b/[slug]`, service → staff/any → date → time → contact → deposit/full payment → receipt, confirmation page and `.ics` download |
 | Slot engine | Working hours, service duration, before/after buffers, staff holidays, business holidays, lead time, existing bookings, 15-minute payment holds |
 | Concurrency | Postgres exclusion constraint plus serializable transactions and retry — two customers cannot take the same slot, even in a race |
-| Owner dashboard | Today, bookings with filters, customer profiles, services and pricing, team and weekly hours, time off, message log, WhatsApp simulator, analytics, settings |
-| AI assistant | Web chat and WhatsApp, tool calling for live availability, create/reschedule/cancel, FAQs, human handoff; English, Hindi and Hinglish |
-| Risk engine | Transparent weighted score with Low/Medium/High badges; high-risk bookings get a minimum 20% deposit and an extra reminder |
-| WhatsApp automation | Confirmation, 24-hour and 2-hour reminders, review requests, win-back, opt-out/opt-in, delivery log, approved-template support and webhook dedupe |
+| Owner dashboard | Today, bookings with filters, customer profiles, services and pricing, team and weekly hours, time off, analytics, settings |
+| AI assistant | Web chat, tool calling for live availability, create/reschedule/cancel, FAQs, human handoff; English, Hindi and Hinglish |
+| Risk engine | Transparent weighted score with Low/Medium/High badges; high-risk bookings get a minimum 20% deposit |
 | Payments | Mock UPI/Razorpay checkout for demos, real Razorpay orders, signature verification, webhook reconciliation and policy-based refunds |
+| Maintenance | Scheduled `/api/cron/maintenance` expires unpaid payment holds after 15 minutes; advisory lock skips overlapping runs |
 | Analytics | Revenue, bookings per day, top services, repeat-customer rate, no-show rate and peak hours (Recharts) |
 | Tenancy | Every query is scoped by `tenantId`; route handlers derive the tenant only from the session; tests prove cross-tenant isolation |
 
@@ -40,7 +52,7 @@ Start the stack, then open:
 | Glow & Co. salon | `owner@demo-salon.test` | `demo1234` |
 | Twine Health clinic | `owner@demo-clinic.test` | `demo1234` |
 
-The seed creates six weeks of realistic appointments around today, payments, customers and a populated WhatsApp log. Search **Yash Thakkar** in Bookings to see a High-risk badge, and look for **Sana Qureshi** at the clinic for a second one.
+The seed creates six weeks of realistic appointments around today, payments and customers. Search **Yash Thakkar** in Bookings to see a High-risk badge, and look for **Sana Qureshi** at the clinic for a second one.
 
 ---
 
@@ -70,14 +82,14 @@ The database is exposed on `localhost:5434` by default (`DB_PORT` changes it). O
 
 ### Hosted demo + sales site (free launch)
 
-The repository root has a [`render.yaml`](../render.yaml) blueprint for a **free** Render web service. The database is a free **Neon Postgres** project because Render's free Postgres expires after 30 days. Keepalive, cron, and the nightly encrypted backup run from GitHub Actions.
+The repository root has a [`render.yaml`](../render.yaml) blueprint for a **free** Render web service. The database is a free **Neon Postgres** project because Render's free Postgres expires after 30 days. Keepalive, maintenance cron, and the nightly encrypted backup run from GitHub Actions.
 
 | Resource | Setting |
 | --- | --- |
 | Domain | `https://slotwise.polarbeam.dev` (Cloudflare DNS-only CNAME to Render) |
 | Web | Render free Docker service (`slotwise/`), health `/api/health`, Singapore |
 | Database | Neon free Postgres, direct connection string in `DATABASE_URL` |
-| Keepalive | `.github/workflows/slotwise-keepalive.yml`: `/api/ping` every 10 min (DB-free), `/api/cron/messages` every 30 min |
+| Keepalive | `.github/workflows/slotwise-keepalive.yml`: `/api/ping` every 10 min (DB-free), `/api/cron/maintenance` every 30 min |
 | Backup | `.github/workflows/slotwise-backup.yml`: nightly encrypted `pg_dump` artifact, 7-day retention |
 
 GitHub Actions [`slotwise-ci.yml`](../.github/workflows/slotwise-ci.yml) runs typecheck, unit, integration, build, and Playwright against a Postgres service on every push/PR touching `slotwise/`.
@@ -115,8 +127,8 @@ Open <http://localhost:3100>. Useful commands:
 
 ```bash
 pnpm typecheck
-pnpm test                        # 42 unit tests
-pnpm test:integration            # 39 database/integration tests
+pnpm test                        # 39 unit tests
+pnpm test:integration            # 35 database/integration tests
 pnpm test:e2e                    # 5 Playwright journeys
 pnpm db:seed                     # rebuild only the two demo tenants
 pnpm tenant:create -- --name "New Client" --slug new-client \
@@ -135,7 +147,7 @@ pnpm verify:deployment -- --url https://slotwise.polarbeam.dev --mode demo
 flowchart LR
   subgraph Clients
     Public["Public booking page"]
-    Chat["Web chat · WhatsApp"]
+    Chat["Web chat"]
     Owner["Owner dashboard"]
   end
 
@@ -143,10 +155,9 @@ flowchart LR
     Routes["Thin route handlers<br/>Zod · rate limiting · signatures"]
     Booking["lib/booking<br/>slots · availability · transactions"]
     AI["lib/ai<br/>tools · mock + real providers"]
-    Jobs["lib/jobs<br/>reminders · review · win-back"]
+    Jobs["lib/jobs<br/>hold expiry"]
     Risk["lib/risk<br/>transparent scorer"]
     Pay["lib/payments<br/>mock · Razorpay · refunds"]
-    WA["lib/whatsapp<br/>templates · webhook · opt-out"]
   end
 
   subgraph Data
@@ -155,11 +166,10 @@ flowchart LR
 
   subgraph External["External services (env-gated)"]
     RZ["Razorpay / UPI"]
-    Meta["WhatsApp Cloud API"]
     LLM["OpenAI-compatible / Anthropic"]
   end
 
-  Cron["Cron<br/>/api/cron/messages"] --> Jobs
+  Cron["Cron<br/>/api/cron/maintenance"] --> Jobs
 
   Public --> Routes
   Chat --> Routes
@@ -168,15 +178,12 @@ flowchart LR
   Routes --> AI
   Routes --> Jobs
   Routes --> Pay
-  Routes --> WA
   Booking --> Risk
   Booking --> PG
   AI --> Booking
   AI --> PG
   Jobs --> PG
-  Jobs --> WA
   Pay --> RZ
-  WA --> Meta
   AI --> LLM
 ```
 
@@ -185,7 +192,7 @@ The app is deliberately layered:
 - **Route handlers** validate input, rate limit public endpoints, authenticate owners and translate errors. No business rules live there.
 - **`lib/booking`** owns slot generation and the booking state machine.
 - **`lib/ai`** owns the tool schema shared by the mock state machine and real providers.
-- **`lib/payments`**, **`lib/whatsapp`** and **`lib/risk`** are independent and replaceable.
+- **`lib/payments`** and **`lib/risk`** are independent and replaceable.
 - **`lib/repositories`** is the only place that reads/writes tenant data, with `tenantId` required in every owner-facing query.
 
 Key directories:
@@ -200,10 +207,9 @@ lib/
   booking/             slots, availability, create/cancel/reschedule
   ai/                  tools, deterministic mock, OpenAI/Anthropic adapters
   payments/            mock checkout, Razorpay, refund policy
-  whatsapp/            templates, send, inbound parsing, opt-out
-  jobs/                reminder/review/win-back queue and dispatch
+  jobs/                hold expiry and advisory cron lock
   risk/                rule engine and thresholds
-prisma/                schema, migration, deterministic seed
+prisma/                schema, migrations, deterministic seed
 tests/                 unit, integration and Playwright E2E
 ```
 
@@ -220,7 +226,7 @@ A slot is valid only when **all** of these are true:
 5. The padded block (`start - bufferBefore` → `end + bufferAfter`) does not overlap a confirmed, completed or active pending-payment booking.
 6. The requested start time is one of the generated slots — clients cannot invent an off-grid time.
 
-Unpaid bookings hold the slot for 15 minutes. The cron route expires them. A Postgres exclusion constraint is the final arbiter:
+Unpaid bookings hold the slot for 15 minutes. The maintenance cron route expires them. A Postgres exclusion constraint is the final arbiter:
 
 ```sql
 EXCLUDE USING gist (
@@ -257,13 +263,13 @@ All times are stored as UTC and generated/rendered in the tenant's timezone (`As
 - **Medium** 25–44
 - **Low** < 25
 
-High-risk bookings always request at least a **20% deposit**, even if the business normally takes none, and queue an extra reminder. The score is calculated *before* payment; a deposit is a mitigation, not evidence that the customer showed up.
+High-risk bookings always request at least a **20% deposit**, even if the business normally takes none. The score is calculated *before* payment; a deposit is a mitigation, not evidence that the customer showed up.
 
 ---
 
 ## AI assistant
 
-The assistant is available in the public page chat widget and over WhatsApp. It never invents prices or slots: every factual answer comes from tenant data or a tool result. If a provider fails, it says so and links to the booking page rather than guessing.
+The assistant is available in the public page chat widget. It never invents prices or slots: every factual answer comes from tenant data or a tool result. If a provider fails, it says so and links to the booking page rather than guessing.
 
 Tools exposed to both the deterministic mock and real providers:
 
@@ -291,44 +297,24 @@ Human handoff marks the AI session as handed off and stops automated attempts un
 
 ---
 
-## WhatsApp automation
+## Maintenance cron
 
-`lib/jobs/messages.ts` queues messages when a booking is created, paid, rescheduled, completed or cancelled. The cron route dispatches due messages and expires unpaid holds.
-
-| Message | Trigger |
-| --- | --- |
-| `CONFIRMATION` | Booking confirmed or deposit paid |
-| `REMINDER_24H` | 24 hours before the appointment |
-| `REMINDER_2H` | 2 hours before |
-| `REMINDER_EXTRA` | High-risk booking only |
-| `REVIEW_REQUEST` | After completion |
-| `WINBACK` | Customer has not visited for 45+ days (cron `?winback=1`) |
-| `AUTO_REPLY` | AI response to an inbound WhatsApp message |
-
-In mock mode every send is recorded in the Message log as `MOCKED` — nothing leaves the machine. In live mode the same functions call the WhatsApp Cloud API with approved templates (or plain text inside the 24-hour service window).
-
-Inbound features:
-
-- `X-Hub-Signature-256` verification with `WHATSAPP_APP_SECRET`.
-- Webhook event dedupe by provider message id.
-- Tenant resolution by WhatsApp phone number id.
-- `STOP`, `UNSUBSCRIBE`, `OPT OUT`, `OPTOUT`, `BAND KARO` opt the customer out and cancel queued reminders.
-- `START`, `UNSTOP`, `SUBSCRIBE` opt back in.
-
-Test it without WhatsApp credentials: sign in, open **WhatsApp simulator**, and send `Hi, kal shaam haircut available hai?`.
+Unpaid bookings hold their slot for 15 minutes. `lib/jobs/holds.ts` expires stale `PENDING_PAYMENT` rows and releases the slot. `GET` or `POST /api/cron/maintenance` runs the expiry with a Postgres advisory lock so overlapping runs skip instead of racing.
 
 Cron locally:
 
 ```bash
-curl -H "Authorization: Bearer $CRON_SECRET" \
-  "http://localhost:3100/api/cron/messages?winback=1"
+curl -X POST -H "Authorization: Bearer $CRON_SECRET" \
+  "http://localhost:3100/api/cron/maintenance"
 ```
+
+The GitHub Actions keepalive workflow calls this route every 30 minutes for the hosted demo.
 
 ---
 
 ## Payments and refunds
 
-`PAYMENTS_MODE=mock` (default) gives a realistic UPI/Razorpay-looking checkout without a merchant account. The public flow shows the exact deposit, captures the payment, marks the booking confirmed and queues WhatsApp messages.
+`PAYMENTS_MODE=mock` (default) gives a realistic UPI/Razorpay-looking checkout without a merchant account. The public flow shows the exact deposit, captures the payment, marks the booking confirmed and shows the confirmation page with a receipt and calendar file.
 
 Live mode uses Razorpay Orders:
 
@@ -349,7 +335,7 @@ Refunds follow the **tenant's** policy (`cancellationWindowHours` + `refundPolic
 - Login attempts are rate-limited in middleware; `POST /api/leads` is rate-limited and honeypot-protected.
 - Security headers (HSTS, nosniff, frame deny, referrer policy, permissions policy) are set in `next.config.mjs`; `x-powered-by` is disabled.
 - `/api/health` checks the database; `/api/ping` is a DB-free liveness endpoint for the Render keepalive.
-- `/api/cron/messages` requires `CRON_SECRET` and takes a Postgres advisory lock so overlapping runs skip instead of double-sending.
+- `/api/cron/maintenance` requires `CRON_SECRET` and takes a Postgres advisory lock so overlapping runs skip.
 - Public availability/booking endpoints accept a business slug plus IDs, and the service layer re-checks that the service and staff belong to that tenant.
 - Public endpoints use an in-process sliding-window rate limiter.
 - Webhooks verify signatures and deduplicate provider event ids.
@@ -391,17 +377,12 @@ The data is computed from real bookings and payments — not hard-coded demo num
 | `DATABASE_URL` | — | Postgres connection string |
 | `NEXTAUTH_URL` | `http://localhost:3100` | Public origin used by Auth.js |
 | `NEXTAUTH_SECRET` | — | JWT/session signing secret |
-| `APP_URL` | `http://localhost:3100` | Links in messages, ICS and AI replies |
-| `CRON_SECRET` | — | Bearer token for `/api/cron/messages` |
+| `APP_URL` | `http://localhost:3100` | Links in ICS, confirmations and AI replies |
+| `CRON_SECRET` | — | Bearer token for `/api/cron/maintenance` |
 | `PAYMENTS_MODE` | `mock` | `mock` or `live` |
 | `RAZORPAY_KEY_ID` | — | Razorpay key id |
 | `RAZORPAY_KEY_SECRET` | — | Razorpay key secret |
 | `RAZORPAY_WEBHOOK_SECRET` | — | Webhook HMAC secret |
-| `WHATSAPP_MODE` | `mock` | `mock` or `live` |
-| `WHATSAPP_VERIFY_TOKEN` | `slotwise-verify` | Meta webhook verification |
-| `WHATSAPP_ACCESS_TOKEN` | — | Cloud API bearer token |
-| `WHATSAPP_PHONE_NUMBER_ID` | — | Default sender number id |
-| `WHATSAPP_APP_SECRET` | — | Inbound signature secret |
 | `AI_PROVIDER` | `mock` | `mock`, `openai`, `anthropic` |
 | `AI_MODEL` | provider default | Optional model override |
 | `OPENAI_API_KEY` | — | OpenAI-compatible key |
@@ -413,7 +394,7 @@ The data is computed from real bookings and payments — not hard-coded demo num
 | `SITE_MODE` | `demo` | `demo` (sales site + demos) or `client` (single tenant) |
 | `SINGLE_TENANT_SLUG` | — | Required when `SITE_MODE=client`; `/` redirects to `/b/<slug>` |
 | `SITE_NAME` | `SlotWise` | Brand name in metadata and client-mode UI |
-| `SALES_WHATSAPP` | `918127679906` | Public sales WhatsApp number (digits only) |
+| `SALES_PHONE` | `918127679906` | Public sales phone number (digits only) |
 | `SALES_EMAIL` | `hello@polarbeam.dev` | Public sales email and login help address |
 | `LEAD_NOTIFY_EMAIL` | — | Where setup requests are emailed (e.g. `hello@polarbeam.dev`) |
 | `LEAD_FROM_EMAIL` | `hello@polarbeam.dev` | Verified Brevo sender for lead notifications |
@@ -435,20 +416,6 @@ Secrets are never required for the demo. `.env` and `.env.local` are git-ignored
 8. Keep the webhook endpoint public but rate-limited at your edge; the app verifies every signature.
 
 Card data never touches SlotWise. Checkout is hosted by Razorpay.
-
-## Going live with WhatsApp Cloud API
-
-1. Create a Meta developer app with the WhatsApp product and a WhatsApp Business Account.
-2. Add a business phone number and note its **phone number id**.
-3. Generate a permanent system-user access token with `whatsapp_business_messaging`.
-4. Set `WHATSAPP_MODE=live`, `WHATSAPP_ACCESS_TOKEN`, `WHATSAPP_PHONE_NUMBER_ID` and `WHATSAPP_APP_SECRET`.
-5. Set the webhook callback to `https://your-domain/api/whatsapp/webhook` and the verify token to `WHATSAPP_VERIFY_TOKEN`.
-6. Subscribe to the `messages` field.
-7. Create and get approval for utility templates for confirmation, 24h reminder, 2h reminder, review request and win-back. Keep names/variables aligned with `lib/whatsapp/templates.ts`.
-8. Map each client's number: set `Tenant.whatsappPhoneNumberId` to the phone number id. Inbound messages are routed to that tenant.
-9. Send a test message from a real phone; check the Message log for `SENT`, then reply `STOP` and verify opt-out.
-
-Outside the 24-hour customer-service window, WhatsApp requires approved templates. Inside it, free-form replies are allowed. SlotWise records both paths in the same log.
 
 ## Going live with a real LLM
 
@@ -493,10 +460,9 @@ The brief asked for sensible defaults rather than questions. These are deliberat
 - **Auth:** email + password via Auth.js credentials, JWT sessions, one owner account per tenant in v1. New tenants are provisioned with `pnpm tenant:create`; there is no public signup.
 - **Payments:** deposits are a percentage of service price; the tenant default can be overridden per service. High risk forces at least 20%. Pending payments hold a slot for 15 minutes.
 - **Cancellations:** the tenant policy (`cancellationWindowHours` + free-text `refundPolicy`) is authoritative. Refunds apply to captured money only; no payment means no refund.
-- **Reminders:** driven by a cron route rather than a separate worker/queue, to keep the demo one-command. The dispatch function is idempotent and can be moved to a queue later.
+- **Holds:** a single scheduled maintenance endpoint expires unpaid holds; production can call it from any scheduler.
 - **Risk:** rule-based and explainable in v1. The interface returns score/level/reasons so a model can replace it.
 - **AI:** mock mode is a deterministic state machine, not a canned script; it uses the same tools and tenant facts as real providers. Real providers are optional.
-- **WhatsApp:** one Cloud API number can map to one tenant via `whatsappPhoneNumberId`; templates must be approved by Meta in live mode.
 - **Rate limiting:** in-process sliding window, suitable for a single instance. Replace with Redis/Upstash for horizontal scaling.
 - **Tenant isolation:** enforced in the repository/service layer and tested; Postgres RLS is a production hardening step, not a v1 dependency.
 - **Styling:** Tailwind + shadcn-style primitives, local Fraunces/Manrope fonts so builds work offline.
@@ -519,12 +485,10 @@ Planned after paying-client feedback:
 
 - Replace the in-process rate limiter with Redis or an edge limiter.
 - Add PostgreSQL RLS policies or a dedicated schema-per-tenant strategy for defence in depth.
-- Move reminders/win-back to a durable queue (BullMQ, SQS, Cloud Tasks) with retries and dead-letter handling.
 - Run migrations as a separate deploy job; use a slim standalone runtime image.
-- Add structured logs, traces, error reporting and alerting for failed webhooks/messages.
+- Add structured logs, traces, error reporting and alerting for failed webhooks.
 - Enable database backups and point-in-time recovery; test restores.
 - Add audit logs for staff changes, refunds and settings edits.
-- Get WhatsApp templates approved before promising reminder timelines.
 - Review DPDP Act obligations, consent language and data-retention policy with the client.
 - Add per-tenant usage limits and billing if this becomes self-serve SaaS.
 
@@ -537,6 +501,6 @@ Built as the seventh project in the Polarbeam Studio portfolio. Every external i
 - Next.js 14 App Router, TypeScript, Tailwind
 - PostgreSQL 16, Prisma 6
 - Auth.js / NextAuth
-- Razorpay, WhatsApp Cloud API
+- Razorpay
 - OpenAI-compatible and Anthropic providers
 - Recharts, date-fns-tz, Zod, Vitest, Playwright

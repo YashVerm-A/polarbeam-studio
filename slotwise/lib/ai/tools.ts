@@ -176,7 +176,7 @@ export async function createBookingTool(input: {
   name: string;
   phone: string;
   email?: string;
-  source?: "AI" | "WHATSAPP" | "PUBLIC";
+  source?: "AI" | "PUBLIC";
 }) {
   return createBooking({
     slug: input.tenant.slug,

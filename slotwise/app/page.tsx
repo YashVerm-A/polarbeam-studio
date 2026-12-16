@@ -9,7 +9,7 @@ import {
   CheckCircle2,
   Clock3,
   IndianRupee,
-  MessageCircle,
+  Phone,
   ShieldCheck,
   Sparkles,
   Star,
@@ -20,7 +20,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { PLANS, PRICING_NOTE } from "@/lib/pricing";
-import { isClientMode, salesEmail, salesWhatsapp, singleTenantSlug, whatsappLink } from "@/lib/site";
+import { isClientMode, phoneDisplay, phoneLink, salesEmail, salesPhone, singleTenantSlug } from "@/lib/site";
 import { formatInr } from "@/lib/utils";
 
 export const dynamic = "force-dynamic";
@@ -44,12 +44,12 @@ const features = [
   {
     icon: ShieldCheck,
     title: "No-show protection you can explain",
-    body: "A transparent rule engine scores every booking, shows why, and adds an extra reminder for high risk.",
+    body: "A transparent rule engine scores every booking, shows why, and raises the minimum deposit for high risk.",
   },
   {
     icon: BellRing,
-    title: "Reminders that leave the building",
-    body: "Confirmation, 24-hour and 2-hour nudges, review requests, and win-backs — queued and logged.",
+    title: "Confirmations that work offline",
+    body: "Every booking gets a shareable confirmation page, booking reference, and a one-tap calendar invite.",
   },
   {
     icon: ChartNoAxesCombined,
@@ -67,15 +67,15 @@ const chat = [
 const setupSteps = [
   {
     title: "Send a setup request",
-    body: "Tell us your business, city, and plan. We reply on WhatsApp or email within one business day.",
+    body: "Tell us your business, city, and plan. We reply by phone or email within one business day.",
   },
   {
     title: "15-minute scoping call",
-    body: "We confirm services, staff, hours, policies, and any WhatsApp or Razorpay needs, then send a fixed quote.",
+    body: "We confirm services, staff, hours, policies, and any Razorpay or domain needs, then send a fixed quote.",
   },
   {
     title: "We configure everything",
-    body: "Your booking page, services, staff, reminders, and dashboard are set up on your own domain.",
+    body: "Your booking page, services, staff hours, policies, and dashboard are set up on your own domain.",
   },
   {
     title: "Test booking, then go live",
@@ -86,11 +86,11 @@ const setupSteps = [
 const faqs = [
   {
     q: "What does the setup fee include?",
-    a: "Branding, your service and staff list, working hours and holidays, deposit and cancellation policies, FAQs, WhatsApp templates, a test booking and payment, and the owner handover. You do not configure anything yourself.",
+    a: "Branding, your service and staff list, working hours and holidays, deposit and cancellation policies, FAQs, a test booking and payment, and the owner handover. You do not configure anything yourself.",
   },
   {
     q: "What do you need from me to get started?",
-    a: "Your service list with prices and durations, staff names and working hours, upcoming holidays, deposit and cancellation policy, FAQs, brand colour, and access to your domain, Razorpay account, and WhatsApp number if you want those live from day one.",
+    a: "Your service list with prices and durations, staff names and working hours, upcoming holidays, deposit and cancellation policy, FAQs, brand colour, and access to your domain and Razorpay account if you want payments live from day one.",
   },
   {
     q: "Do I need my own domain?",
@@ -101,8 +101,8 @@ const faqs = [
     a: "Directly to your own Razorpay account. SlotWise does not hold customer payments. While your Razorpay account is being set up, the site can run in mock payment mode for testing.",
   },
   {
-    q: "Can I use my own WhatsApp number?",
-    a: "Yes. Messages are sent from your business's WhatsApp number through the Meta Cloud API. Meta's conversation charges are passed through at cost.",
+    q: "What happens if a customer does not pay the deposit?",
+    a: "Unpaid holds expire automatically after 15 minutes and release the slot, so the calendar never stays blocked by an abandoned checkout.",
   },
   {
     q: "How long does setup take?",
@@ -128,13 +128,9 @@ export default function LandingPage() {
     redirect(`/b/${slug}`);
   }
 
-  const whatsapp = salesWhatsapp();
+  const phone = salesPhone();
+  const phoneLabel = phoneDisplay(phone);
   const email = salesEmail();
-  const setupMessage = "Hi, I'd like to set up SlotWise for my business.";
-  const whatsappLabel =
-    whatsapp.startsWith("91") && whatsapp.length === 12
-      ? `+91 ${whatsapp.slice(2, 7)} ${whatsapp.slice(7)}`
-      : `+${whatsapp}`;
 
   return (
     <main className="min-h-screen overflow-x-hidden">
@@ -178,8 +174,8 @@ export default function LandingPage() {
             </h1>
             <p className="mt-6 max-w-lg text-[17px] leading-relaxed text-foreground/70">
               SlotWise gives salons, clinics, gyms, tutors, and studios a branded booking page,
-              a WhatsApp-savvy AI assistant, UPI deposits, and a dashboard that shows exactly
-              what tomorrow looks like.
+              an AI assistant that speaks English, Hindi, and Hinglish, UPI deposits, and a dashboard
+              that shows exactly what tomorrow looks like.
             </p>
             <div className="mt-8 flex flex-wrap items-center gap-3">
               <Button asChild size="lg">
@@ -193,7 +189,7 @@ export default function LandingPage() {
             </div>
             <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3 text-xs text-muted-foreground">
               <span className="inline-flex items-center gap-1.5"><ShieldCheck className="h-3.5 w-3.5 text-teal" /> Zero double bookings</span>
-              <span className="inline-flex items-center gap-1.5"><MessageCircle className="h-3.5 w-3.5 text-teal" /> English · हिंदी · Hinglish</span>
+              <span className="inline-flex items-center gap-1.5"><Bot className="h-3.5 w-3.5 text-teal" /> English · हिंदी · Hinglish</span>
               <span className="inline-flex items-center gap-1.5"><IndianRupee className="h-3.5 w-3.5 text-teal" /> UPI & Razorpay ready</span>
             </div>
           </div>
@@ -288,7 +284,7 @@ export default function LandingPage() {
             <p className="eyebrow">Two tenants, one codebase</p>
             <h2 className="display mt-3 text-3xl sm:text-4xl">Walk through a real booking.</h2>
             <p className="mt-3 text-foreground/65">
-              Every demo runs with sample data and mock payments, WhatsApp, and AI. Nothing to
+              Every demo runs with sample data and mock payments and AI. Nothing to
               configure, no keys to paste.
             </p>
           </div>
@@ -383,7 +379,7 @@ export default function LandingPage() {
               {[
                 { value: "0", label: "double bookings" },
                 { value: "3", label: "languages" },
-                { value: "5", label: "message types" },
+                { value: "24/7", label: "online booking" },
               ].map((stat) => (
                 <div key={stat.label}>
                   <p className="display text-3xl text-cream">{stat.value}</p>
@@ -397,7 +393,7 @@ export default function LandingPage() {
               { icon: Users, title: "Tenant-scoped by design", body: "Every query and mutation carries the tenant ID. Isolation is tested, not assumed." },
               { icon: Clock3, title: "Asia/Kolkata, properly", body: "UTC storage, local rendering, date keys that survive midnight and travel." },
               { icon: Star, title: "Policies in the flow", body: "Cancellation windows and refunds are applied by the same engine the assistant uses." },
-              { icon: MessageCircle, title: "Mock-first integrations", body: "Payments, WhatsApp, and AI each have a real adapter behind an env flag." },
+              { icon: ShieldCheck, title: "Mock-first integrations", body: "Payments and AI each have a real adapter behind an env flag." },
             ].map((item) => (
               <div key={item.title} className="rounded-2xl border border-cream/10 bg-cream/[0.04] p-4">
                 <item.icon className="h-4 w-4 text-cream/60" />
@@ -415,7 +411,7 @@ export default function LandingPage() {
           <h2 className="display mt-3 text-3xl sm:text-4xl">Start with one location.</h2>
           <p className="mt-3 text-foreground/65">
             Launch pricing for India. Setup includes branding, services, staff hours, policies,
-            WhatsApp templates, and a test booking.
+            and a test booking.
           </p>
         </div>
         <div className="mt-9 grid gap-4 md:grid-cols-3">
@@ -477,15 +473,15 @@ export default function LandingPage() {
           <div className="relative flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
             <div className="max-w-xl">
               <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-cream/50">Not sure what you need?</p>
-              <h2 className="display mt-2 text-3xl sm:text-4xl">Ask a question on WhatsApp.</h2>
+              <h2 className="display mt-2 text-3xl sm:text-4xl">Ask a question by phone or email.</h2>
               <p className="mt-3 text-sm leading-relaxed text-cream/65">
                 Tell us about your business and we&apos;ll suggest the right plan. No pressure, no signup.
               </p>
             </div>
             <div className="flex flex-wrap gap-3">
               <Button asChild>
-                <a href={whatsappLink(whatsapp, setupMessage)} target="_blank" rel="noreferrer">
-                  WhatsApp us <ArrowRight className="h-4 w-4" />
+                <a href={phoneLink(phone)}>
+                  <Phone className="h-4 w-4" /> Call {phoneLabel}
                 </a>
               </Button>
               <Button asChild variant="outline" className="border-cream/25 bg-transparent text-cream hover:bg-cream/10 hover:text-cream">
@@ -522,7 +518,7 @@ export default function LandingPage() {
               <Link href="/privacy" className="hover:text-foreground">Privacy</Link>
               <Link href="/terms" className="hover:text-foreground">Terms</Link>
               <Link href="/refund-policy" className="hover:text-foreground">Refund policy</Link>
-              <a href={whatsappLink(whatsapp, setupMessage)} target="_blank" rel="noreferrer" className="hover:text-foreground">{whatsappLabel}</a>
+              <a href={phoneLink(phone)} className="hover:text-foreground">{phoneLabel}</a>
               <a href={`mailto:${email}`} className="hover:text-foreground">{email}</a>
             </div>
           </div>

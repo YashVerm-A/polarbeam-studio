@@ -1,10 +1,10 @@
 import Link from "next/link";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { ArrowLeft, CheckCircle2, Clock3, MessageCircle } from "lucide-react";
+import { ArrowLeft, CheckCircle2, Clock3, Phone } from "lucide-react";
 import { LeadForm } from "@/components/public/lead-form";
 import { BUSINESS_TYPES, PLANS, planByKey } from "@/lib/pricing";
-import { isClientMode, salesEmail, salesWhatsapp, whatsappLink } from "@/lib/site";
+import { isClientMode, phoneDisplay, phoneLink, salesEmail, salesPhone } from "@/lib/site";
 
 export const dynamic = "force-dynamic";
 
@@ -22,12 +22,10 @@ export default function StartPage({
   if (isClientMode()) notFound();
 
   const requested = planByKey(searchParams.plan);
-  const whatsapp = salesWhatsapp();
+  const phone = salesPhone();
+  const phoneLabel = phoneDisplay(phone);
   const email = salesEmail();
-  const chatLink = whatsappLink(
-    whatsapp,
-    "Hi, I have a question about setting up SlotWise for my business.",
-  );
+  const callLink = phoneLink(phone);
 
   return (
     <main className="min-h-screen bg-cream">
@@ -55,7 +53,7 @@ export default function StartPage({
             Tell us about your business.
           </h1>
           <p className="mt-4 max-w-md text-sm leading-relaxed text-foreground/70">
-            We set up the booking page, services, staff hours, reminders, and dashboard for you.
+            We set up the booking page, services, staff hours, policies, and dashboard for you.
             No self-serve setup, no keys to paste.
           </p>
 
@@ -63,7 +61,7 @@ export default function StartPage({
             {[
               {
                 title: "We reply within one business day",
-                body: "On WhatsApp or email, to schedule a 15-minute scoping call.",
+                body: "By phone or email, to schedule a 15-minute scoping call.",
               },
               {
                 title: "You get a fixed quote",
@@ -88,14 +86,14 @@ export default function StartPage({
 
           <div className="mt-8 rounded-2xl border bg-card p-5">
             <p className="flex items-center gap-2 text-sm font-semibold">
-              <MessageCircle className="h-4 w-4 text-teal" /> Prefer to chat first?
+              <Phone className="h-4 w-4 text-teal" /> Prefer to talk first?
             </p>
             <p className="mt-1.5 text-xs leading-relaxed text-muted-foreground">
-              Ask a question on WhatsApp or email — no pressure, no signup.
+              Call or email with a question — no pressure, no signup.
             </p>
             <div className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-xs font-medium">
-              <a href={chatLink} target="_blank" rel="noreferrer" className="text-foreground underline underline-offset-2">
-                WhatsApp us
+              <a href={callLink} className="text-foreground underline underline-offset-2">
+                {phoneLabel}
               </a>
               <a href={`mailto:${email}`} className="text-foreground underline underline-offset-2">
                 {email}
@@ -126,7 +124,8 @@ export default function StartPage({
             }))}
             businessTypes={BUSINESS_TYPES.map((type) => ({ value: type.value, label: type.label }))}
             defaultPlan={requested?.key}
-            whatsappLink={chatLink}
+            phoneLink={callLink}
+            phone={phoneLabel}
             email={email}
           />
           <p className="mt-4 text-center text-[10px] leading-relaxed text-muted-foreground">
@@ -138,7 +137,7 @@ export default function StartPage({
             <Link href="/privacy" className="underline underline-offset-2 hover:text-foreground">
               privacy policy
             </Link>
-            . Prices exclude GST; WhatsApp/Meta and Razorpay fees are passed through at cost.
+            . Prices exclude GST; Razorpay payment fees are passed through at cost.
           </p>
         </div>
       </div>

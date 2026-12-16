@@ -1,7 +1,6 @@
 import type { NextRequest } from "next/server";
 import { Prisma } from "@prisma/client";
 import { prisma } from "@/lib/db";
-import { queueBookingMessages } from "@/lib/jobs/messages";
 import { verifyRazorpayWebhook } from "@/lib/payments/razorpay";
 
 export const dynamic = "force-dynamic";
@@ -104,9 +103,6 @@ export async function POST(request: NextRequest) {
       }),
     ]);
 
-    if (booking.status !== "CANCELLED") {
-      await queueBookingMessages(booking.id);
-    }
     return Response.json({ ok: true });
   }
 

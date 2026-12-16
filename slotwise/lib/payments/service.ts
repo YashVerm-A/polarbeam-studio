@@ -8,7 +8,6 @@ import {
   refundRazorpayPayment,
   verifyCheckoutSignature,
 } from "@/lib/payments/razorpay";
-import { queueBookingMessages } from "@/lib/jobs/messages";
 
 export type CheckoutInfo = {
   provider: "MOCK" | "RAZORPAY";
@@ -93,7 +92,6 @@ async function confirmBookingAfterPayment(bookingId: string, tenantId: string, p
     },
   });
 
-  await queueBookingMessages(updated.id);
   return updated;
 }
 

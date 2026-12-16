@@ -11,15 +11,15 @@ suite.
 
 **Services and pricing:** <https://polarbeam.dev/services.html>
 
-| #   | Project                                             | What it proves                                                       | Service it sells                               |
-| --- | --------------------------------------------------- | -------------------------------------------------------------------- | ---------------------------------------------- |
-| 01  | [NexaCRM](projects/nexacrm/overview.html)           | Pipeline CRUD, kanban, notes, CSV in a single static page            | Custom CRM builds, pipeline setup              |
-| 02  | [Aster Dental](projects/aster-dental/overview.html) | Conversion-focused local site with WhatsApp booking                  | Business websites, landing pages, local SEO    |
-| 03  | [LeadFlow](projects/leadflow/overview.html)         | Visible automation with a real Apps Script deploy path               | Lead automation, form-to-CRM workflows         |
-| 04  | [ReplyIQ](projects/replyiq/overview.html)           | Offline AI-style drafting plus optional live Gemini                  | AI integrations, review and support automation |
-| 05  | [PixelPress](projects/pixelpress/overview.html)     | In-browser image optimization and an AWS serverless blueprint        | Image pipelines, performance, AWS builds       |
-| 06  | [CutOut](projects/cutout/overview.html)             | Real U²-Netp segmentation in WebAssembly, plus a FastAPI service     | On-device ML, image APIs, computer vision      |
-| 07  | [SlotWise](projects/slotwise/)                      | Multi-tenant booking, Hinglish AI, UPI deposits, WhatsApp automation | Booking platforms, SaaS builds, AI support     |
+| #   | Project                                             | What it proves                                                   | Service it sells                               |
+| --- | --------------------------------------------------- | ---------------------------------------------------------------- | ---------------------------------------------- |
+| 01  | [NexaCRM](projects/nexacrm/overview.html)           | Pipeline CRUD, kanban, notes, CSV in a single static page        | Custom CRM builds, pipeline setup              |
+| 02  | [Aster Dental](projects/aster-dental/overview.html) | Conversion-focused local site with email booking                 | Business websites, landing pages, local SEO    |
+| 03  | [LeadFlow](projects/leadflow/overview.html)         | Visible automation with a real Apps Script deploy path           | Lead automation, form-to-CRM workflows         |
+| 04  | [ReplyIQ](projects/replyiq/overview.html)           | Offline AI-style drafting plus optional live Gemini              | AI integrations, review and support automation |
+| 05  | [PixelPress](projects/pixelpress/overview.html)     | In-browser image optimization and an AWS serverless blueprint    | Image pipelines, performance, AWS builds       |
+| 06  | [CutOut](projects/cutout/overview.html)             | Real U²-Netp segmentation in WebAssembly, plus a FastAPI service | On-device ML, image APIs, computer vision      |
+| 07  | [SlotWise](projects/slotwise/)                      | Multi-tenant booking, Hinglish AI, UPI deposits, AI front desk   | Booking platforms, SaaS builds, AI support     |
 
 The demos live at `projects/<slug>/`; the six static case studies live at
 `projects/<slug>/overview.html`. The longer case-study notes live in
@@ -30,13 +30,13 @@ The demos live at `projects/<slug>/`; the six static case studies live at
 - **Stack:** Node 22, npm, Vite (dev server only), plain HTML/CSS/JS for the
   static site, Next.js + Prisma + PostgreSQL for SlotWise.
 - **Identity:** `Polarbeam Studio`, `https://polarbeam.dev`,
-  `hello@polarbeam.dev`, WhatsApp `+91 81276 79906`. All of these live in one
+  `hello@polarbeam.dev`, phone `+91 81276 79906`. All of these live in one
   place: `site.config.mjs`.
 - **Deployment:** Cloudflare Pages Direct Upload through GitHub Actions and
   Wrangler. CI runs first; a successful `main` build deploys `dist/` plus the
   `functions/` directory. No analytics or ad trackers.
 - **Contact:** the enquiry form posts to `/api/contact`, a Cloudflare Pages
-  Function that sends the enquiry through Brevo. WhatsApp and email remain
+  Function that sends the enquiry through Brevo. Email and phone remain
   available as fallbacks. The only required secret is `BREVO_API_KEY`; an
   optional `CONTACT_TO_EMAIL` overrides the default recipient.
   `BREVO_FORM_API_KEY` is preferred when a transactional-only key exists.
@@ -96,9 +96,9 @@ polarbeam-studio/
 ├── styles.css              # Shared styles
 ├── services.css            # Services page styles
 ├── app.js                  # Navigation + year
-├── contact.js              # Enquiry form submit + WhatsApp/email fallback
+├── contact.js              # Enquiry form submit + email/phone fallback
 ├── functions/api/contact.js # Pages Function: validates and sends via Brevo
-├── site.config.mjs         # ONE source of truth: name, domain, email, WhatsApp
+├── site.config.mjs         # ONE source of truth: name, domain, email, phone
 ├── vite.config.mjs         # Vite dev server
 ├── .github/workflows/      # CI, secret scan, Lighthouse, deploy
 ├── scripts/                # Build, token replacement, checks
@@ -118,7 +118,7 @@ polarbeam-studio/
 
 ## Editing content
 
-- **Studio name, domain, email, WhatsApp, founder, repo URL:** edit
+- **Studio name, domain, email, phone, founder, repo URL:** edit
   `site.config.mjs`, then `npm run build`.
 - **Page copy:** edit the HTML files directly. The build replaces `{{TOKEN}}`
   placeholders from `site.config.mjs`.
@@ -157,7 +157,7 @@ DMARC tightening, Brevo key rotation, and the optional Search Console setup.
 ## Changing the studio identity
 
 All public identity values are in `site.config.mjs`. Change them there, run
-`npm run build`, and the new name, domain, email, and WhatsApp number appear
+`npm run build`, and the new name, domain, email, and phone number appear
 everywhere — page titles, canonical URLs, Open Graph tags, JSON-LD, the enquiry
 form, footers, and case-study links. Nothing else needs editing.
 

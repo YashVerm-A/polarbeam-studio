@@ -29,9 +29,9 @@ demo application. In scope:
 Out of scope:
 
 - Third-party services linked from the site (GitHub, LinkedIn, Render,
-  WhatsApp, Google Fonts)
-- The SlotWise demo when run with a live payment or WhatsApp provider in mock
-  mode disabled
+  Google Fonts)
+- The SlotWise demo when run with a live payment provider or real LLM provider
+  with mock mode disabled
 
 ## Safe handling
 

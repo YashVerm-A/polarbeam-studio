@@ -2,7 +2,6 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, CalendarDays, Mail, Phone, ShieldAlert, Star, StickyNote } from "lucide-react";
 import { BookingStatusBadge, PaymentBadge, RiskBadge } from "@/components/dashboard/badges";
-import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { requireOwner } from "@/lib/auth-guard";
@@ -43,12 +42,7 @@ export default async function CustomerDetailPage({ params }: { params: { id: str
             {initials(customer.name)}
           </span>
           <div>
-            <div className="flex flex-wrap items-center gap-2">
-              <h1 className="display text-3xl">{customer.name}</h1>
-              <Badge variant={customer.optOut ? "danger" : "success"}>
-                {customer.optOut ? "WhatsApp opted out" : "WhatsApp subscribed"}
-              </Badge>
-            </div>
+            <h1 className="display text-3xl">{customer.name}</h1>
             <div className="mt-1.5 flex flex-wrap gap-x-4 gap-y-1 text-xs text-muted-foreground">
               <span className="inline-flex items-center gap-1.5"><Phone className="h-3 w-3" /> {customer.phone}</span>
               {customer.email && <span className="inline-flex items-center gap-1.5"><Mail className="h-3 w-3" /> {customer.email}</span>}
@@ -60,12 +54,9 @@ export default async function CustomerDetailPage({ params }: { params: { id: str
         </div>
         <div className="flex gap-2">
           <Button asChild variant="outline">
-            <a href={`https://wa.me/${customer.phone.replace(/[^\d]/g, "")}`} target="_blank" rel="noreferrer">
-              WhatsApp customer
+            <a href={`tel:${customer.phone.replace(/[^\d+]/g, "")}`}>
+              <Phone className="h-3.5 w-3.5" /> Call customer
             </a>
-          </Button>
-          <Button asChild>
-            <Link href="/dashboard/whatsapp">Simulate message</Link>
           </Button>
         </div>
       </div>
@@ -135,7 +126,7 @@ export default async function CustomerDetailPage({ params }: { params: { id: str
               </div>
             </div>
             <p className="mt-3 text-[10px] leading-relaxed text-muted-foreground">
-              Risk is scored at booking time from history, lead time, slot, and deposit. A high score raises the minimum deposit to 20% and adds an extra reminder.
+              Risk is scored at booking time from history, lead time, slot, and deposit. A high score raises the minimum deposit to 20%.
             </p>
           </Card>
 
@@ -150,8 +141,8 @@ export default async function CustomerDetailPage({ params }: { params: { id: str
             <h2 className="flex items-center gap-1.5 text-sm font-semibold"><Star className="h-3.5 w-3.5 text-amber" /> Retention</h2>
             <p className="mt-2 text-xs leading-relaxed text-muted-foreground">
               {insights.total >= 2
-                ? `${customer.name.split(" ")[0]} is a repeat customer. Keep the cadence with a WhatsApp win-back after 45 quiet days.`
-                : "First-time relationship. A review request goes out two hours after the first completed visit."}
+                ? `${customer.name.split(" ")[0]} is a repeat customer. A personal follow-up goes a long way.`
+                : "First-time relationship. A quick thank-you after the first completed visit goes a long way."}
             </p>
           </Card>
         </div>

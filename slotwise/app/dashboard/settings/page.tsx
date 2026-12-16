@@ -36,7 +36,6 @@ export default async function SettingsPage() {
           depositPercent: tenant.depositPercent,
           cancellationWindowHours: tenant.cancellationWindowHours,
           refundPolicy: tenant.refundPolicy,
-          whatsappDisplayPhone: tenant.whatsappDisplayPhone,
           timezone: tenant.timezone,
           faqs,
         }}

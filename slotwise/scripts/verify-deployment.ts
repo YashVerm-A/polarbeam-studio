@@ -5,7 +5,7 @@
  *   pnpm verify:deployment -- --url https://book.example.com --mode client --slug my-business
  *
  * Optional:
- *   --cron  also call /api/cron/messages with CRON_SECRET (mutates due messages)
+ *   --cron  also call /api/cron/maintenance with CRON_SECRET (expires stale holds)
  *
  * Exits non-zero if any check fails. Never prints secrets.
  */
@@ -92,16 +92,16 @@ async function main() {
     return "liveness ok";
   });
 
-  await check("GET /api/cron/messages rejects missing auth with 401", async () => {
-    const response = await request("/api/cron/messages");
+  await check("GET /api/cron/maintenance rejects missing auth with 401", async () => {
+    const response = await request("/api/cron/maintenance");
     assert(response.status === 401, `status ${response.status}`);
   });
 
   if (runCron) {
-    await check("GET /api/cron/messages accepts CRON_SECRET", async () => {
+    await check("GET /api/cron/maintenance accepts CRON_SECRET", async () => {
       const secret = process.env.CRON_SECRET?.trim();
       assert(secret, "CRON_SECRET is not set");
-      const response = await request("/api/cron/messages", {
+      const response = await request("/api/cron/maintenance", {
         headers: { authorization: `Bearer ${secret}` },
       });
       assert(response.status === 200, `status ${response.status}`);

@@ -5,17 +5,12 @@
   const result = form.querySelector("[data-enquiry-result]");
   const resultKicker = form.querySelector("[data-result-kicker]");
   const resultText = form.querySelector("[data-result-text]");
-  const waLink = form.querySelector("[data-wa]");
   const mailLink = form.querySelector("[data-mail]");
-  const copyButton = form.querySelector("[data-copy]");
-  const messageBox = form.querySelector("[data-message]");
-  const copyStatus = form.querySelector("[data-copy-status]");
   const status = form.querySelector("[data-enquiry-status]");
   const submitButton = form.querySelector('button[type="submit"]');
 
   const endpoint = form.dataset.endpoint || "/api/contact";
   const email = form.dataset.email || "{{EMAIL}}";
-  const phone = form.dataset.phone || "{{WHATSAPP_DIGITS}}";
 
   const getValue = (data, key) => String(data.get(key) || "").trim();
   const orDash = (value) => value || "Not specified";
@@ -55,7 +50,7 @@
       `Name: ${name}`,
       `Business: ${orDash(business)}`,
       `Email: ${senderEmail}`,
-      `Phone / WhatsApp: ${orDash(senderPhone)}`,
+      `Phone: ${orDash(senderPhone)}`,
       `Project: ${orDash(project)}`,
       `Budget: ${orDash(budget)}`,
       "",
@@ -65,10 +60,7 @@
       "Sent from the {{STUDIO_SHORT}} Studio services page.",
     ].join("\n");
 
-    waLink.href = `https://wa.me/${phone}?text=${encodeURIComponent(body)}`;
     mailLink.href = `mailto:${email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-    messageBox.textContent = body;
-    copyStatus.textContent = "";
     status.textContent = "";
 
     setBusy(true);
@@ -92,17 +84,15 @@
 
       resultKicker.textContent = "Message sent";
       resultText.textContent =
-        "Thanks — your enquiry is in. I’ll reply by email or WhatsApp within one business day.";
-      messageBox.hidden = true;
-      copyButton.hidden = true;
+        "Thanks — your enquiry is in. I’ll reply by email within one business day.";
+      mailLink.hidden = true;
       revealResult();
     } catch {
       resultKicker.textContent = "Could not send";
       resultText.textContent =
-        "The form could not reach the server. Use WhatsApp or email below — your message is already written.";
-      messageBox.hidden = false;
-      copyButton.hidden = false;
-      status.textContent = "Sending failed. Please use WhatsApp or email instead.";
+        "The form could not reach the server. Email {{EMAIL}} or call {{PHONE_DISPLAY}} directly — or use the button below to open your email app with your enquiry filled in.";
+      mailLink.hidden = false;
+      status.textContent = "Sending failed. Please use email or phone instead.";
       revealResult();
     } finally {
       setBusy(false);
@@ -112,30 +102,7 @@
   form.addEventListener("input", () => {
     if (!result.hidden) {
       result.hidden = true;
-      copyStatus.textContent = "";
       status.textContent = "";
-    }
-  });
-
-  copyButton.addEventListener("click", async () => {
-    const text = messageBox.textContent || "";
-    try {
-      if (navigator.clipboard && window.isSecureContext) {
-        await navigator.clipboard.writeText(text);
-      } else {
-        const helper = document.createElement("textarea");
-        helper.value = text;
-        helper.setAttribute("readonly", "");
-        helper.style.position = "fixed";
-        helper.style.opacity = "0";
-        document.body.appendChild(helper);
-        helper.select();
-        document.execCommand("copy");
-        helper.remove();
-      }
-      copyStatus.textContent = "Copied. Paste it into WhatsApp, email or a message.";
-    } catch {
-      copyStatus.textContent = "Copy failed. Select the message above and copy it manually.";
     }
   });
 })();

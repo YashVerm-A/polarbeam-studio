@@ -1,8 +1,8 @@
 (() => {
   "use strict";
 
-  /* Demo bookings route to {{STUDIO_SHORT}} Studio. Replace with the clinic's number in production. */
-  const CLINIC_WHATSAPP = "{{WHATSAPP_DIGITS}}";
+  /* Demo bookings open an email draft to the studio inbox. Replace with the clinic inbox in production. */
+  const CLINIC_EMAIL = "{{EMAIL}}";
 
   const $ = (selector, root = document) => root.querySelector(selector);
   const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
@@ -13,8 +13,8 @@
     nav: $("#site-nav"),
     form: $("#booking-form"),
     success: $("#booking-success"),
-    preview: $("#wa-preview"),
-    waLink: $("#wa-link"),
+    preview: $("#booking-preview"),
+    emailLink: $("#email-link"),
     copyBtn: $("#copy-booking"),
     editBtn: $("#edit-booking"),
     status: $("#form-status"),
@@ -274,7 +274,7 @@
     lastBooking = data;
     const message = bookingMessage(data);
     els.preview.textContent = message;
-    els.waLink.href = `https://wa.me/${CLINIC_WHATSAPP}?text=${encodeURIComponent(message)}`;
+    els.emailLink.href = `mailto:${CLINIC_EMAIL}?subject=${encodeURIComponent(`Appointment request — ${data.name}`)}&body=${encodeURIComponent(message)}`;
     els.status.textContent = "";
     els.form.hidden = true;
     els.success.hidden = false;
@@ -327,7 +327,7 @@
       if (!lastBooking) return;
       const copied = await copyText(els.preview.textContent);
       els.status.textContent = copied
-        ? "Message copied. Paste it into WhatsApp."
+        ? "Message copied. Paste it into your email app."
         : "Could not copy automatically. Select the message above and copy it.";
     });
   }

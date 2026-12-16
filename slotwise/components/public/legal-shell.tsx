@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { ArrowLeft, Clock3 } from "lucide-react";
-import { isClientMode, salesEmail, salesWhatsapp, siteName } from "@/lib/site";
+import { isClientMode, phoneDisplay, phoneLink, salesEmail, salesPhone, siteName } from "@/lib/site";
 
 export function LegalShell({
   title,
@@ -14,7 +14,7 @@ export function LegalShell({
   const client = isClientMode();
   const name = siteName();
   const email = salesEmail();
-  const whatsapp = salesWhatsapp();
+  const phone = salesPhone();
 
   return (
     <main className="min-h-screen bg-cream">
@@ -50,14 +50,12 @@ export function LegalShell({
             <a href={`mailto:${email}`} className="font-medium text-foreground underline underline-offset-2">
               {email}
             </a>{" "}
-            or WhatsApp{" "}
+            or call{" "}
             <a
-              href={`https://wa.me/${whatsapp}`}
-              target="_blank"
-              rel="noreferrer"
+              href={phoneLink(phone)}
               className="font-medium text-foreground underline underline-offset-2"
             >
-              +91 {whatsapp.slice(2, 7)} {whatsapp.slice(7)}
+              {phoneDisplay(phone)}
             </a>
             .
           </p>

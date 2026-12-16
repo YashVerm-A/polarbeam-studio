@@ -1,6 +1,6 @@
 # LeadFlow → Google Sheets
 
-A small, zero-cost backend for the LeadFlow demo. It accepts a form POST, writes one row to Google Sheets, emails the owner, and can optionally send a WhatsApp Cloud API alert.
+A small, zero-cost backend for the LeadFlow demo. It accepts a form POST, writes one row to Google Sheets and emails the owner.
 
 ## Files
 
@@ -31,7 +31,7 @@ The front-end sends these fields:
 | `name`    | yes      | `Ananya Rao`               |
 | `email`   | yes      | `ananya@example.com`       |
 | `company` | no       | `Rao Architects`           |
-| `budget`  | no       | `₹1–3L`                    |
+| `budget`  | no       | `₹15k–20k`                 |
 | `message` | no       | `Need a portfolio site...` |
 
 JSON:
@@ -41,7 +41,7 @@ JSON:
   "name": "Ananya Rao",
   "email": "ananya@example.com",
   "company": "Rao Architects",
-  "budget": "₹1–3L",
+  "budget": "₹15k–20k",
   "message": "Need a portfolio site plus enquiry tracking."
 }
 ```
@@ -52,10 +52,10 @@ The script also accepts a normal form-encoded POST (`e.parameter`), which is use
 
 | Budget       | Queue   | SLA      |
 | ------------ | ------- | -------- |
-| `₹3L+`       | Founder | 15 min   |
-| `₹1–3L`      | Studio  | 1 hour   |
-| `₹50k–1L`    | Sales   | 4 hours  |
-| `Under ₹50k` | Nurture | 48 hours |
+| `₹20k–25k`   | Founder | 15 min   |
+| `₹15k–20k`   | Studio  | 1 hour   |
+| `₹10k–15k`   | Sales   | 4 hours  |
+| `Under ₹10k` | Nurture | 48 hours |
 
 Edit `routeFor()` to match your own rules.
 
@@ -74,24 +74,13 @@ fetch(WEB_APP_URL, {
     name: "Ananya Rao",
     email: "ananya@example.com",
     company: "Rao Architects",
-    budget: "₹1–3L",
+    budget: "₹15k–20k",
     message: "Need a portfolio site plus enquiry tracking.",
   }),
 });
 ```
 
 Verify the result in the Sheet. If you need a readable JSON response in the browser, put a tiny proxy in front of Apps Script (Cloudflare Worker, Netlify function, etc.) or use a server-side form handler.
-
-## WhatsApp (optional)
-
-Leave `WHATSAPP_TO`, `META_TOKEN`, and `META_PHONE_ID` blank to skip WhatsApp. To enable it:
-
-1. Create a Meta developer app with the WhatsApp product.
-2. Use a test number or a connected business number.
-3. Add the token and phone number ID to `CONFIG`.
-4. Set `WHATSAPP_TO` to the owner's number in international format, no `+`.
-
-The script sends a plain text message. Meta only allows free-form text inside an open 24-hour conversation window. For business-initiated alerts, create an approved message template and switch the payload to `type: 'template'`. WhatsApp Cloud API pricing is separate from the core free stack.
 
 ## Cost and limits
 
