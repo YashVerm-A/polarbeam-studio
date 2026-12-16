@@ -54,10 +54,12 @@ jobs:
         run: |
           set -euo pipefail
           openssl enc -d -aes-256-cbc -pbkdf2 -pass env:BACKUP_PASSPHRASE -in "$FILE" -out restore.dump
+          docker rm -f slotwise-restore >/dev/null 2>&1 || true
+          trap 'docker rm -f slotwise-restore >/dev/null 2>&1 || true' EXIT
           docker run --rm -d --name slotwise-restore -e POSTGRES_PASSWORD=restore -e POSTGRES_DB=restore -p 5435:5432 postgres:18-alpine
           ready=0
-          for _ in $(seq 1 30); do
-            if docker exec slotwise-restore pg_isready -U postgres >/dev/null 2>&1; then ready=1; break; fi
+          for _ in $(seq 1 60); do
+            if docker exec slotwise-restore psql -U postgres -d restore -At -c 'select 1' >/dev/null 2>&1; then ready=1; break; fi
             sleep 1
           done
           if [ "$ready" -ne 1 ]; then

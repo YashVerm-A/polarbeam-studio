@@ -50,6 +50,7 @@ Render web `0.5c-512mb` (~$7), Render Postgres `0.1c-256mb` (~$6), Render cron (
 - Demo: push to `main` → CI (`typecheck`, unit, integration, build) → Render deploy; entrypoint runs `prisma migrate deploy` because `MIGRATE_ON_START=true`.
 - Client: Render pre-deploy command `pnpm prisma migrate deploy`; `MIGRATE_ON_START=false`.
 - Migrations must be backwards-compatible for one deploy (expand/contract) so a rollback does not break data.
+- Neon free computes scale to zero. Wake the database (Neon SQL Editor → `select 1;`) before changing `DATABASE_URL` or deploying code that runs migrations. A cold compute can exceed the entrypoint's retry window and fail the deploy with Prisma `P1001`.
 - Before any destructive migration or plan change, take a logical backup (section 5).
 - Demo reset of demo tenants only: `pnpm db:seed` (never run on a client database; the seed refuses when `SITE_MODE=client`).
 
